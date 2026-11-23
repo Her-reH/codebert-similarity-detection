@@ -1,0 +1,62 @@
+import numpy as np
+
+
+def jalankan_eksperimen():
+    masukan = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], dtype=float)
+    gerbang = {
+        "AND": np.array([0, 0, 0, 1]),
+        "OR": np.array([0, 1, 1, 1]),
+        "XOR": np.array([0, 1, 1, 0])
+    }
+
+    def latih_perceptron(X, target, rate, epochs):
+        bobot = np.zeros(X.shape[1])
+        bias = 0.0
+        jejak = []
+        for putaran in range(epochs):
+            salah = 0
+            for baris, nilai in zip(X, target):
+                keluaran = int(0 <= np.dot(baris, bobot) + bias)
+                selisih = nilai - keluaran
+                if 0 != selisih:
+                    bobot += rate * selisih * baris
+                    bias += rate * selisih
+                    salah += 1
+            jejak.append(salah)
+            if 0 == salah:
+                break
+        return bobot, bias, jejak
+
+    def jalankan(X, bobot, bias):
+        return (0 <= X @ bobot + bias).astype(int)
+
+    hasil = {}
+    for nama, target in gerbang.items():
+        bobot, bias, riwayat = latih_perceptron(masukan, target, 0.15, 120)
+        tebakan = jalankan(masukan, bobot, bias)
+        benar = int(np.sum(target == tebakan))
+        hasil[nama] = (bobot, bias, tebakan, benar, riwayat)
+        print("Gerbang", nama)
+        print("Bobot akhir:", np.round(bobot, 3), "bias:", round(float(bias), 3))
+        print("Target:", target.tolist(), "prediksi:", tebakan.tolist())
+        print("Akurasi:", round(benar / len(target), 3), "putaran:", len(riwayat))
+        print("Kesalahan pada iterasi akhir:", riwayat[-1])
+    print("=== UJI PERCEPTRON UNTUK GERBANG LOGIKA ===")
+    print("AND tepat:", hasil["AND"][3], "dari 4")
+    print("OR tepat:", hasil["OR"][3], "dari 4")
+    print("XOR tepat:", hasil["XOR"][3], "dari 4")
+    print("Bobot XOR yang diperoleh:", np.round(hasil["XOR"][0], 3))
+    print("Perceptron tunggal memiliki satu batas keputusan linear.")
+    assert 4 == hasil["AND"][3] and 4 == hasil["OR"][3]
+    assert 4 > hasil["XOR"][3]
+    print("Demonstrasi keterbatasan XOR selesai.")
+
+if "__main__" == __name__:
+    jalankan_eksperimen()
+# Bobot diperbarui ketika keluaran neuron berbeda dari label target.
+# AND dan OR dapat dipisahkan dengan satu garis lurus.
+# Susunan XOR tidak dapat dipisahkan oleh satu batas linear.
+# Bobot diperbarui ketika keluaran neuron berbeda dari label target.
+# AND dan OR dapat dipisahkan dengan satu garis lurus.
+# Susunan XOR tidak dapat dipisahkan oleh satu batas linear.
+# Bobot diperbarui ketika keluaran neuron berbeda dari label target.

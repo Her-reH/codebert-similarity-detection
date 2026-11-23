@@ -1,0 +1,12 @@
+penyalin,sumber,jenis_perubahan,label
+mhs_03.py,mhs_33.py,Perubahan nama identifier,2
+mhs_31.py,mhs_34.py,Perubahan format dan penambahan komentar,2
+mhs_10.py,mhs_08.py,Perubahan struktur (dibungkus/dilepas dari fungsi main),2
+mhs_12.py,mhs_27.py,Perubahan sintaks,2
+mhs_23.py,mhs_14.py,Salin sebagian,1
+mhs_13.py,mhs_19.py,Salin sebagian,1
+mhs_04.py,mhs_02.py,Penambahan kode,2
+mhs_20.py,mhs_11.py,Perubahan urutan baris,2
+mhs_21.py,mhs_05.py,Perubahan nama identifier,2
+mhs_01.py,mhs_21.py,Salin sebagian,1
+mhs_35.py,mhs_25.py,Perubahan sintaks dan salin sebagian,1

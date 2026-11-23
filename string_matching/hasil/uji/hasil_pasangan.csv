@@ -1,0 +1,22 @@
+﻿file_a,file_b,similarity_persen,prediksi,label_aktual,benar
+mhs_01.py,mhs_02.py,75.0,Mirip,Sangat Mirip,False
+mhs_01.py,mhs_03.py,6.35,Tidak Mirip,Tidak Mirip,True
+mhs_01.py,mhs_04.py,4.44,Tidak Mirip,Tidak Mirip,True
+mhs_01.py,mhs_05.py,5.17,Tidak Mirip,Tidak Mirip,True
+mhs_01.py,mhs_06.py,7.21,Tidak Mirip,Tidak Mirip,True
+mhs_01.py,mhs_07.py,5.26,Tidak Mirip,Tidak Mirip,True
+mhs_02.py,mhs_03.py,6.35,Tidak Mirip,Tidak Mirip,True
+mhs_02.py,mhs_04.py,4.44,Tidak Mirip,Tidak Mirip,True
+mhs_02.py,mhs_05.py,5.17,Tidak Mirip,Tidak Mirip,True
+mhs_02.py,mhs_06.py,7.21,Tidak Mirip,Tidak Mirip,True
+mhs_02.py,mhs_07.py,5.26,Tidak Mirip,Tidak Mirip,True
+mhs_03.py,mhs_04.py,24.11,Tidak Mirip,Mirip,False
+mhs_03.py,mhs_05.py,8.2,Tidak Mirip,Tidak Mirip,True
+mhs_03.py,mhs_06.py,11.97,Tidak Mirip,Tidak Mirip,True
+mhs_03.py,mhs_07.py,10.0,Tidak Mirip,Tidak Mirip,True
+mhs_04.py,mhs_05.py,9.16,Tidak Mirip,Tidak Mirip,True
+mhs_04.py,mhs_06.py,9.52,Tidak Mirip,Tidak Mirip,True
+mhs_04.py,mhs_07.py,10.85,Tidak Mirip,Tidak Mirip,True
+mhs_05.py,mhs_06.py,9.35,Tidak Mirip,Tidak Mirip,True
+mhs_05.py,mhs_07.py,10.91,Tidak Mirip,Tidak Mirip,True
+mhs_06.py,mhs_07.py,11.43,Tidak Mirip,Tidak Mirip,True

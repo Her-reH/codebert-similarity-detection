@@ -1,0 +1,62 @@
+import numpy as np
+import pandas as pd
+from sklearn.datasets import make_blobs
+from sklearn.preprocessing import StandardScaler
+from sklearn.mixture import GaussianMixture
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score, adjusted_rand_score
+
+
+def main():
+    X, target = make_blobs(n_samples=630, centers=3, n_features=3,
+                           cluster_std=1.02, random_state=751)
+    X[:, 1] = X[:, 1] * 0.83 + 0.35 * X[:, 0]
+    X_scaled = StandardScaler().fit_transform(X)
+    rekap = []
+    model_gmm = {}
+    for komponen in [2, 3, 4, 5, 6]:
+        campuran = GaussianMixture(n_components=komponen, covariance_type='full',
+                                   n_init=3, reg_covar=1e-5, random_state=751)
+        campuran.fit(X_scaled)
+        model_gmm[komponen] = campuran
+        rekap.append({'komponen': komponen, 'AIC': campuran.aic(X_scaled),
+                      'BIC': campuran.bic(X_scaled), 'log_likelihood': campuran.score(X_scaled)})
+    tabel = pd.DataFrame(rekap)
+    terpilih = int(tabel.loc[tabel['BIC'].idxmin(), 'komponen'])
+    gmm = model_gmm[terpilih]
+    label_gmm = gmm.predict(X_scaled)
+    kmeans = KMeans(n_clusters=terpilih, n_init=15, random_state=751)
+    label_km = kmeans.fit_predict(X_scaled)
+    print('=== GAUSSIAN MIXTURE DAN K-MEANS ===')
+    print('Jumlah observasi:', len(X_scaled), '| dimensi:', X_scaled.shape[1])
+    print('AIC/BIC untuk beberapa jumlah komponen:\n', tabel.round(2).to_string(index=False))
+    print('Jumlah komponen terpilih memakai BIC:', terpilih)
+    print('Silhouette GMM:', round(silhouette_score(X_scaled, label_gmm), 4))
+    print('Silhouette KMeans:', round(silhouette_score(X_scaled, label_km), 4))
+    print('ARI GMM terhadap label asal:', round(adjusted_rand_score(target, label_gmm), 4))
+    print('ARI KMeans terhadap label asal:', round(adjusted_rand_score(target, label_km), 4))
+    print('Ukuran cluster GMM:', np.bincount(label_gmm).tolist())
+    print('Ukuran cluster KMeans:', np.bincount(label_km).tolist())
+    print('Probabilitas keanggotaan lima data:\n', np.round(gmm.predict_proba(X_scaled[:5]), 3))
+    assert np.isfinite(tabel[['AIC', 'BIC']].to_numpy()).all()
+    assert len(label_gmm) == len(target)
+    print('Pemilihan model campuran Gaussian selesai.')
+
+if __name__ == "__main__":
+    main()
+# BIC dan AIC membantu membandingkan jumlah komponen distribusi.
+# Gaussian Mixture memberi peluang keanggotaan pada setiap komponen.
+# K-Means dipakai sebagai pembanding dengan jumlah kelompok yang sama.
+# BIC dan AIC membantu membandingkan jumlah komponen distribusi.
+# Gaussian Mixture memberi peluang keanggotaan pada setiap komponen.
+# K-Means dipakai sebagai pembanding dengan jumlah kelompok yang sama.
+# BIC dan AIC membantu membandingkan jumlah komponen distribusi.
+# Gaussian Mixture memberi peluang keanggotaan pada setiap komponen.
+# K-Means dipakai sebagai pembanding dengan jumlah kelompok yang sama.
+# BIC dan AIC membantu membandingkan jumlah komponen distribusi.
+# Gaussian Mixture memberi peluang keanggotaan pada setiap komponen.
+# K-Means dipakai sebagai pembanding dengan jumlah kelompok yang sama.
+# BIC dan AIC membantu membandingkan jumlah komponen distribusi.
+# Gaussian Mixture memberi peluang keanggotaan pada setiap komponen.
+# K-Means dipakai sebagai pembanding dengan jumlah kelompok yang sama.
+# BIC dan AIC membantu membandingkan jumlah komponen distribusi.

@@ -1,0 +1,385 @@
+{
+  "batch": 3,
+  "topics": [
+    "T21_naive_bayes_spam",
+    "T22_naive_bayes_dari_nol",
+    "T23_klasifikasi_multikelas",
+    "T24_evaluasi_metrik_manual",
+    "T25_cross_validation_gridsearch",
+    "T26_overfitting_learning_curve",
+    "T27_perceptron_gerbang_logika",
+    "T28_mlp_numpy_dari_nol",
+    "T29_mlp_sklearn",
+    "T30_fungsi_aktivasi_loss"
+  ],
+  "created_files": 60,
+  "compile_errors": 0,
+  "execution_passed": 60,
+  "execution_failed": 0,
+  "line_range": [
+    62,
+    79
+  ],
+  "files": [
+    {
+      "file": "T21_naive_bayes_spam/solusi_1.py",
+      "returncode": 0,
+      "lines": 73,
+      "stdout_tail": "   101\n   macro avg       1.00      1.00      1.00       101\nweighted avg       1.00      1.00      1.00       101\n\nRerata peluang spam: 0.4554\nPesan: selamat klik sekarang untuk klaim hadiah gratis\nKelas: SPAM\nPesan: rapat tugas kelompok di perpustakaan pukul 10.30\nKelas: NORMAL\nJumlah fitur unigram/bigram: 278\nKlasifikasi pesan selesai diproses.\n"
+    },
+    {
+      "file": "T21_naive_bayes_spam/solusi_2.py",
+      "returncode": 0,
+      "lines": 78,
+      "stdout_tail": "   113\n   macro avg       1.00      1.00      1.00       113\nweighted avg       1.00      1.00      1.00       113\n\nRerata peluang spam: 0.4159\nPesan: selamat klik sekarang untuk klaim hadiah gratis\nKelas: SPAM\nPesan: rapat tugas kelompok di perpustakaan pukul 10.30\nKelas: NORMAL\nJumlah fitur unigram/bigram: 280\nKlasifikasi pesan selesai diproses.\n"
+    },
+    {
+      "file": "T21_naive_bayes_spam/solusi_3.py",
+      "returncode": 0,
+      "lines": 79,
+      "stdout_tail": "    125\n   macro avg       1.00      1.00      1.00       125\nweighted avg       1.00      1.00      1.00       125\n\nRerata peluang spam: 0.456\nPesan: selamat klik sekarang untuk klaim hadiah gratis\nKelas: SPAM\nPesan: rapat tugas kelompok di perpustakaan pukul 10.30\nKelas: NORMAL\nJumlah fitur unigram/bigram: 278\nKlasifikasi pesan selesai diproses.\n"
+    },
+    {
+      "file": "T21_naive_bayes_spam/solusi_4.py",
+      "returncode": 0,
+      "lines": 78,
+      "stdout_tail": "   112\n   macro avg       1.00      1.00      1.00       112\nweighted avg       1.00      1.00      1.00       112\n\nRerata peluang spam: 0.4554\nPesan: selamat klik sekarang untuk klaim hadiah gratis\nKelas: SPAM\nPesan: rapat tugas kelompok di perpustakaan pukul 10.30\nKelas: NORMAL\nJumlah fitur unigram/bigram: 290\nKlasifikasi pesan selesai diproses.\n"
+    },
+    {
+      "file": "T21_naive_bayes_spam/tulis_ulang_1.py",
+      "returncode": 0,
+      "lines": 73,
+      "stdout_tail": "   101\n   macro avg       1.00      1.00      1.00       101\nweighted avg       1.00      1.00      1.00       101\n\nRerata peluang spam: 0.4554\nPesan: selamat klik sekarang untuk klaim hadiah gratis\nKelas: SPAM\nPesan: rapat tugas kelompok di perpustakaan pukul 10.30\nKelas: NORMAL\nJumlah fitur unigram/bigram: 278\nKlasifikasi pesan selesai diproses.\n"
+    },
+    {
+      "file": "T21_naive_bayes_spam/tulis_ulang_2.py",
+      "returncode": 0,
+      "lines": 78,
+      "stdout_tail": "   113\n   macro avg       1.00      1.00      1.00       113\nweighted avg       1.00      1.00      1.00       113\n\nRerata peluang spam: 0.4159\nPesan: selamat klik sekarang untuk klaim hadiah gratis\nKelas: SPAM\nPesan: rapat tugas kelompok di perpustakaan pukul 10.30\nKelas: NORMAL\nJumlah fitur unigram/bigram: 280\nKlasifikasi pesan selesai diproses.\n"
+    },
+    {
+      "file": "T22_naive_bayes_dari_nol/solusi_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "                 0.83       155\n   macro avg       0.83      0.83      0.83       155\nweighted avg       0.83      0.83      0.83       155\n\nPrediksi manual awal: [0, 0, 0, 0, 1, 0, 1, 1, 0, 1]\nPrediksi pustaka awal: [0, 0, 0, 0, 1, 0, 1, 1, 0, 1]\nBanyak keputusan berbeda: 0\nBanyak data tepat klasifikasi: 129 dari 155\nPerhitungan Gaussian selesai.\n"
+    },
+    {
+      "file": "T22_naive_bayes_dari_nol/solusi_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "                 0.68       157\n   macro avg       0.71      0.68      0.67       157\nweighted avg       0.71      0.68      0.67       157\n\nPrediksi manual awal: [0, 0, 0, 0, 0, 0, 1, 1, 0, 1]\nPrediksi pustaka awal: [0, 0, 0, 0, 0, 0, 1, 1, 0, 1]\nBanyak keputusan berbeda: 0\nBanyak data tepat klasifikasi: 107 dari 157\nPerhitungan Gaussian selesai.\n"
+    },
+    {
+      "file": "T22_naive_bayes_dari_nol/solusi_3.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "                 0.86       154\n   macro avg       0.86      0.86      0.86       154\nweighted avg       0.86      0.86      0.86       154\n\nPrediksi manual awal: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]\nPrediksi pustaka awal: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]\nBanyak keputusan berbeda: 0\nBanyak data tepat klasifikasi: 132 dari 154\nPerhitungan Gaussian selesai.\n"
+    },
+    {
+      "file": "T22_naive_bayes_dari_nol/solusi_4.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "                 0.73       175\n   macro avg       0.73      0.73      0.73       175\nweighted avg       0.73      0.73      0.73       175\n\nPrediksi manual awal: [1, 1, 0, 1, 0, 1, 0, 1, 1, 1]\nPrediksi pustaka awal: [1, 1, 0, 1, 0, 1, 0, 1, 1, 1]\nBanyak keputusan berbeda: 0\nBanyak data tepat klasifikasi: 128 dari 175\nPerhitungan Gaussian selesai.\n"
+    },
+    {
+      "file": "T22_naive_bayes_dari_nol/tulis_ulang_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "                 0.83       155\n   macro avg       0.83      0.83      0.83       155\nweighted avg       0.83      0.83      0.83       155\n\nPrediksi manual awal: [0, 0, 0, 0, 1, 0, 1, 1, 0, 1]\nPrediksi pustaka awal: [0, 0, 0, 0, 1, 0, 1, 1, 0, 1]\nBanyak keputusan berbeda: 0\nBanyak data tepat klasifikasi: 129 dari 155\nPerhitungan Gaussian selesai.\n"
+    },
+    {
+      "file": "T22_naive_bayes_dari_nol/tulis_ulang_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "                 0.68       157\n   macro avg       0.71      0.68      0.67       157\nweighted avg       0.71      0.68      0.67       157\n\nPrediksi manual awal: [0, 0, 0, 0, 0, 0, 1, 1, 0, 1]\nPrediksi pustaka awal: [0, 0, 0, 0, 0, 0, 1, 1, 0, 1]\nBanyak keputusan berbeda: 0\nBanyak data tepat klasifikasi: 107 dari 157\nPerhitungan Gaussian selesai.\n"
+    },
+    {
+      "file": "T23_klasifikasi_multikelas/solusi_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": " avg       0.84      0.83      0.83       173\n\nRecall kelas dasar: OVR=0.828, LDA=0.828\nRecall kelas menengah: OVR=0.842, LDA=0.807\nRecall kelas lanjut: OVR=0.862, LDA=0.862\nProbabilitas empat data (OVR):\n [[0.865 0.035 0.1  ]\n [0.001 0.396 0.603]\n [0.731 0.049 0.221]\n [0.868 0.114 0.018]]\nJumlah estimator biner OVR: 3\nEvaluasi multikelas selesai.\n"
+    },
+    {
+      "file": "T23_klasifikasi_multikelas/solusi_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": " avg       0.87      0.86      0.87       185\n\nRecall kelas dasar: OVR=0.885, LDA=0.852\nRecall kelas menengah: OVR=0.806, LDA=0.823\nRecall kelas lanjut: OVR=0.919, LDA=0.919\nProbabilitas empat data (OVR):\n [[0.001 0.17  0.829]\n [0.571 0.428 0.001]\n [0.036 0.153 0.811]\n [0.269 0.216 0.515]]\nJumlah estimator biner OVR: 3\nEvaluasi multikelas selesai.\n"
+    },
+    {
+      "file": "T23_klasifikasi_multikelas/solusi_3.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": " avg       0.84      0.84      0.84       176\n\nRecall kelas dasar: OVR=0.881, LDA=0.881\nRecall kelas menengah: OVR=0.828, LDA=0.828\nRecall kelas lanjut: OVR=0.746, LDA=0.797\nProbabilitas empat data (OVR):\n [[0.867 0.08  0.053]\n [0.994 0.002 0.004]\n [0.995 0.003 0.002]\n [0.005 0.989 0.006]]\nJumlah estimator biner OVR: 3\nEvaluasi multikelas selesai.\n"
+    },
+    {
+      "file": "T23_klasifikasi_multikelas/solusi_4.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": " avg       0.93      0.93      0.93       214\n\nRecall kelas dasar: OVR=0.873, LDA=0.901\nRecall kelas menengah: OVR=0.944, LDA=0.903\nRecall kelas lanjut: OVR=1.000, LDA=1.000\nProbabilitas empat data (OVR):\n [[0.992 0.001 0.007]\n [0.057 0.943 0.   ]\n [0.439 0.561 0.   ]\n [0.095 0.001 0.904]]\nJumlah estimator biner OVR: 3\nEvaluasi multikelas selesai.\n"
+    },
+    {
+      "file": "T23_klasifikasi_multikelas/tulis_ulang_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": " avg       0.84      0.83      0.83       173\n\nRecall kelas dasar: OVR=0.828, LDA=0.828\nRecall kelas menengah: OVR=0.842, LDA=0.807\nRecall kelas lanjut: OVR=0.862, LDA=0.862\nProbabilitas empat data (OVR):\n [[0.865 0.035 0.1  ]\n [0.001 0.396 0.603]\n [0.731 0.049 0.221]\n [0.868 0.114 0.018]]\nJumlah estimator biner OVR: 3\nEvaluasi multikelas selesai.\n"
+    },
+    {
+      "file": "T23_klasifikasi_multikelas/tulis_ulang_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": " avg       0.87      0.86      0.87       185\n\nRecall kelas dasar: OVR=0.885, LDA=0.852\nRecall kelas menengah: OVR=0.806, LDA=0.823\nRecall kelas lanjut: OVR=0.919, LDA=0.919\nProbabilitas empat data (OVR):\n [[0.001 0.17  0.829]\n [0.571 0.428 0.001]\n [0.036 0.153 0.811]\n [0.269 0.216 0.515]]\nJumlah estimator biner OVR: 3\nEvaluasi multikelas selesai.\n"
+    },
+    {
+      "file": "T24_evaluasi_metrik_manual/solusi_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "kurasi: 0.8941\nConfusion matrix manual:\n [[76 10]\n [ 8 76]]\nConfusion matrix sklearn:\n [[76 10]\n [ 8 76]]\nPrecision manual / sklearn: 0.8837 0.8837\nRecall manual / sklearn: 0.9048 0.9048\nF1 manual / sklearn: 0.8941 0.8941\nAUC manual / sklearn: 0.9336 0.9336\nJumlah titik ROC manual: 172\nJumlah titik ROC sklearn: 34\nPencocokan metrik manual selesai.\n"
+    },
+    {
+      "file": "T24_evaluasi_metrik_manual/solusi_2.py",
+      "returncode": 0,
+      "lines": 66,
+      "stdout_tail": "\nAkurasi: 0.8908\nConfusion matrix manual:\n [[75 11]\n [ 8 80]]\nConfusion matrix sklearn:\n [[75 11]\n [ 8 80]]\nPrecision manual / sklearn: 0.8791 0.8791\nRecall manual / sklearn: 0.9091 0.9091\nF1 manual / sklearn: 0.8939 0.8939\nAUC manual / sklearn: 0.959 0.959\nJumlah titik ROC manual: 176\nJumlah titik ROC sklearn: 30\nPencocokan metrik manual selesai.\n"
+    },
+    {
+      "file": "T24_evaluasi_metrik_manual/solusi_3.py",
+      "returncode": 0,
+      "lines": 67,
+      "stdout_tail": "kurasi: 0.7576\nConfusion matrix manual:\n [[59 24]\n [16 66]]\nConfusion matrix sklearn:\n [[59 24]\n [16 66]]\nPrecision manual / sklearn: 0.7333 0.7333\nRecall manual / sklearn: 0.8049 0.8049\nF1 manual / sklearn: 0.7674 0.7674\nAUC manual / sklearn: 0.8141 0.8141\nJumlah titik ROC manual: 167\nJumlah titik ROC sklearn: 47\nPencocokan metrik manual selesai.\n"
+    },
+    {
+      "file": "T24_evaluasi_metrik_manual/solusi_4.py",
+      "returncode": 0,
+      "lines": 66,
+      "stdout_tail": "\nAkurasi: 0.8128\nConfusion matrix manual:\n [[86 15]\n [23 79]]\nConfusion matrix sklearn:\n [[86 15]\n [23 79]]\nPrecision manual / sklearn: 0.8404 0.8404\nRecall manual / sklearn: 0.7745 0.7745\nF1 manual / sklearn: 0.8061 0.8061\nAUC manual / sklearn: 0.859 0.859\nJumlah titik ROC manual: 205\nJumlah titik ROC sklearn: 64\nPencocokan metrik manual selesai.\n"
+    },
+    {
+      "file": "T24_evaluasi_metrik_manual/tulis_ulang_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "kurasi: 0.8941\nConfusion matrix manual:\n [[76 10]\n [ 8 76]]\nConfusion matrix sklearn:\n [[76 10]\n [ 8 76]]\nPrecision manual / sklearn: 0.8837 0.8837\nRecall manual / sklearn: 0.9048 0.9048\nF1 manual / sklearn: 0.8941 0.8941\nAUC manual / sklearn: 0.9336 0.9336\nJumlah titik ROC manual: 172\nJumlah titik ROC sklearn: 34\nPencocokan metrik manual selesai.\n"
+    },
+    {
+      "file": "T24_evaluasi_metrik_manual/tulis_ulang_2.py",
+      "returncode": 0,
+      "lines": 66,
+      "stdout_tail": "\nAkurasi: 0.8908\nConfusion matrix manual:\n [[75 11]\n [ 8 80]]\nConfusion matrix sklearn:\n [[75 11]\n [ 8 80]]\nPrecision manual / sklearn: 0.8791 0.8791\nRecall manual / sklearn: 0.9091 0.9091\nF1 manual / sklearn: 0.8939 0.8939\nAUC manual / sklearn: 0.959 0.959\nJumlah titik ROC manual: 176\nJumlah titik ROC sklearn: 30\nPencocokan metrik manual selesai.\n"
+    },
+    {
+      "file": "T25_cross_validation_gridsearch/solusi_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "    2\n   {'svc__C': 4.0, 'svc__gamma': 0.15, 'svc__kernel': 'rbf'}         0.928205        0.010256          0.967949                4\n{'svc__C': 0.5, 'svc__gamma': 'scale', 'svc__kernel': 'rbf'}         0.925641        0.014951          0.938462                5\nWaktu refit model terbaik: aktif\nJumlah fold validasi: 5\nPencarian parameter selesai.\n"
+    },
+    {
+      "file": "T25_cross_validation_gridsearch/solusi_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "    3\n{'svc__C': 0.5, 'svc__gamma': 'scale', 'svc__kernel': 'rbf'}         0.931818        0.032002          0.934867                4\n{'svc__C': 4.0, 'svc__gamma': 'scale', 'svc__kernel': 'rbf'}         0.927818        0.024139          0.952400                5\nWaktu refit model terbaik: aktif\nJumlah fold validasi: 5\nPencarian parameter selesai.\n"
+    },
+    {
+      "file": "T25_cross_validation_gridsearch/solusi_3.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "    2\n   {'svc__C': 0.5, 'svc__gamma': 0.15, 'svc__kernel': 'rbf'}         0.918273        0.019256          0.944113                4\n{'svc__C': 0.5, 'svc__gamma': 'scale', 'svc__kernel': 'rbf'}         0.918244        0.023436          0.941112                5\nWaktu refit model terbaik: aktif\nJumlah fold validasi: 5\nPencarian parameter selesai.\n"
+    },
+    {
+      "file": "T25_cross_validation_gridsearch/solusi_4.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "    3\n{'svc__C': 0.5, 'svc__gamma': 'scale', 'svc__kernel': 'rbf'}         0.953600        0.010239          0.961503                4\n   {'svc__C': 4.0, 'svc__gamma': 0.15, 'svc__kernel': 'rbf'}         0.949913        0.019050          0.972634                5\nWaktu refit model terbaik: aktif\nJumlah fold validasi: 5\nPencarian parameter selesai.\n"
+    },
+    {
+      "file": "T25_cross_validation_gridsearch/tulis_ulang_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "    2\n   {'svc__C': 4.0, 'svc__gamma': 0.15, 'svc__kernel': 'rbf'}         0.928205        0.010256          0.967949                4\n{'svc__C': 0.5, 'svc__gamma': 'scale', 'svc__kernel': 'rbf'}         0.925641        0.014951          0.938462                5\nWaktu refit model terbaik: aktif\nJumlah fold validasi: 5\nPencarian parameter selesai.\n"
+    },
+    {
+      "file": "T25_cross_validation_gridsearch/tulis_ulang_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "    3\n{'svc__C': 0.5, 'svc__gamma': 'scale', 'svc__kernel': 'rbf'}         0.931818        0.032002          0.934867                4\n{'svc__C': 4.0, 'svc__gamma': 'scale', 'svc__kernel': 'rbf'}         0.927818        0.024139          0.952400                5\nWaktu refit model terbaik: aktif\nJumlah fold validasi: 5\nPencarian parameter selesai.\n"
+    },
+    {
+      "file": "T26_overfitting_learning_curve/solusi_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "sar 0.0861\nJumlah training sample pada learning curve: [67, 135, 202, 270]\nSampel=67: train=0.978, validasi=0.886\nSampel=135: train=0.958, validasi=0.917\nSampel=202: train=0.972, validasi=0.878\nSampel=270: train=0.957, validasi=0.925\nUkuran data dengan rerata validasi terbaik: 270\nSkor validasi terbaik: 0.925\nEksperimen kurva pembelajaran selesai.\n"
+    },
+    {
+      "file": "T26_overfitting_learning_curve/solusi_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "ar 0.0969\nJumlah training sample pada learning curve: [81, 163, 245, 327]\nSampel=81: train=0.952, validasi=0.906\nSampel=163: train=0.960, validasi=0.888\nSampel=245: train=0.950, validasi=0.929\nSampel=327: train=0.965, validasi=0.894\nUkuran data dengan rerata validasi terbaik: 245\nSkor validasi terbaik: 0.9289\nEksperimen kurva pembelajaran selesai.\n"
+    },
+    {
+      "file": "T26_overfitting_learning_curve/solusi_3.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "ar 0.0246\nJumlah training sample pada learning curve: [58, 117, 175, 234]\nSampel=58: train=0.985, validasi=0.889\nSampel=117: train=0.976, validasi=0.936\nSampel=175: train=0.976, validasi=0.907\nSampel=234: train=0.962, validasi=0.923\nUkuran data dengan rerata validasi terbaik: 117\nSkor validasi terbaik: 0.9359\nEksperimen kurva pembelajaran selesai.\n"
+    },
+    {
+      "file": "T26_overfitting_learning_curve/solusi_4.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "ar 0.0455\nJumlah training sample pada learning curve: [89, 178, 267, 357]\nSampel=89: train=0.957, validasi=0.915\nSampel=178: train=0.970, validasi=0.891\nSampel=267: train=0.980, validasi=0.903\nSampel=357: train=0.961, validasi=0.926\nUkuran data dengan rerata validasi terbaik: 357\nSkor validasi terbaik: 0.9265\nEksperimen kurva pembelajaran selesai.\n"
+    },
+    {
+      "file": "T26_overfitting_learning_curve/tulis_ulang_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "sar 0.0861\nJumlah training sample pada learning curve: [67, 135, 202, 270]\nSampel=67: train=0.978, validasi=0.886\nSampel=135: train=0.958, validasi=0.917\nSampel=202: train=0.972, validasi=0.878\nSampel=270: train=0.957, validasi=0.925\nUkuran data dengan rerata validasi terbaik: 270\nSkor validasi terbaik: 0.925\nEksperimen kurva pembelajaran selesai.\n"
+    },
+    {
+      "file": "T26_overfitting_learning_curve/tulis_ulang_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "ar 0.0969\nJumlah training sample pada learning curve: [81, 163, 245, 327]\nSampel=81: train=0.952, validasi=0.906\nSampel=163: train=0.960, validasi=0.888\nSampel=245: train=0.950, validasi=0.929\nSampel=327: train=0.965, validasi=0.894\nUkuran data dengan rerata validasi terbaik: 245\nSkor validasi terbaik: 0.9289\nEksperimen kurva pembelajaran selesai.\n"
+    },
+    {
+      "file": "T27_perceptron_gerbang_logika/solusi_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": " ] bias: 0.0\nTarget: [0, 1, 1, 0] prediksi: [1, 1, 0, 0]\nAkurasi: 0.5 putaran: 80\nKesalahan pada iterasi akhir: 4\n=== UJI PERCEPTRON UNTUK GERBANG LOGIKA ===\nAND tepat: 4 dari 4\nOR tepat: 4 dari 4\nXOR tepat: 2 dari 4\nBobot XOR yang diperoleh: [-0.1  0. ]\nPerceptron tunggal memiliki satu batas keputusan linear.\nDemonstrasi keterbatasan XOR selesai.\n"
+    },
+    {
+      "file": "T27_perceptron_gerbang_logika/solusi_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "bias: 0.0\nTarget: [0, 1, 1, 0] prediksi: [1, 1, 0, 0]\nAkurasi: 0.5 putaran: 120\nKesalahan pada iterasi akhir: 4\n=== UJI PERCEPTRON UNTUK GERBANG LOGIKA ===\nAND tepat: 4 dari 4\nOR tepat: 4 dari 4\nXOR tepat: 2 dari 4\nBobot XOR yang diperoleh: [-0.15  0.  ]\nPerceptron tunggal memiliki satu batas keputusan linear.\nDemonstrasi keterbatasan XOR selesai.\n"
+    },
+    {
+      "file": "T27_perceptron_gerbang_logika/solusi_3.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "bias: 0.0\nTarget: [0, 1, 1, 0] prediksi: [1, 1, 0, 0]\nAkurasi: 0.5 putaran: 100\nKesalahan pada iterasi akhir: 4\n=== UJI PERCEPTRON UNTUK GERBANG LOGIKA ===\nAND tepat: 4 dari 4\nOR tepat: 4 dari 4\nXOR tepat: 2 dari 4\nBobot XOR yang diperoleh: [-0.08  0.  ]\nPerceptron tunggal memiliki satu batas keputusan linear.\nDemonstrasi keterbatasan XOR selesai.\n"
+    },
+    {
+      "file": "T27_perceptron_gerbang_logika/solusi_4.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": " bias: 0.0\nTarget: [0, 1, 1, 0] prediksi: [1, 1, 0, 0]\nAkurasi: 0.5 putaran: 90\nKesalahan pada iterasi akhir: 4\n=== UJI PERCEPTRON UNTUK GERBANG LOGIKA ===\nAND tepat: 4 dari 4\nOR tepat: 4 dari 4\nXOR tepat: 2 dari 4\nBobot XOR yang diperoleh: [-0.12  0.  ]\nPerceptron tunggal memiliki satu batas keputusan linear.\nDemonstrasi keterbatasan XOR selesai.\n"
+    },
+    {
+      "file": "T27_perceptron_gerbang_logika/tulis_ulang_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": ". ] bias: 0.0\nTarget: [0, 1, 1, 0] prediksi: [1, 1, 0, 0]\nAkurasi: 0.5 putaran: 80\nKesalahan pada iterasi akhir: 4\n=== SIMULASI NEURON LINEAR PADA LOGIKA ===\nAND tepat: 4 dari 4\nOR tepat: 4 dari 4\nXOR tepat: 2 dari 4\nBobot XOR yang diperoleh: [-0.1  0. ]\nPerceptron tunggal memiliki satu batas keputusan linear.\nDemonstrasi keterbatasan XOR selesai.\n"
+    },
+    {
+      "file": "T27_perceptron_gerbang_logika/tulis_ulang_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": " bias: 0.0\nTarget: [0, 1, 1, 0] prediksi: [1, 1, 0, 0]\nAkurasi: 0.5 putaran: 120\nKesalahan pada iterasi akhir: 4\n=== SIMULASI NEURON LINEAR PADA LOGIKA ===\nAND tepat: 4 dari 4\nOR tepat: 4 dari 4\nXOR tepat: 2 dari 4\nBobot XOR yang diperoleh: [-0.15  0.  ]\nPerceptron tunggal memiliki satu batas keputusan linear.\nDemonstrasi keterbatasan XOR selesai.\n"
+    },
+    {
+      "file": "T28_mlp_numpy_dari_nol/solusi_1.py",
+      "returncode": 0,
+      "lines": 66,
+      "stdout_tail": "Y ===\nUkuran latih/uji: (420, 2) (140, 2)\nNeuron hidden: 10 | epoch: 1400\nAkurasi data uji: 0.9786\nLog loss data uji: 0.0541\nConfusion matrix:\n [[69  1]\n [ 2 68]]\nJejak loss pelatihan: [0.1348, 0.1266, 0.1211, 0.1167, 0.1139]\nProbabilitas lima sampel: [0.914, 1.0, 0.023, 0.002, 0.809]\nJumlah parameter jaringan: 41\nPelatihan jaringan numpy selesai.\n"
+    },
+    {
+      "file": "T28_mlp_numpy_dari_nol/solusi_2.py",
+      "returncode": 0,
+      "lines": 71,
+      "stdout_tail": "UMPY ===\nUkuran latih/uji: (499, 2) (141, 2)\nNeuron hidden: 14 | epoch: 1600\nAkurasi data uji: 0.9433\nLog loss data uji: 0.1419\nConfusion matrix:\n [[65  6]\n [ 2 68]]\nJejak loss pelatihan: [0.1517, 0.1444, 0.141, 0.1378, 0.1341]\nProbabilitas lima sampel: [0.615, 0.017, 0.0, 1.0, 0.999]\nJumlah parameter jaringan: 57\nPelatihan jaringan numpy selesai.\n"
+    },
+    {
+      "file": "T28_mlp_numpy_dari_nol/solusi_3.py",
+      "returncode": 0,
+      "lines": 72,
+      "stdout_tail": "TRON NUMPY ===\nUkuran latih/uji: (365, 2) (135, 2)\nNeuron hidden: 12 | epoch: 1300\nAkurasi data uji: 0.963\nLog loss data uji: 0.1263\nConfusion matrix:\n [[66  1]\n [ 4 64]]\nJejak loss pelatihan: [0.0393, 0.0293, 0.0252, 0.0221, 0.0196]\nProbabilitas lima sampel: [0.0, 1.0, 1.0, 0.0, 0.0]\nJumlah parameter jaringan: 49\nPelatihan jaringan numpy selesai.\n"
+    },
+    {
+      "file": "T28_mlp_numpy_dari_nol/solusi_4.py",
+      "returncode": 0,
+      "lines": 71,
+      "stdout_tail": "Y ===\nUkuran latih/uji: (539, 2) (161, 2)\nNeuron hidden: 16 | epoch: 1700\nAkurasi data uji: 0.9379\nLog loss data uji: 0.1591\nConfusion matrix:\n [[76  4]\n [ 6 75]]\nJejak loss pelatihan: [0.1445, 0.1303, 0.1215, 0.1134, 0.1068]\nProbabilitas lima sampel: [0.001, 0.962, 0.001, 0.941, 1.0]\nJumlah parameter jaringan: 65\nPelatihan jaringan numpy selesai.\n"
+    },
+    {
+      "file": "T28_mlp_numpy_dari_nol/tulis_ulang_1.py",
+      "returncode": 0,
+      "lines": 66,
+      "stdout_tail": "Y ===\nUkuran latih/uji: (420, 2) (140, 2)\nNeuron hidden: 10 | epoch: 1400\nAkurasi data uji: 0.9786\nLog loss data uji: 0.0541\nConfusion matrix:\n [[69  1]\n [ 2 68]]\nJejak loss pelatihan: [0.1348, 0.1266, 0.1211, 0.1167, 0.1139]\nProbabilitas lima sampel: [0.914, 1.0, 0.023, 0.002, 0.809]\nJumlah parameter jaringan: 41\nPelatihan jaringan numpy selesai.\n"
+    },
+    {
+      "file": "T28_mlp_numpy_dari_nol/tulis_ulang_2.py",
+      "returncode": 0,
+      "lines": 71,
+      "stdout_tail": "RRAY ===\nUkuran latih/uji: (499, 2) (141, 2)\nNeuron hidden: 14 | epoch: 1600\nAkurasi data uji: 0.9433\nLog loss data uji: 0.1419\nConfusion matrix:\n [[65  6]\n [ 2 68]]\nJejak loss pelatihan: [0.1517, 0.1444, 0.141, 0.1378, 0.1341]\nProbabilitas lima sampel: [0.615, 0.017, 0.0, 1.0, 0.999]\nJumlah parameter jaringan: 57\nPelatihan jaringan numpy selesai.\n"
+    },
+    {
+      "file": "T29_mlp_sklearn/solusi_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "\n\n    accuracy                           0.85       135\n   macro avg       0.85      0.85      0.85       135\nweighted avg       0.85      0.85      0.85       135\n\nEpoch tiap jaringan: {'(12,)': 44, '(20, 10)': 30, '(32, 16, 8)': 43}\nLoss tiap jaringan: {'(12,)': 0.3181, '(20, 10)': 0.2969, '(32, 16, 8)': 0.3101}\nKomparasi MLP selesai dijalankan.\n"
+    },
+    {
+      "file": "T29_mlp_sklearn/solusi_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "\n\n    accuracy                           0.83       139\n   macro avg       0.84      0.83      0.83       139\nweighted avg       0.84      0.83      0.83       139\n\nEpoch tiap jaringan: {'(12,)': 43, '(20, 10)': 98, '(32, 16, 8)': 44}\nLoss tiap jaringan: {'(12,)': 0.3458, '(20, 10)': 0.3458, '(32, 16, 8)': 0.3562}\nKomparasi MLP selesai dijalankan.\n"
+    },
+    {
+      "file": "T29_mlp_sklearn/solusi_3.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "\n    accuracy                           0.97       133\n   macro avg       0.97      0.97      0.97       133\nweighted avg       0.97      0.97      0.97       133\n\nEpoch tiap jaringan: {'(12,)': 50, '(20, 10)': 31, '(32, 16, 8)': 122}\nLoss tiap jaringan: {'(12,)': 0.3205, '(20, 10)': 0.2711, '(32, 16, 8)': 0.0705}\nKomparasi MLP selesai dijalankan.\n"
+    },
+    {
+      "file": "T29_mlp_sklearn/solusi_4.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "\n\n    accuracy                           0.84       164\n   macro avg       0.84      0.84      0.84       164\nweighted avg       0.84      0.84      0.84       164\n\nEpoch tiap jaringan: {'(12,)': 74, '(20, 10)': 48, '(32, 16, 8)': 35}\nLoss tiap jaringan: {'(12,)': 0.3383, '(20, 10)': 0.3049, '(32, 16, 8)': 0.3339}\nKomparasi MLP selesai dijalankan.\n"
+    },
+    {
+      "file": "T29_mlp_sklearn/tulis_ulang_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "\n\n    accuracy                           0.85       135\n   macro avg       0.85      0.85      0.85       135\nweighted avg       0.85      0.85      0.85       135\n\nEpoch tiap jaringan: {'(12,)': 44, '(20, 10)': 30, '(32, 16, 8)': 43}\nLoss tiap jaringan: {'(12,)': 0.3181, '(20, 10)': 0.2969, '(32, 16, 8)': 0.3101}\nKomparasi MLP selesai dijalankan.\n"
+    },
+    {
+      "file": "T29_mlp_sklearn/tulis_ulang_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "\n\n    accuracy                           0.83       139\n   macro avg       0.84      0.83      0.83       139\nweighted avg       0.84      0.83      0.83       139\n\nEpoch tiap jaringan: {'(12,)': 43, '(20, 10)': 98, '(32, 16, 8)': 44}\nLoss tiap jaringan: {'(12,)': 0.3458, '(20, 10)': 0.3458, '(32, 16, 8)': 0.3562}\nKomparasi MLP selesai dijalankan.\n"
+    },
+    {
+      "file": "T30_fungsi_aktivasi_loss/solusi_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "0]\nLoss MSE: 0.069351 | loss cross-entropy: 0.45246\nTurunan MSE:\n [[-0.0973  0.0711  0.0262]\n [ 0.0574 -0.1429  0.0856]]\nTurunan CE + softmax:\n [[-0.1459  0.1067  0.0392]\n [ 0.086  -0.2144  0.1283]]\nJacobian softmax sampel pertama:\n [[ 0.2066 -0.1511 -0.0556]\n [-0.1511  0.1678 -0.0167]\n [-0.0556 -0.0167  0.0723]]\nPengecekan numerik fungsi selesai.\n"
+    },
+    {
+      "file": "T30_fungsi_aktivasi_loss/solusi_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "]\nLoss MSE: 0.083177 | loss cross-entropy: 0.509488\nTurunan MSE:\n [[-0.1421  0.095   0.0472]\n [ 0.0383 -0.1236  0.0853]]\nTurunan CE + softmax:\n [[-0.2132  0.1424  0.0707]\n [ 0.0575 -0.1854  0.1279]]\nJacobian softmax sampel pertama:\n [[ 0.2446 -0.1634 -0.0812]\n [-0.1634  0.2037 -0.0403]\n [-0.0812 -0.0403  0.1215]]\nPengecekan numerik fungsi selesai.\n"
+    },
+    {
+      "file": "T30_fungsi_aktivasi_loss/solusi_3.py",
+      "returncode": 0,
+      "lines": 63,
+      "stdout_tail": "]\nLoss MSE: 0.083168 | loss cross-entropy: 0.509065\nTurunan MSE:\n [[-0.1288  0.0456  0.0832]\n [ 0.0975 -0.1371  0.0396]]\nTurunan CE + softmax:\n [[-0.1932  0.0685  0.1247]\n [ 0.1462 -0.2056  0.0594]]\nJacobian softmax sampel pertama:\n [[ 0.2371 -0.084  -0.1531]\n [-0.084   0.1182 -0.0342]\n [-0.1531 -0.0342  0.1872]]\nPengecekan numerik fungsi selesai.\n"
+    },
+    {
+      "file": "T30_fungsi_aktivasi_loss/solusi_4.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "]\nLoss MSE: 0.270418 | loss cross-entropy: 1.140727\nTurunan MSE:\n [[-0.2348  0.1985  0.0363]\n [ 0.0284 -0.2182  0.1898]]\nTurunan CE + softmax:\n [[-0.3521  0.2977  0.0544]\n [ 0.0426 -0.3273  0.2847]]\nJacobian softmax sampel pertama:\n [[ 0.2083 -0.1761 -0.0322]\n [-0.1761  0.2409 -0.0648]\n [-0.0322 -0.0648  0.097 ]]\nPengecekan numerik fungsi selesai.\n"
+    },
+    {
+      "file": "T30_fungsi_aktivasi_loss/tulis_ulang_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "0]\nLoss MSE: 0.069351 | loss cross-entropy: 0.45246\nTurunan MSE:\n [[-0.0973  0.0711  0.0262]\n [ 0.0574 -0.1429  0.0856]]\nTurunan CE + softmax:\n [[-0.1459  0.1067  0.0392]\n [ 0.086  -0.2144  0.1283]]\nJacobian softmax sampel pertama:\n [[ 0.2066 -0.1511 -0.0556]\n [-0.1511  0.1678 -0.0167]\n [-0.0556 -0.0167  0.0723]]\nPengecekan numerik fungsi selesai.\n"
+    },
+    {
+      "file": "T30_fungsi_aktivasi_loss/tulis_ulang_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "stdout_tail": "]\nLoss MSE: 0.083177 | loss cross-entropy: 0.509488\nTurunan MSE:\n [[-0.1421  0.095   0.0472]\n [ 0.0383 -0.1236  0.0853]]\nTurunan CE + softmax:\n [[-0.2132  0.1424  0.0707]\n [ 0.0575 -0.1854  0.1279]]\nJacobian softmax sampel pertama:\n [[ 0.2446 -0.1634 -0.0812]\n [-0.1634  0.2037 -0.0403]\n [-0.0812 -0.0403  0.1215]]\nPengecekan numerik fungsi selesai.\n"
+    }
+  ]
+}

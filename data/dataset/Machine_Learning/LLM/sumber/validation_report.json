@@ -1,0 +1,11 @@
+{
+  "files": 60,
+  "syntax_errors": [],
+  "runtime_passed": 60,
+  "runtime_non_pass": 0,
+  "runtime_details": [],
+  "line_count_min": 61,
+  "line_count_max": 67,
+  "topic_folders": 10,
+  "scope": "T01-T10 only; Batch 2-5 not yet included"
+}

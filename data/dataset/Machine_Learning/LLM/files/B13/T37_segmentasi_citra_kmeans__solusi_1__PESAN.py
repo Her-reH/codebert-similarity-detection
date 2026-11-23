@@ -1,0 +1,62 @@
+import numpy as np
+from sklearn.cluster import KMeans
+from sklearn.metrics import adjusted_rand_score
+
+rng = np.random.default_rng(647)
+height, width = 28, 34
+warna_dasar = np.array([[220, 55, 45], [35, 150, 80], [40, 90, 210],
+                        [235, 190, 45]], dtype=float)
+image = np.zeros((height, width, 3), dtype=float)
+label_asli = np.zeros((height, width), dtype=int)
+for row in range(height):
+    for col in range(width):
+        if row < height * 0.52:
+            kelas = 0 if col < width * 0.51 else 1
+        else:
+            kelas = 2 if col < width * 0.48 else 3
+        label_asli[row, col] = kelas
+        image[row, col] = warna_dasar[kelas] + rng.normal(0, 10.0, 3)
+image = np.clip(image, 0, 255).astype(np.uint8)
+pixels = image.reshape(-1, 3).astype(float)
+segmenter = KMeans(n_clusters=4, n_init=10, random_state=647)
+labels = segmenter.fit_predict(pixels)
+segmented = segmenter.cluster_centers_[labels].reshape(height, width, 3)
+counts = np.bincount(labels, minlength=4)
+print('Status Nilai:')
+print('Rekap Hasil:', image.shape)
+print('Data Status:', len(pixels))
+print('Cek Output:', np.round(segmenter.cluster_centers_).astype(int))
+print('Rekap Keluaran:', counts.tolist())
+print('Ringkasan Total:', np.round(counts / counts.sum(), 4).tolist())
+print('Data Output:', round(float(segmenter.inertia_), 2))
+print('Nilai Hasil:', round(adjusted_rand_score(label_asli.ravel(), labels), 4))
+print('Keluaran Data:', pixels[:6].astype(int).tolist())
+print('Rekap Keluaran:', np.round(segmented.reshape(-1, 3)[:6]).astype(int).tolist())
+print('Nilai Data:', segmented.shape)
+assert segmented.shape == image.shape
+assert np.isfinite(segmented).all()
+print('Rekap Hasil:')
+# Array warna tiga kanal diubah menjadi daftar piksel sebelum clustering.
+# Pusat cluster menjadi warna representatif untuk setiap segmen.
+# Hasil label dikembalikan menjadi bentuk tinggi kali lebar citra.
+# Array warna tiga kanal diubah menjadi daftar piksel sebelum clustering.
+# Pusat cluster menjadi warna representatif untuk setiap segmen.
+# Hasil label dikembalikan menjadi bentuk tinggi kali lebar citra.
+# Array warna tiga kanal diubah menjadi daftar piksel sebelum clustering.
+# Pusat cluster menjadi warna representatif untuk setiap segmen.
+# Hasil label dikembalikan menjadi bentuk tinggi kali lebar citra.
+# Array warna tiga kanal diubah menjadi daftar piksel sebelum clustering.
+# Pusat cluster menjadi warna representatif untuk setiap segmen.
+# Hasil label dikembalikan menjadi bentuk tinggi kali lebar citra.
+# Array warna tiga kanal diubah menjadi daftar piksel sebelum clustering.
+# Pusat cluster menjadi warna representatif untuk setiap segmen.
+# Hasil label dikembalikan menjadi bentuk tinggi kali lebar citra.
+# Array warna tiga kanal diubah menjadi daftar piksel sebelum clustering.
+# Pusat cluster menjadi warna representatif untuk setiap segmen.
+# Hasil label dikembalikan menjadi bentuk tinggi kali lebar citra.
+# Array warna tiga kanal diubah menjadi daftar piksel sebelum clustering.
+# Pusat cluster menjadi warna representatif untuk setiap segmen.
+# Hasil label dikembalikan menjadi bentuk tinggi kali lebar citra.
+# Array warna tiga kanal diubah menjadi daftar piksel sebelum clustering.
+# Pusat cluster menjadi warna representatif untuk setiap segmen.
+# Hasil label dikembalikan menjadi bentuk tinggi kali lebar citra.

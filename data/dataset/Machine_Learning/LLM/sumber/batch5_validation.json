@@ -1,0 +1,94 @@
+{
+  "batch": 5,
+  "topics": [
+    "T41_rekomendasi_collaborative",
+    "T42_association_rule_apriori"
+  ],
+  "new_files": 12,
+  "new_files_compiled": 12,
+  "new_files_executed": 12,
+  "project_topics": 42,
+  "project_python_files": 252,
+  "project_compile_errors": 0,
+  "structure_issues": [],
+  "line_length_issues": {},
+  "compile_errors": [],
+  "execution": [
+    {
+      "file": "T41_rekomendasi_collaborative/solusi_1.py",
+      "returncode": 0,
+      "stdout_tail": "=== REKOMENDASI BERDASARKAN KEMIRIPAN PENGGUNA ===\nJumlah pengguna: 12\nJumlah produk: 9\nRating yang tersedia: 69\nPengguna target: 3\nTetangga paling mirip: [6, 5, 10]\nProduk 3 diperkirakan mendapat rating 3.18\nProduk 8 diperkirakan mendapat rating -1.00\nProduk 7 diperkirakan mendapat rating -1.00\nMatriks rating berukuran: (12, 9)\nProfil rating pengguna target: [3, 2, 3, 0, 5, 3, 5, 5, 1]\nPerbandingan bobot tetangga:\nPengguna 6 similarity 0.798\nPengguna 5 similarity 0.769\nPengguna 10 similarity 0.757\nPengguna 9 similarity 0.737\nJumlah rating per produk: [10, 7, 6, 7, 5, 9, 8, 10, 7]\nRata-rata rating per produk: [2.3, 4.0, 2.83, 3.14, 4.0, 3.22, 3.5, 3.4, 2.71]\nKandidat rekomendasi belum pernah dinilai: False\nRating nonzero minimum: 1.0\nRating nonzero maksimum: 5.0\nJumlah item yang belum memiliki rating: 0\nSkor estimasi untuk seluruh produk: [-1.0, -1.0, -1.0, 3.18, -1.0, -1.0, -1.0, -1.0, -1.0]\nTetangga dengan bobot pertama: 6\nJumlah kandidat yang dinilai: 1\n",
+      "stderr_tail": ""
+    },
+    {
+      "file": "T41_rekomendasi_collaborative/solusi_2.py",
+      "returncode": 0,
+      "stdout_tail": "=== ITEM-ITEM COLLABORATIVE FILTERING ===\nBentuk tabel: (15, 11)\nPengguna aktif: 15\nAkun yang dipilih: U04\nTiga item dengan skor tertinggi:\nB07 -0.728\nB02 -1.2\nB10 -1.541\nRating rata-rata terisi: 2.86\nRating yang sudah diberikan oleh U04 : [2.0, 4.0, 0.0, 4.0, 3.0, 1.0, 4.0, 0.0, 5.0, 1.0, 0.0]\nJumlah penilai pada tiap item: [9, 10, 9, 12, 7, 10, 10, 7, 10, 9, 8]\nKemiripan item pertama terhadap item lain:\nB08 0.417\nB09 0.391\nB05 0.052\nKepadatan rating: 0.612\nItem rekomendasi sudah difilter: True\nPeringkat penuh: [('B07', -0.73), ('B02', -1.2), ('B10', -1.54), ('B08', -inf), ('B09', -inf)]\nJumlah item yang mempunyai rating: 11\nProfil rata-rata rating per pengguna: [2.71, 2.6, 3.33, 2.5, 3.0, 2.67, 3.83, 3.0, 2.78, 2.17, 2.89, 3.2, 2.17, 3.2, 3.0]\nSkor lima item pertama: [-inf, -inf, -1.2, -inf, -inf]\nJumlah rekomendasi yang belum pernah dinilai: 3\nMatriks similarity simetris: True\nItem dengan rata-rata rating tertinggi: B01\nItem dengan rating terisi paling banyak: B03\nNilai similarity tertinggi: 1.0\n",
+      "stderr_tail": ""
+    },
+    {
+      "file": "T41_rekomendasi_collaborative/solusi_3.py",
+      "returncode": 0,
+      "stdout_tail": "=== PEMFAKTORAN MATRIKS SEDERHANA ===\nJumlah rating untuk pelatihan: 90\nRMSE sampel evaluasi: 1.213\nSaran bagi pengguna indeks 5:\nItem 5 prediksi 3.44\nItem 9 prediksi 3.11\nItem 3 prediksi 2.92\nRata-rata rating yang diamati: 2.556\nJumlah faktor laten: 4\nRating pengguna target sebelum rekomendasi: [3.0, 0.0, 3.0, 0.0, 0.0, 0.0, 2.0, 4.0, 0.0, 0.0]\nItem yang belum pernah diberi rating: 7\nPrediksi profil pengguna 0 : [np.float64(2.84), np.float64(3.02), np.float64(3.13), np.float64(3.26), np.float64(3.25), np.float64(3.85), np.float64(3.19), np.float64(3.14), np.float64(2.66), np.float64(3.53)]\nPrediksi profil pengguna 1 : [np.float64(2.02), np.float64(1.85), np.float64(1.93), np.float64(2.49), np.float64(2.24), np.float64(3.06), np.float64(2.23), np.float64(2.31), np.float64(1.83), np.float64(2.57)]\nPrediksi profil pengguna 2 : [np.float64(2.86), np.float64(2.69), np.float64(2.77), np.float64(3.34), np.float64(3.12), np.float64(3.83), np.float64(3.06), np.float64(3.13), np.float64(2.68), np.float64(3.4)]\n",
+      "stderr_tail": ""
+    },
+    {
+      "file": "T41_rekomendasi_collaborative/solusi_4.py",
+      "returncode": 0,
+      "stdout_tail": "ggan terpilih: 6\nJumlah produk pada riwayat: 8\nProduk yang pernah dipilih: [3, 5, 6, 7, 8, 9, 10, 11]\nDaftar rekomendasi berdasarkan Jaccard:\nProduk-1: skor 2.363\nProduk-3: skor 1.900\nProduk-5: skor 1.676\nProduk-2: skor 1.307\nKepadatan interaksi: 0.429\nFrekuensi pembelian setiap produk: [7, 4, 5, 6, 7, 7, 8, 4, 4, 7, 7, 6]\nProduk yang ada pada keranjang target: [3, 5, 6, 7, 8, 9, 10, 11]\nKemiripan dari produk pertama yang dibeli:\nProduk 6 nilai Jaccard 0.444\nProduk 10 nilai Jaccard 0.3\nProduk 5 nilai Jaccard 0.3\nProduk 7 nilai Jaccard 0.273\nJumlah produk berbeda yang direkomendasikan: 4\nProduk dengan interaksi terbanyak: 7\nProduk dengan interaksi paling sedikit: 2\nJumlah transaksi yang memiliki lebih dari tiga item: 12\nJumlah pasangan item dengan similarity positif: 140\nVektor rekomendasi: [2.363, 1.307, 1.9, -1.0, 1.676, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0]\nProduk rekomendasi teratas: 1\nJumlah nilai rating sintetis: 168\nRentang rating sintetis: 1 sampai 5\nJumlah pengguna dengan riwayat kosong: 0\nRata-rata item per keranjang: 5.14\nSkor maksimal rekomendasi: 2.363\nSkor minimal rekomendasi: -1.0\nPanjang daftar rekomendasi: 4\nSemua skor similarity berada pada rentang valid: True\n",
+      "stderr_tail": ""
+    },
+    {
+      "file": "T41_rekomendasi_collaborative/tulis_ulang_1.py",
+      "returncode": 0,
+      "stdout_tail": "=== SARAN DARI RIWAYAT PENGGUNA SERUPA ===\nPengguna tercatat: 12\nPilihan produk: 9\nSel rating terisi: 69\nAkun yang dianalisis: 3\nPengguna dengan pola terdekat: [6, 5, 10]\nKode produk 3 nilai prediksi 3.18\nKode produk 0 nilai prediksi -1.0\nKode produk 1 nilai prediksi -1.0\nDimensi data: (12, 9)\nJejak rating akun: [3, 2, 3, 0, 5, 3, 5, 5, 1]\nAkun pembanding 6 skor 0.798\nAkun pembanding 5 skor 0.769\nAkun pembanding 10 skor 0.757\nAkun pembanding 9 skor 0.737\nPengisi rating tiap barang: [10, 7, 6, 7, 5, 9, 8, 10, 7]\nRerata nilai per barang: [2.3, 4.0, 2.83, 3.14, 4.0, 3.22, 3.5, 3.4, 2.71]\nSaran belum ada dalam riwayat: False\nNilai rating terendah yang tersedia: 1.0\nNilai rating tertinggi: 5.0\nJumlah produk tanpa penilaian: 0\nSkor estimasi per produk: [-1.0, -1.0, -1.0, 3.18, -1.0, -1.0, -1.0, -1.0, -1.0]\nTetangga terdekat urutan pertama: 6\nRasio sel rating terisi: 0.639\nPanjang hasil rekomendasi: 3\nRentang skor kemiripan: 0.0 1.0\n",
+      "stderr_tail": ""
+    },
+    {
+      "file": "T41_rekomendasi_collaborative/tulis_ulang_2.py",
+      "returncode": 0,
+      "stdout_tail": "=== PERKIRAAN PILIHAN DENGAN KEMIRIPAN ITEM ===\nUkuran data pengguna-produk: (15, 11)\nAkun aktif: U04\nSaran produk teratas:\nB07 skor -0.728\nB02 skor -1.2\nB10 skor -1.541\nRerata rating yang tercatat: 2.86\nJumlah nilai kosong: 64\nRating milik akun pilihan: [2.0, 4.0, 0.0, 4.0, 3.0, 1.0, 4.0, 0.0, 5.0, 1.0, 0.0]\nJumlah pengulas per item: [9, 10, 9, 12, 7, 10, 10, 7, 10, 9, 8]\nKedekatan B00 dengan B08 0.417\nKedekatan B00 dengan B09 0.391\nKedekatan B00 dengan B05 0.052\nRasio rating terisi: 0.612\nDaftar lima kandidat: [('B07', -0.73), ('B02', -1.2), ('B10', -1.54), ('B01', -inf), ('B03', -inf)]\nJumlah kandidat yang belum dinilai: 3\nJumlah produk dengan setidaknya satu rating: 11\nRerata tiap akun: [2.71, 2.6, 3.33, 2.5, 3.0, 2.67, 3.83, 3.0, 2.78, 2.17, 2.89, 3.2, 2.17, 3.2, 3.0]\nLima taksiran teratas: [-0.73, -1.2, -1.54, -inf, -inf]\nJumlah item yang bisa direkomendasikan: 3\nMatriks kemiripan simetris: True\nItem rata-rata tertinggi: B01\nItem paling banyak dinilai: B03\nNilai similarity maksimum: 1.0\nJumlah akun yang memiliki rating: 15\nBentuk array similarity: (11, 11)\n",
+      "stderr_tail": ""
+    },
+    {
+      "file": "T42_association_rule_apriori/solusi_1.py",
+      "returncode": 0,
+      "stdout_tail": "=== APRIORI UNTUK KERANJANG BELANJA ===\nJumlah transaksi: 30\nAmbang support: 0.2\nItemset yang lolos: 6\nFrequent ['gula'] support 0.2\nFrequent ['kopi'] support 0.3\nFrequent ['roti'] support 0.533\nFrequent ['susu'] support 0.4\nFrequent ['telur'] support 0.267\nFrequent ['roti', 'susu'] support 0.4\nLima aturan dengan lift tertinggi:\n['roti'] => ['susu'] support 0.4 confidence 0.75 lift 1.875\n['susu'] => ['roti'] support 0.4 confidence 1.0 lift 1.875\n",
+      "stderr_tail": ""
+    },
+    {
+      "file": "T42_association_rule_apriori/solusi_2.py",
+      "returncode": 0,
+      "stdout_tail": "=== POLA PEMBELIAN DENGAN DATAFRAME ===\nRingkasan matriks transaksi: (34, 7)\nJumlah item sering: 6\nMinimum support: 0.18\nAturan yang terbentuk: 16\nberas -> biskuit,minyak support 0.235 confidence 0.4 lift 1.36\nbiskuit,minyak -> beras support 0.235 confidence 0.8 lift 1.36\nminyak -> beras support 0.471 confidence 0.727 lift 1.236\nberas -> minyak support 0.471 confidence 0.8 lift 1.236\nminyak -> beras,biskuit support 0.235 confidence 0.364 lift 1.236\nberas,biskuit -> minyak support 0.235 confidence 0.8 lift 1.236\nContoh transaksi pertama: ['ayam', 'minyak', 'teh']\n",
+      "stderr_tail": ""
+    },
+    {
+      "file": "T42_association_rule_apriori/solusi_3.py",
+      "returncode": 0,
+      "stdout_tail": "=== MINING ASOSIASI PRODUK ===\nTransaksi diproses: 36\nItem yang dipertimbangkan: ['mie', 'sosis', 'telur', 'sambal', 'air', 'roti']\nBanyak frequent itemset: 7\nJumlah aturan: 4\nJika ['sambal'] maka ['mie'] | S: 0.5 C: 1.0 L: 1.565\nJika ['mie'] maka ['sambal'] | S: 0.5 C: 0.783 L: 1.565\nJika ['telur'] maka ['mie'] | S: 0.222 C: 0.8 L: 1.252\nJika ['mie'] maka ['telur'] | S: 0.222 C: 0.348 L: 1.252\n",
+      "stderr_tail": ""
+    },
+    {
+      "file": "T42_association_rule_apriori/solusi_4.py",
+      "returncode": 0,
+      "stdout_tail": "=== APRIORI MENGGUNAKAN MATRIKS BOOLEAN ===\nUkuran transaksi: (38, 6)\nBatas dukungan minimum: 0.21\nFrequent itemset ditemukan: 10\n['madu'] => ['pisang'] support 0.211 confidence 0.8 lift 1.689\n['pisang'] => ['madu'] support 0.211 confidence 0.444 lift 1.689\n['sereal'] => ['yogurt'] support 0.368 confidence 0.933 lift 1.419\n['yogurt'] => ['sereal'] support 0.368 confidence 0.56 lift 1.419\n['apel'] => ['yogurt'] support 0.316 confidence 0.8 lift 1.216\n['yogurt'] => ['apel'] support 0.316 confidence 0.48 lift 1.216\nJumlah keranjang yang memuat sereal: 15\nItem dengan support individual:\napel 0.395\npisang 0.474\njeruk 0.342\nsereal 0.395\nyogurt 0.658\nmadu 0.263\nJumlah transaksi kosong: 1\n",
+      "stderr_tail": ""
+    },
+    {
+      "file": "T42_association_rule_apriori/tulis_ulang_1.py",
+      "returncode": 0,
+      "stdout_tail": "=== HASIL POLA KERANJANG ===\nTotal data belanja: 30 | item: ['roti', 'susu', 'telur', 'kopi', 'gula', 'keju']\nAmbang minimum support: 0.2\nPola yang memenuhi: 6\n['roti'] menuju ['susu'] 0.4 0.75 1.875\n['susu'] menuju ['roti'] 0.4 1.0 1.875\nAturan terbentuk: 2\n",
+      "stderr_tail": ""
+    },
+    {
+      "file": "T42_association_rule_apriori/tulis_ulang_2.py",
+      "returncode": 0,
+      "stdout_tail": "=== RANGKUMAN ASOSIASI DARI TABEL TRANSAKSI ===\nDimensi tabel: (34, 7)\nBatas minimum: 0.18\nJumlah itemset: 12\nberas ke biskuit,minyak support 0.235 confidence 0.4 lift 1.36\nbiskuit,minyak ke beras support 0.235 confidence 0.8 lift 1.36\nberas ke minyak support 0.471 confidence 0.8 lift 1.236\nminyak ke beras support 0.471 confidence 0.727 lift 1.236\nminyak ke beras,biskuit support 0.235 confidence 0.364 lift 1.236\nberas,biskuit ke minyak support 0.235 confidence 0.8 lift 1.236\nIsi baris pertama: ['ayam', 'minyak', 'teh']\n",
+      "stderr_tail": ""
+    }
+  ],
+  "batch5_line_range": [
+    60,
+    77
+  ]
+}

@@ -1,0 +1,46 @@
+﻿file_a,file_b,similarity_persen,prediksi,label_aktual,benar
+mhs_01.py,mhs_02.ipynb,4.17,Tidak Mirip,Tidak Mirip,True
+mhs_01.py,mhs_03.py,7.14,Tidak Mirip,Tidak Mirip,True
+mhs_01.py,mhs_04.ipynb,8.0,Tidak Mirip,Tidak Mirip,True
+mhs_01.py,mhs_05.py,3.85,Tidak Mirip,Tidak Mirip,True
+mhs_01.py,mhs_06.ipynb,8.51,Tidak Mirip,Tidak Mirip,True
+mhs_01.py,mhs_07.py,8.7,Tidak Mirip,Tidak Mirip,True
+mhs_01.py,mhs_08.ipynb,16.0,Tidak Mirip,Sangat Mirip,False
+mhs_01.py,mhs_09.py,6.56,Tidak Mirip,Tidak Mirip,True
+mhs_01.py,mhs_10.ipynb,4.26,Tidak Mirip,Tidak Mirip,True
+mhs_02.ipynb,mhs_03.py,3.7,Tidak Mirip,Tidak Mirip,True
+mhs_02.ipynb,mhs_04.ipynb,4.17,Tidak Mirip,Tidak Mirip,True
+mhs_02.ipynb,mhs_05.py,0.0,Tidak Mirip,Tidak Mirip,True
+mhs_02.ipynb,mhs_06.ipynb,8.89,Tidak Mirip,Tidak Mirip,True
+mhs_02.ipynb,mhs_07.py,0.0,Tidak Mirip,Tidak Mirip,True
+mhs_02.ipynb,mhs_08.ipynb,4.17,Tidak Mirip,Tidak Mirip,True
+mhs_02.ipynb,mhs_09.py,3.39,Tidak Mirip,Tidak Mirip,True
+mhs_02.ipynb,mhs_10.ipynb,0.0,Tidak Mirip,Tidak Mirip,True
+mhs_03.py,mhs_04.ipynb,3.57,Tidak Mirip,Tidak Mirip,True
+mhs_03.py,mhs_05.py,10.34,Tidak Mirip,Tidak Mirip,True
+mhs_03.py,mhs_06.ipynb,7.55,Tidak Mirip,Tidak Mirip,True
+mhs_03.py,mhs_07.py,3.85,Tidak Mirip,Tidak Mirip,True
+mhs_03.py,mhs_08.ipynb,7.14,Tidak Mirip,Tidak Mirip,True
+mhs_03.py,mhs_09.py,71.64,Mirip,Sangat Mirip,False
+mhs_03.py,mhs_10.ipynb,11.32,Tidak Mirip,Tidak Mirip,True
+mhs_04.ipynb,mhs_05.py,3.85,Tidak Mirip,Tidak Mirip,True
+mhs_04.ipynb,mhs_06.ipynb,8.51,Tidak Mirip,Tidak Mirip,True
+mhs_04.ipynb,mhs_07.py,8.7,Tidak Mirip,Tidak Mirip,True
+mhs_04.ipynb,mhs_08.ipynb,8.0,Tidak Mirip,Tidak Mirip,True
+mhs_04.ipynb,mhs_09.py,3.28,Tidak Mirip,Tidak Mirip,True
+mhs_04.ipynb,mhs_10.ipynb,4.26,Tidak Mirip,Tidak Mirip,True
+mhs_05.py,mhs_06.ipynb,4.08,Tidak Mirip,Tidak Mirip,True
+mhs_05.py,mhs_07.py,4.17,Tidak Mirip,Tidak Mirip,True
+mhs_05.py,mhs_08.ipynb,3.85,Tidak Mirip,Tidak Mirip,True
+mhs_05.py,mhs_09.py,9.52,Tidak Mirip,Tidak Mirip,True
+mhs_05.py,mhs_10.ipynb,48.98,Mirip,Mirip,True
+mhs_06.ipynb,mhs_07.py,4.65,Tidak Mirip,Tidak Mirip,True
+mhs_06.ipynb,mhs_08.ipynb,8.51,Tidak Mirip,Tidak Mirip,True
+mhs_06.ipynb,mhs_09.py,6.9,Tidak Mirip,Tidak Mirip,True
+mhs_06.ipynb,mhs_10.ipynb,4.55,Tidak Mirip,Tidak Mirip,True
+mhs_07.py,mhs_08.ipynb,4.35,Tidak Mirip,Tidak Mirip,True
+mhs_07.py,mhs_09.py,3.51,Tidak Mirip,Tidak Mirip,True
+mhs_07.py,mhs_10.ipynb,4.65,Tidak Mirip,Tidak Mirip,True
+mhs_08.ipynb,mhs_09.py,6.56,Tidak Mirip,Tidak Mirip,True
+mhs_08.ipynb,mhs_10.ipynb,4.26,Tidak Mirip,Tidak Mirip,True
+mhs_09.py,mhs_10.ipynb,10.34,Tidak Mirip,Tidak Mirip,True

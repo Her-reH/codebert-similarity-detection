@@ -1,0 +1,79 @@
+{
+  "folder": "C:\\Users\\Pongo\\CodeBERT_App\\uji6",
+  "labels_csv": "C:\\Users\\Pongo\\CodeBERT_App\\uji6\\labels.csv",
+  "file_count": 35,
+  "pair_count": 595,
+  "pairs_defaulted_to_tidak_mirip": 583,
+  "model": "C:\\Users\\Pongo\\CodeBERT_App\\data\\models\\codebert_svm.joblib",
+  "svm": {
+    "accuracy": 0.8890756302521008,
+    "precision_macro": 0.6853529895345508,
+    "recall_macro": 0.7079800702442212,
+    "f1_macro": 0.5506834139745532,
+    "precision_weighted": 0.9902103064186851,
+    "recall_weighted": 0.8890756302521008,
+    "f1_weighted": 0.9328719404285833,
+    "confusion_matrix": [
+      [
+        522,
+        61,
+        0
+      ],
+      [
+        1,
+        4,
+        0
+      ],
+      [
+        0,
+        4,
+        3
+      ]
+    ],
+    "classification_report": {
+      "Tidak Mirip": {
+        "precision": 0.9980879541108987,
+        "recall": 0.8953687821612349,
+        "f1-score": 0.9439421338155516,
+        "support": 583.0
+      },
+      "Mirip": {
+        "precision": 0.057971014492753624,
+        "recall": 0.8,
+        "f1-score": 0.10810810810810811,
+        "support": 5.0
+      },
+      "Sangat Mirip": {
+        "precision": 1.0,
+        "recall": 0.42857142857142855,
+        "f1-score": 0.6,
+        "support": 7.0
+      },
+      "accuracy": 0.8890756302521008,
+      "macro avg": {
+        "precision": 0.6853529895345508,
+        "recall": 0.7079800702442212,
+        "f1-score": 0.5506834139745532,
+        "support": 595.0
+      },
+      "weighted avg": {
+        "precision": 0.9902103064186851,
+        "recall": 0.8890756302521008,
+        "f1-score": 0.9328719404285833,
+        "support": 595.0
+      }
+    },
+    "class_labels": [
+      0,
+      1,
+      2
+    ],
+    "f1_macro_present_classes": 0.5506834139745532,
+    "present_classes": [
+      0,
+      1,
+      2
+    ]
+  },
+  "note": "Benchmark kecil bersifat indikatif, bukan estimasi generalisasi. Gunakan bersama metrik test set dari laporan training."
+}

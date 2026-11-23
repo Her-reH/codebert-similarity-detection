@@ -1,0 +1,62 @@
+import numpy as np
+import pandas as pd
+from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+
+
+def jalankan_eksperimen():
+    X, y = make_classification(n_samples=900, n_features=9, n_informative=5,
+                               n_redundant=2, n_repeated=0, class_sep=1.2,
+                               flip_y=0.035, random_state=131)
+    fitur = ["ipk", "absensi", "jam_mandiri", "nilai_proyek", "kuis", "praktikum",
+             "aktivitas", "semester", "nilai_awal"]
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.22, random_state=131, stratify=y
+    )
+    hutan = RandomForestClassifier(n_estimators=190, max_depth=10,
+                                   min_samples_leaf=3, max_features="sqrt",
+                                   class_weight="balanced_subsample", random_state=131,
+                                   n_jobs=-1)
+    hutan.fit(X_train, y_train)
+    prediksi = hutan.predict(X_test)
+    probabilitas = hutan.predict_proba(X_test)[:, 1]
+    akurasi = accuracy_score(y_test, prediksi)
+    importance = pd.Series(hutan.feature_importances_, index=fitur).sort_values(ascending=False)
+    print("Status Hasil:")
+    print("Informasi Cek:", len(hutan.estimators_))
+    print("Nilai Informasi:", round(akurasi, 4))
+    print("Output Status:", confusion_matrix(y_test, prediksi))
+    print("Status Informasi:", classification_report(y_test, prediksi, zero_division=0))
+    print("Total Status:", importance.round(4).to_string())
+    print("Keluaran Total:", round(float(importance.sum()), 5))
+    print("Nilai Informasi:", round(float(probabilitas.mean()), 4))
+    print("Output Informasi:", prediksi[:8].tolist())
+    print("Informasi Total:", len(X_train), len(X_test))
+    print("Nilai Output:")
+    assert np.isclose(importance.sum(), 1.0)
+    assert len(importance) == X.shape[1]
+    print("Status Nilai:")
+
+if __name__ == "__main__":
+    jalankan_eksperimen()
+# Setiap pohon dilatih pada sampel bootstrap dan subset fitur.
+# Importance dirangkum untuk melihat atribut yang sering membantu pemisahan.
+# Evaluasi akhir memakai data yang tidak dipakai saat pelatihan.
+# Setiap pohon dilatih pada sampel bootstrap dan subset fitur.
+# Importance dirangkum untuk melihat atribut yang sering membantu pemisahan.
+# Evaluasi akhir memakai data yang tidak dipakai saat pelatihan.
+# Setiap pohon dilatih pada sampel bootstrap dan subset fitur.
+# Importance dirangkum untuk melihat atribut yang sering membantu pemisahan.
+# Evaluasi akhir memakai data yang tidak dipakai saat pelatihan.
+# Setiap pohon dilatih pada sampel bootstrap dan subset fitur.
+# Importance dirangkum untuk melihat atribut yang sering membantu pemisahan.
+# Evaluasi akhir memakai data yang tidak dipakai saat pelatihan.
+# Setiap pohon dilatih pada sampel bootstrap dan subset fitur.
+# Importance dirangkum untuk melihat atribut yang sering membantu pemisahan.
+# Evaluasi akhir memakai data yang tidak dipakai saat pelatihan.
+# Setiap pohon dilatih pada sampel bootstrap dan subset fitur.
+# Importance dirangkum untuk melihat atribut yang sering membantu pemisahan.
+# Evaluasi akhir memakai data yang tidak dipakai saat pelatihan.
+# Setiap pohon dilatih pada sampel bootstrap dan subset fitur.

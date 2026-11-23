@@ -1,0 +1,384 @@
+{
+  "batch": 2,
+  "topics": [
+    "T11_forecasting_fitur_lag",
+    "T12_klasifikasi_kelulusan",
+    "T13_logreg_dari_nol",
+    "T14_knn_pemilihan_k",
+    "T15_knn_dari_nol",
+    "T16_decision_tree",
+    "T17_decision_tree_dari_nol",
+    "T18_random_forest_importance",
+    "T19_boosting",
+    "T20_svm_kernel"
+  ],
+  "files_created": 60,
+  "syntax_compilation_passed": 60,
+  "execution_passed": 60,
+  "execution_failed": 0,
+  "validation_note": "Seluruh 60 file diuji dengan menjalankannya secara langsung. Seluruhnya berhasil; dua file tulis_ulang pada T19 diperbaiki pada parameter estimator AdaBoost dan diuji ulang.",
+  "line_count_min": 62,
+  "line_count_max": 90,
+  "results": [
+    {
+      "file": "T11_forecasting_fitur_lag/solusi_1.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T11_forecasting_fitur_lag/solusi_2.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T11_forecasting_fitur_lag/solusi_3.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T11_forecasting_fitur_lag/solusi_4.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T11_forecasting_fitur_lag/tulis_ulang_1.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T11_forecasting_fitur_lag/tulis_ulang_2.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T12_klasifikasi_kelulusan/solusi_1.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T12_klasifikasi_kelulusan/solusi_2.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T12_klasifikasi_kelulusan/solusi_3.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T12_klasifikasi_kelulusan/solusi_4.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T12_klasifikasi_kelulusan/tulis_ulang_1.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T12_klasifikasi_kelulusan/tulis_ulang_2.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T13_logreg_dari_nol/solusi_1.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T13_logreg_dari_nol/solusi_2.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 67
+    },
+    {
+      "file": "T13_logreg_dari_nol/solusi_3.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 68
+    },
+    {
+      "file": "T13_logreg_dari_nol/solusi_4.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 67
+    },
+    {
+      "file": "T13_logreg_dari_nol/tulis_ulang_1.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T13_logreg_dari_nol/tulis_ulang_2.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 67
+    },
+    {
+      "file": "T14_knn_pemilihan_k/solusi_1.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T14_knn_pemilihan_k/solusi_2.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T14_knn_pemilihan_k/solusi_3.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T14_knn_pemilihan_k/solusi_4.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T14_knn_pemilihan_k/tulis_ulang_1.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T14_knn_pemilihan_k/tulis_ulang_2.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T15_knn_dari_nol/solusi_1.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T15_knn_dari_nol/solusi_2.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T15_knn_dari_nol/solusi_3.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T15_knn_dari_nol/solusi_4.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T15_knn_dari_nol/tulis_ulang_1.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T15_knn_dari_nol/tulis_ulang_2.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T16_decision_tree/solusi_1.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T16_decision_tree/solusi_2.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T16_decision_tree/solusi_3.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T16_decision_tree/solusi_4.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T16_decision_tree/tulis_ulang_1.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T16_decision_tree/tulis_ulang_2.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T17_decision_tree_dari_nol/solusi_1.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 84
+    },
+    {
+      "file": "T17_decision_tree_dari_nol/solusi_2.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 89
+    },
+    {
+      "file": "T17_decision_tree_dari_nol/solusi_3.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 90
+    },
+    {
+      "file": "T17_decision_tree_dari_nol/solusi_4.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 89
+    },
+    {
+      "file": "T17_decision_tree_dari_nol/tulis_ulang_1.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 84
+    },
+    {
+      "file": "T17_decision_tree_dari_nol/tulis_ulang_2.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 89
+    },
+    {
+      "file": "T18_random_forest_importance/solusi_1.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T18_random_forest_importance/solusi_2.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T18_random_forest_importance/solusi_3.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T18_random_forest_importance/solusi_4.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T18_random_forest_importance/tulis_ulang_1.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T18_random_forest_importance/tulis_ulang_2.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T19_boosting/solusi_1.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T19_boosting/solusi_2.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T19_boosting/solusi_3.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T19_boosting/solusi_4.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T19_boosting/tulis_ulang_1.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T19_boosting/tulis_ulang_2.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T20_svm_kernel/solusi_1.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T20_svm_kernel/solusi_2.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T20_svm_kernel/solusi_3.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T20_svm_kernel/solusi_4.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T20_svm_kernel/tulis_ulang_1.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    },
+    {
+      "file": "T20_svm_kernel/tulis_ulang_2.py",
+      "compile": "PASS",
+      "execution": "PASS",
+      "lines": 62
+    }
+  ]
+}

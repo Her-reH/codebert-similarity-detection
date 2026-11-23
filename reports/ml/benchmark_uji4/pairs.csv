@@ -1,0 +1,596 @@
+﻿file_a,file_b,ground_truth,ground_truth_name,svm_label,svm_name,svm_correct,verifikasi_menaikkan,svm_decision_margin,cosine_whitened,cosine_raw,supporting_score,coverage_a,coverage_b,review_flag
+mhs_01.py,mhs_02.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0305364850037917,0.517,0.988801,7.29,6.25,8.33,
+mhs_01.py,mhs_03.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0122984398779926,0.4739,0.986089,6.97,6.25,7.69,
+mhs_01.py,mhs_04.py,0,Tidak Mirip,1,Mirip,False,False,0.9847145291024024,0.5455,0.990689,6.7,6.25,7.14,"Nilai kemiripan 6.70% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_01.py,mhs_05.py,1,Mirip,1,Mirip,True,False,1.4253631531874253,0.8665,0.995593,73.12,81.25,65.0,
+mhs_01.py,mhs_06.py,0,Tidak Mirip,1,Mirip,False,False,1.4953351937784938,0.6787,0.990082,41.83,37.5,46.15,
+mhs_01.py,mhs_07.py,0,Tidak Mirip,1,Mirip,False,False,1.2986317814877686,0.5953,0.993018,19.38,18.75,20.0,"Nilai kemiripan 19.38% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_01.py,mhs_08.py,0,Tidak Mirip,1,Mirip,False,False,1.3618996288363086,0.5995,0.995444,20.09,18.75,21.43,"Nilai kemiripan 20.09% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_01.py,mhs_09.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0698100121446348,0.4878,0.994594,12.92,12.5,13.33,
+mhs_01.py,mhs_10.py,0,Tidak Mirip,1,Mirip,False,False,1.2815606734658376,0.6315,0.995529,18.2,18.75,17.65,"Nilai kemiripan 18.20% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_01.py,mhs_11.py,0,Tidak Mirip,1,Mirip,False,False,1.1748854250807304,0.589,0.99076,7.67,6.25,9.09,"Nilai kemiripan 7.67% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_01.py,mhs_12.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.2225595091715946,0.7018,0.996288,25.0,25.0,25.0,
+mhs_01.py,mhs_13.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0544395523470742,0.6218,0.996147,20.91,18.75,23.08,
+mhs_01.py,mhs_14.py,0,Tidak Mirip,1,Mirip,False,False,1.1022211687614785,0.5069,0.992629,6.97,6.25,7.69,"Nilai kemiripan 6.97% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_01.py,mhs_15.py,0,Tidak Mirip,1,Mirip,False,False,1.0393834585128758,0.6642,0.993747,6.07,6.25,5.88,"Nilai kemiripan 6.07% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_01.py,mhs_16.py,0,Tidak Mirip,1,Mirip,False,False,1.2453118848169127,0.4799,0.991772,23.03,25.0,21.05,"Nilai kemiripan 23.03% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_01.py,mhs_17.py,0,Tidak Mirip,1,Mirip,False,False,1.118357013225235,0.5454,0.98988,18.75,18.75,18.75,"Nilai kemiripan 18.75% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_01.py,mhs_18.py,0,Tidak Mirip,1,Mirip,False,False,1.07347563366632,0.6199,0.994606,6.7,6.25,7.14,"Nilai kemiripan 6.70% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_01.py,mhs_19.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.4554304914208531,0.6565,0.996296,20.91,18.75,23.08,
+mhs_01.py,mhs_20.py,0,Tidak Mirip,1,Mirip,False,False,1.1373898374164928,0.5981,0.99094,7.67,6.25,9.09,"Nilai kemiripan 7.67% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_01.py,mhs_21.py,1,Mirip,1,Mirip,True,False,1.4462452726331472,0.8763,0.996328,73.12,81.25,65.0,
+mhs_01.py,mhs_22.py,0,Tidak Mirip,1,Mirip,False,False,1.1750404013853957,0.5367,0.989205,29.17,25.0,33.33,"Nilai kemiripan 29.17% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_01.py,mhs_23.py,0,Tidak Mirip,0,Tidak Mirip,True,False,0.9641739149608897,0.5632,0.992176,21.88,18.75,25.0,
+mhs_01.py,mhs_24.py,0,Tidak Mirip,1,Mirip,False,False,1.078852948771489,0.46,0.989817,7.67,6.25,9.09,"Nilai kemiripan 7.67% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_01.py,mhs_25.py,0,Tidak Mirip,1,Mirip,False,False,1.064297414577638,0.5108,0.981129,8.68,6.25,11.11,"Nilai kemiripan 8.68% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_01.py,mhs_26.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.05473139936702,0.493,0.991729,11.01,12.5,9.52,
+mhs_01.py,mhs_27.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.323462833794157,0.6978,0.996604,12.5,12.5,12.5,
+mhs_01.py,mhs_28.py,0,Tidak Mirip,1,Mirip,False,False,1.1818379250812543,0.5988,0.995057,25.0,25.0,25.0,"Nilai kemiripan 25.00% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_01.py,mhs_29.py,0,Tidak Mirip,1,Mirip,False,False,1.3112649403866867,0.5927,0.995141,26.79,25.0,28.57,"Nilai kemiripan 26.79% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_01.py,mhs_30.py,0,Tidak Mirip,1,Mirip,False,False,1.2037640420479652,0.5562,0.991555,5.51,6.25,4.76,"Nilai kemiripan 5.51% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_01.py,mhs_31.py,0,Tidak Mirip,1,Mirip,False,False,1.270573000716252,0.5495,0.99348,13.39,12.5,14.29,"Nilai kemiripan 13.39% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_01.py,mhs_32.py,0,Tidak Mirip,1,Mirip,False,False,1.0784919759725047,0.6372,0.996103,6.46,6.25,6.67,"Nilai kemiripan 6.46% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_01.py,mhs_33.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0122984398779926,0.4739,0.986089,6.97,6.25,7.69,
+mhs_01.py,mhs_34.py,0,Tidak Mirip,1,Mirip,False,False,1.2690632335572118,0.5486,0.992901,13.39,12.5,14.29,"Nilai kemiripan 13.39% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_01.py,mhs_35.py,0,Tidak Mirip,1,Mirip,False,False,1.0691491020580393,0.6123,0.991819,6.7,6.25,7.14,"Nilai kemiripan 6.70% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_03.py,0,Tidak Mirip,1,Mirip,False,False,1.4589749355957031,0.8,0.996103,24.04,25.0,23.08,"Nilai kemiripan 24.04% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_04.py,2,Sangat Mirip,2,Sangat Mirip,True,False,0.9999332101313709,0.9768,0.999498,92.86,100.0,85.71,
+mhs_02.py,mhs_05.py,0,Tidak Mirip,1,Mirip,False,False,1.2234777960380587,0.5271,0.988942,20.0,25.0,15.0,"Nilai kemiripan 20.00% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_06.py,0,Tidak Mirip,1,Mirip,False,False,1.0647971637006006,0.7351,0.996586,8.01,8.33,7.69,"Nilai kemiripan 8.01% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_07.py,0,Tidak Mirip,1,Mirip,False,False,1.1238627197550957,0.8153,0.995359,22.5,25.0,20.0,"Nilai kemiripan 22.50% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_08.py,0,Tidak Mirip,1,Mirip,False,False,1.1039995603102983,0.7656,0.992728,7.74,8.33,7.14,"Nilai kemiripan 7.74% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_09.py,0,Tidak Mirip,1,Mirip,False,False,1.0870182235910169,0.5371,0.987422,7.5,8.33,6.67,"Nilai kemiripan 7.50% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_10.py,0,Tidak Mirip,1,Mirip,False,False,1.1007531458909805,0.7354,0.992061,7.11,8.33,5.88,"Nilai kemiripan 7.11% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_11.py,0,Tidak Mirip,1,Mirip,False,False,1.2018505772825856,0.8179,0.996862,17.42,16.67,18.18,"Nilai kemiripan 17.42% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_12.py,0,Tidak Mirip,1,Mirip,False,False,1.3862734957117748,0.7439,0.990438,21.88,25.0,18.75,"Nilai kemiripan 21.88% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_13.py,0,Tidak Mirip,1,Mirip,False,False,1.080871145931171,0.6823,0.994232,8.01,8.33,7.69,"Nilai kemiripan 8.01% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_14.py,0,Tidak Mirip,1,Mirip,False,False,1.3667791504985258,0.7954,0.993259,16.03,16.67,15.38,"Nilai kemiripan 16.03% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_15.py,0,Tidak Mirip,1,Mirip,False,False,1.3824886476541804,0.611,0.993345,21.32,25.0,17.65,"Nilai kemiripan 21.32% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_16.py,0,Tidak Mirip,1,Mirip,False,False,1.226827661803889,0.6029,0.989994,6.8,8.33,5.26,"Nilai kemiripan 6.80% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_17.py,0,Tidak Mirip,1,Mirip,False,False,1.4410948486659336,0.7574,0.990474,21.88,25.0,18.75,"Nilai kemiripan 21.88% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_18.py,0,Tidak Mirip,1,Mirip,False,False,1.1607740547884116,0.7102,0.995012,15.48,16.67,14.29,"Nilai kemiripan 15.48% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_19.py,0,Tidak Mirip,1,Mirip,False,False,1.3960306326831495,0.6961,0.994096,16.03,16.67,15.38,"Nilai kemiripan 16.03% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_20.py,0,Tidak Mirip,1,Mirip,False,False,1.0852551980229799,0.7973,0.996998,17.42,16.67,18.18,"Nilai kemiripan 17.42% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_21.py,0,Tidak Mirip,1,Mirip,False,False,1.2221257075187466,0.5297,0.989863,20.0,25.0,15.0,"Nilai kemiripan 20.00% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_22.py,0,Tidak Mirip,1,Mirip,False,False,1.0510418078076504,0.7673,0.993274,8.33,8.33,8.33,"Nilai kemiripan 8.33% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_23.py,0,Tidak Mirip,1,Mirip,False,False,1.1964894977143725,0.7854,0.993638,16.67,16.67,16.67,"Nilai kemiripan 16.67% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_24.py,0,Tidak Mirip,1,Mirip,False,False,1.1677177367669929,0.7649,0.994356,8.71,8.33,9.09,"Nilai kemiripan 8.71% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_25.py,0,Tidak Mirip,1,Mirip,False,False,1.493678937410289,0.8236,0.992248,19.44,16.67,22.22,"Nilai kemiripan 19.44% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_26.py,0,Tidak Mirip,1,Mirip,False,False,1.429867624692387,0.6616,0.991952,19.64,25.0,14.29,"Nilai kemiripan 19.64% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_27.py,0,Tidak Mirip,1,Mirip,False,False,1.412735543721162,0.7306,0.990158,21.88,25.0,18.75,"Nilai kemiripan 21.88% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_28.py,0,Tidak Mirip,1,Mirip,False,False,1.091425799031318,0.65,0.991303,7.29,8.33,6.25,"Nilai kemiripan 7.29% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_29.py,0,Tidak Mirip,1,Mirip,False,False,1.0833484411010037,0.6784,0.9933,7.74,8.33,7.14,"Nilai kemiripan 7.74% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_30.py,0,Tidak Mirip,1,Mirip,False,False,1.4017610159208262,0.6715,0.992062,19.64,25.0,14.29,"Nilai kemiripan 19.64% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_31.py,0,Tidak Mirip,1,Mirip,False,False,1.2496466170962073,0.6322,0.989201,7.74,8.33,7.14,"Nilai kemiripan 7.74% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_32.py,0,Tidak Mirip,1,Mirip,False,False,1.1182373442271802,0.6873,0.993403,30.0,33.33,26.67,
+mhs_02.py,mhs_33.py,0,Tidak Mirip,1,Mirip,False,False,1.4589749355957031,0.8,0.996103,24.04,25.0,23.08,"Nilai kemiripan 24.04% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_34.py,0,Tidak Mirip,1,Mirip,False,False,1.2376924096904314,0.623,0.988622,7.74,8.33,7.14,"Nilai kemiripan 7.74% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_02.py,mhs_35.py,0,Tidak Mirip,1,Mirip,False,False,1.5057680939108011,0.7985,0.993285,30.95,33.33,28.57,
+mhs_03.py,mhs_04.py,0,Tidak Mirip,1,Mirip,False,False,1.4412884657112905,0.8055,0.995632,22.25,23.08,21.43,"Nilai kemiripan 22.25% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_03.py,mhs_05.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0109187989145922,0.5067,0.989807,19.04,23.08,15.0,
+mhs_03.py,mhs_06.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.1897677091902414,0.7004,0.991921,7.69,7.69,7.69,
+mhs_03.py,mhs_07.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.480946405072223,0.6926,0.995343,7.18,7.69,6.67,
+mhs_03.py,mhs_08.py,0,Tidak Mirip,1,Mirip,False,False,1.2502712717957052,0.672,0.988131,14.84,15.38,14.29,"Nilai kemiripan 14.84% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_03.py,mhs_09.py,0,Tidak Mirip,1,Mirip,False,False,1.0372028843812306,0.5043,0.98696,14.36,15.38,13.33,"Nilai kemiripan 14.36% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_03.py,mhs_10.py,0,Tidak Mirip,1,Mirip,False,False,1.2124496919739338,0.6026,0.98837,13.57,15.38,11.76,"Nilai kemiripan 13.57% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_03.py,mhs_11.py,0,Tidak Mirip,1,Mirip,False,False,1.0714593293899153,0.6483,0.995417,8.39,7.69,9.09,"Nilai kemiripan 8.39% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_03.py,mhs_12.py,0,Tidak Mirip,1,Mirip,False,False,1.2561426619452025,0.615,0.984668,20.91,23.08,18.75,"Nilai kemiripan 20.91% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_03.py,mhs_13.py,0,Tidak Mirip,0,Tidak Mirip,True,False,0.9810910313519423,0.5381,0.990418,7.69,7.69,7.69,
+mhs_03.py,mhs_14.py,0,Tidak Mirip,1,Mirip,False,False,1.3550860243710432,0.7121,0.989168,7.69,7.69,7.69,"Nilai kemiripan 7.69% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_03.py,mhs_15.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0304430226866765,0.6257,0.989912,27.15,30.77,23.53,
+mhs_03.py,mhs_16.py,0,Tidak Mirip,1,Mirip,False,False,1.1020915244546408,0.5101,0.988224,6.48,7.69,5.26,"Nilai kemiripan 6.48% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_03.py,mhs_17.py,0,Tidak Mirip,1,Mirip,False,False,1.3824901869752608,0.7002,0.983088,20.91,23.08,18.75,"Nilai kemiripan 20.91% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_03.py,mhs_18.py,0,Tidak Mirip,1,Mirip,False,False,1.0435412746471617,0.667,0.990803,7.42,7.69,7.14,"Nilai kemiripan 7.42% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_03.py,mhs_19.py,0,Tidak Mirip,0,Tidak Mirip,True,False,0.9978096144925861,0.5514,0.99074,7.69,7.69,7.69,
+mhs_03.py,mhs_20.py,0,Tidak Mirip,1,Mirip,False,False,1.078007787543656,0.6469,0.995481,8.39,7.69,9.09,"Nilai kemiripan 8.39% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_03.py,mhs_21.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0116925459807118,0.5081,0.990075,50.77,61.54,40.0,"Nilai kemiripan 50.77% termasuk rentang Mirip (30% hingga 79%), sedangkan kategori dari SVM adalah Tidak Mirip. Periksa manual."
+mhs_03.py,mhs_22.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.4771352359617174,0.678,0.987758,8.01,7.69,8.33,
+mhs_03.py,mhs_23.py,0,Tidak Mirip,1,Mirip,False,False,1.2977101789082588,0.7285,0.994653,24.04,23.08,25.0,"Nilai kemiripan 24.04% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_03.py,mhs_24.py,0,Tidak Mirip,1,Mirip,False,False,1.1690951851001066,0.7563,0.995871,8.39,7.69,9.09,"Nilai kemiripan 8.39% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_03.py,mhs_25.py,0,Tidak Mirip,1,Mirip,False,False,1.263929155344404,0.7378,0.995306,9.4,7.69,11.11,"Nilai kemiripan 9.40% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_03.py,mhs_26.py,0,Tidak Mirip,1,Mirip,False,False,1.4460457290648314,0.6542,0.988151,31.14,38.46,23.81,
+mhs_03.py,mhs_27.py,0,Tidak Mirip,1,Mirip,False,False,1.229214992319414,0.5953,0.984649,20.91,23.08,18.75,"Nilai kemiripan 20.91% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_03.py,mhs_28.py,0,Tidak Mirip,1,Mirip,False,False,1.1101853772867876,0.5192,0.985497,6.97,7.69,6.25,"Nilai kemiripan 6.97% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_03.py,mhs_29.py,0,Tidak Mirip,1,Mirip,False,False,1.093648115997708,0.6116,0.98892,7.42,7.69,7.14,"Nilai kemiripan 7.42% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_03.py,mhs_30.py,0,Tidak Mirip,1,Mirip,False,False,1.3956907399862988,0.579,0.98815,18.68,23.08,14.29,"Nilai kemiripan 18.68% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_03.py,mhs_31.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.016001072937265,0.4976,0.983413,7.42,7.69,7.14,
+mhs_03.py,mhs_32.py,0,Tidak Mirip,1,Mirip,False,False,1.5173325587198756,0.6829,0.992652,28.72,30.77,26.67,"Nilai kemiripan 28.72% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_03.py,mhs_33.py,2,Sangat Mirip,2,Sangat Mirip,True,False,1.0706924932882782,1.0,1.0,100.0,100.0,100.0,
+mhs_03.py,mhs_34.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.022630962393348,0.4733,0.982279,22.25,23.08,21.43,
+mhs_03.py,mhs_35.py,0,Tidak Mirip,1,Mirip,False,False,1.3640537398854786,0.6732,0.986154,22.25,23.08,21.43,"Nilai kemiripan 22.25% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_04.py,mhs_05.py,0,Tidak Mirip,1,Mirip,False,False,1.1842692199172782,0.5403,0.990501,18.21,21.43,15.0,"Nilai kemiripan 18.21% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_04.py,mhs_06.py,0,Tidak Mirip,1,Mirip,False,False,1.0922343680160986,0.7773,0.996713,7.42,7.14,7.69,"Nilai kemiripan 7.42% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_04.py,mhs_07.py,0,Tidak Mirip,1,Mirip,False,False,1.2444886611888015,0.8372,0.996089,6.9,7.14,6.67,"Nilai kemiripan 6.90% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_04.py,mhs_08.py,0,Tidak Mirip,1,Mirip,False,False,1.0727450226338726,0.7719,0.994374,7.14,7.14,7.14,"Nilai kemiripan 7.14% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_04.py,mhs_09.py,0,Tidak Mirip,1,Mirip,False,False,1.0794786617754315,0.5451,0.989353,6.9,7.14,6.67,"Nilai kemiripan 6.90% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_04.py,mhs_10.py,0,Tidak Mirip,1,Mirip,False,False,1.0668711185083897,0.7422,0.993935,6.51,7.14,5.88,"Nilai kemiripan 6.51% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_04.py,mhs_11.py,0,Tidak Mirip,1,Mirip,False,False,1.2137561721877042,0.7884,0.995932,32.47,28.57,36.36,
+mhs_04.py,mhs_12.py,0,Tidak Mirip,1,Mirip,False,False,1.2289878921348463,0.7488,0.992449,20.09,21.43,18.75,"Nilai kemiripan 20.09% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_04.py,mhs_13.py,0,Tidak Mirip,1,Mirip,False,False,1.0455194871776958,0.7158,0.995699,7.42,7.14,7.69,"Nilai kemiripan 7.42% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_04.py,mhs_14.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0780597748112126,0.8135,0.995067,22.25,21.43,23.08,
+mhs_04.py,mhs_15.py,0,Tidak Mirip,1,Mirip,False,False,1.294871835373503,0.6244,0.995031,19.54,21.43,17.65,"Nilai kemiripan 19.54% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_04.py,mhs_16.py,0,Tidak Mirip,1,Mirip,False,False,1.2350901380695618,0.5913,0.990719,6.2,7.14,5.26,"Nilai kemiripan 6.20% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_04.py,mhs_17.py,0,Tidak Mirip,1,Mirip,False,False,1.3635940346741247,0.7413,0.991963,20.09,21.43,18.75,"Nilai kemiripan 20.09% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_04.py,mhs_18.py,0,Tidak Mirip,1,Mirip,False,False,1.105741111355504,0.7283,0.996236,14.29,14.29,14.29,"Nilai kemiripan 14.29% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_04.py,mhs_19.py,0,Tidak Mirip,1,Mirip,False,False,1.3946810268446967,0.717,0.995642,14.84,14.29,15.38,"Nilai kemiripan 14.84% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_04.py,mhs_20.py,0,Tidak Mirip,1,Mirip,False,False,1.1089208384290934,0.7779,0.996146,16.23,14.29,18.18,"Nilai kemiripan 16.23% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_04.py,mhs_21.py,0,Tidak Mirip,1,Mirip,False,False,1.1768468657762994,0.5369,0.991413,18.21,21.43,15.0,"Nilai kemiripan 18.21% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_04.py,mhs_22.py,0,Tidak Mirip,1,Mirip,False,False,1.0920303180785902,0.7817,0.993739,7.74,7.14,8.33,"Nilai kemiripan 7.74% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_04.py,mhs_23.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0697766767275558,0.8044,0.994832,23.21,21.43,25.0,
+mhs_04.py,mhs_24.py,0,Tidak Mirip,1,Mirip,False,False,1.1960445238966826,0.756,0.994806,8.12,7.14,9.09,"Nilai kemiripan 8.12% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_04.py,mhs_25.py,0,Tidak Mirip,1,Mirip,False,False,1.497353820021348,0.8179,0.990662,36.51,28.57,44.44,
+mhs_04.py,mhs_26.py,0,Tidak Mirip,1,Mirip,False,False,1.3888150389245462,0.6311,0.992217,17.86,21.43,14.29,"Nilai kemiripan 17.86% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_04.py,mhs_27.py,0,Tidak Mirip,1,Mirip,False,False,1.3102407784435293,0.7387,0.992275,46.88,50.0,43.75,
+mhs_04.py,mhs_28.py,0,Tidak Mirip,1,Mirip,False,False,1.0705492381584616,0.6692,0.993225,6.7,7.14,6.25,"Nilai kemiripan 6.70% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_04.py,mhs_29.py,0,Tidak Mirip,1,Mirip,False,False,1.071530805760798,0.6932,0.994715,7.14,7.14,7.14,"Nilai kemiripan 7.14% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_04.py,mhs_30.py,0,Tidak Mirip,1,Mirip,False,False,1.3075911096489057,0.6591,0.992987,17.86,21.43,14.29,"Nilai kemiripan 17.86% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_04.py,mhs_31.py,0,Tidak Mirip,1,Mirip,False,False,1.2100229803995108,0.6159,0.990765,7.14,7.14,7.14,"Nilai kemiripan 7.14% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_04.py,mhs_32.py,0,Tidak Mirip,1,Mirip,False,False,1.1198001588620736,0.7239,0.994968,6.9,7.14,6.67,"Nilai kemiripan 6.90% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_04.py,mhs_33.py,0,Tidak Mirip,1,Mirip,False,False,1.4412884657112905,0.8055,0.995632,22.25,21.43,23.08,"Nilai kemiripan 22.25% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_04.py,mhs_34.py,0,Tidak Mirip,1,Mirip,False,False,1.197916360652348,0.6051,0.990217,7.14,7.14,7.14,"Nilai kemiripan 7.14% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_04.py,mhs_35.py,0,Tidak Mirip,1,Mirip,False,False,1.4596476350411687,0.7925,0.994675,28.57,28.57,28.57,"Nilai kemiripan 28.57% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_05.py,mhs_06.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0267647170256096,0.6244,0.986848,25.38,20.0,30.77,
+mhs_05.py,mhs_07.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.513893101323661,0.6085,0.994296,5.83,5.0,6.67,
+mhs_05.py,mhs_08.py,0,Tidak Mirip,1,Mirip,False,False,1.0700114844750863,0.5704,0.992726,18.21,15.0,21.43,"Nilai kemiripan 18.21% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_05.py,mhs_09.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.3966400969033348,0.5464,0.997175,11.67,10.0,13.33,
+mhs_05.py,mhs_10.py,0,Tidak Mirip,1,Mirip,False,False,1.036995310459396,0.6566,0.994959,16.32,15.0,17.65,"Nilai kemiripan 16.32% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_05.py,mhs_11.py,0,Tidak Mirip,1,Mirip,False,False,1.193811340750773,0.5582,0.99048,7.05,5.0,9.09,"Nilai kemiripan 7.05% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_05.py,mhs_12.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0470522198874355,0.6503,0.992632,33.75,30.0,37.5,"Nilai kemiripan 33.75% termasuk rentang Mirip (30% hingga 79%), sedangkan kategori dari SVM adalah Tidak Mirip. Periksa manual."
+mhs_05.py,mhs_13.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.1273089413243422,0.6023,0.993406,19.04,15.0,23.08,
+mhs_05.py,mhs_14.py,0,Tidak Mirip,1,Mirip,False,False,1.1280230249758996,0.4788,0.991657,6.35,5.0,7.69,"Nilai kemiripan 6.35% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_05.py,mhs_15.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.139931678374288,0.6775,0.993343,16.32,15.0,17.65,
+mhs_05.py,mhs_16.py,0,Tidak Mirip,1,Mirip,False,False,1.197068438244412,0.5082,0.993944,20.53,20.0,21.05,"Nilai kemiripan 20.53% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_05.py,mhs_17.py,0,Tidak Mirip,1,Mirip,False,False,1.1384592796508046,0.5339,0.984642,16.88,15.0,18.75,"Nilai kemiripan 16.88% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_05.py,mhs_18.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0442752845037808,0.5714,0.99116,6.07,5.0,7.14,
+mhs_05.py,mhs_19.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.4439368925254719,0.6425,0.994805,19.04,15.0,23.08,
+mhs_05.py,mhs_20.py,0,Tidak Mirip,1,Mirip,False,False,1.1852353235964195,0.58,0.990769,7.05,5.0,9.09,"Nilai kemiripan 7.05% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_05.py,mhs_21.py,2,Sangat Mirip,2,Sangat Mirip,True,False,1.0446553884133354,0.9845,0.999832,100.0,100.0,100.0,
+mhs_05.py,mhs_22.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.3326965350453657,0.4788,0.984149,20.0,15.0,25.0,
+mhs_05.py,mhs_23.py,0,Tidak Mirip,1,Mirip,False,False,1.1230044147590275,0.5291,0.994668,20.0,15.0,25.0,"Nilai kemiripan 20.00% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_05.py,mhs_24.py,0,Tidak Mirip,1,Mirip,False,False,1.2091594900079248,0.4844,0.992927,14.09,10.0,18.18,"Nilai kemiripan 14.09% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_05.py,mhs_25.py,0,Tidak Mirip,1,Mirip,False,False,1.1917549852216898,0.5004,0.986584,8.06,5.0,11.11,"Nilai kemiripan 8.06% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_05.py,mhs_26.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0521653625620822,0.5083,0.990925,24.4,25.0,23.81,
+mhs_05.py,mhs_27.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0628372670638881,0.637,0.993032,22.5,20.0,25.0,
+mhs_05.py,mhs_28.py,0,Tidak Mirip,1,Mirip,False,False,1.2154823815357525,0.5654,0.991645,22.5,20.0,25.0,"Nilai kemiripan 22.50% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_05.py,mhs_29.py,0,Tidak Mirip,1,Mirip,False,False,1.3502343385831732,0.5501,0.992087,24.29,20.0,28.57,"Nilai kemiripan 24.29% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_05.py,mhs_30.py,0,Tidak Mirip,1,Mirip,False,False,1.096327280098941,0.6379,0.992848,19.52,20.0,19.05,"Nilai kemiripan 19.52% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_05.py,mhs_31.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.1344223669463398,0.5257,0.990312,6.07,5.0,7.14,
+mhs_05.py,mhs_32.py,0,Tidak Mirip,1,Mirip,False,False,1.1433189529323395,0.6399,0.994924,5.83,5.0,6.67,"Nilai kemiripan 5.83% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_05.py,mhs_33.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0099076383493348,0.5067,0.989807,19.04,15.0,23.08,
+mhs_05.py,mhs_34.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.1338895507237245,0.5272,0.98918,6.07,5.0,7.14,
+mhs_05.py,mhs_35.py,0,Tidak Mirip,1,Mirip,False,False,1.2842794568987386,0.6344,0.988229,24.29,20.0,28.57,"Nilai kemiripan 24.29% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_06.py,mhs_07.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0483481006669362,0.6947,0.991676,21.54,23.08,20.0,
+mhs_06.py,mhs_08.py,0,Tidak Mirip,1,Mirip,False,False,1.1182494331702062,0.7178,0.993471,7.42,7.69,7.14,"Nilai kemiripan 7.42% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_06.py,mhs_09.py,0,Tidak Mirip,1,Mirip,False,False,1.0564366977350663,0.5085,0.986447,7.18,7.69,6.67,"Nilai kemiripan 7.18% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_06.py,mhs_10.py,0,Tidak Mirip,1,Mirip,False,False,1.1272435475292566,0.7258,0.992277,6.79,7.69,5.88,"Nilai kemiripan 6.79% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_06.py,mhs_11.py,0,Tidak Mirip,1,Mirip,False,False,1.147215460623355,0.7583,0.995149,8.39,7.69,9.09,"Nilai kemiripan 8.39% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_06.py,mhs_12.py,0,Tidak Mirip,1,Mirip,False,False,1.0553203579733976,0.662,0.991706,6.97,7.69,6.25,"Nilai kemiripan 6.97% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_06.py,mhs_13.py,0,Tidak Mirip,1,Mirip,False,False,1.3279007197471042,0.7468,0.994482,7.69,7.69,7.69,"Nilai kemiripan 7.69% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_06.py,mhs_14.py,0,Tidak Mirip,1,Mirip,False,False,1.0810159515982785,0.7174,0.994009,7.69,7.69,7.69,"Nilai kemiripan 7.69% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_06.py,mhs_15.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.4190785433897846,0.7497,0.994757,6.79,7.69,5.88,
+mhs_06.py,mhs_16.py,0,Tidak Mirip,1,Mirip,False,False,1.423077017691942,0.6135,0.990749,25.91,30.77,21.05,"Nilai kemiripan 25.91% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_06.py,mhs_17.py,0,Tidak Mirip,1,Mirip,False,False,1.3020993102384306,0.6779,0.993632,20.91,23.08,18.75,"Nilai kemiripan 20.91% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_06.py,mhs_18.py,0,Tidak Mirip,1,Mirip,False,False,1.0778375250301588,0.825,0.997088,7.42,7.69,7.14,"Nilai kemiripan 7.42% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_06.py,mhs_19.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0056804887483215,0.7192,0.993779,7.69,7.69,7.69,
+mhs_06.py,mhs_20.py,0,Tidak Mirip,1,Mirip,False,False,1.3073837413459823,0.7566,0.995405,8.39,7.69,9.09,"Nilai kemiripan 8.39% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_06.py,mhs_21.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0353581550259014,0.6204,0.988367,25.38,30.77,20.0,
+mhs_06.py,mhs_22.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0567702975840099,0.7395,0.996106,24.04,23.08,25.0,
+mhs_06.py,mhs_23.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0636131828921584,0.6373,0.990009,8.01,7.69,8.33,
+mhs_06.py,mhs_24.py,0,Tidak Mirip,0,Tidak Mirip,True,False,0.9886357547707139,0.5747,0.98987,16.78,15.38,18.18,
+mhs_06.py,mhs_25.py,0,Tidak Mirip,1,Mirip,False,False,1.2109412770211572,0.6808,0.986495,9.4,7.69,11.11,"Nilai kemiripan 9.40% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_06.py,mhs_26.py,0,Tidak Mirip,1,Mirip,False,False,1.0509270424518573,0.6039,0.993617,6.23,7.69,4.76,"Nilai kemiripan 6.23% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_06.py,mhs_27.py,0,Tidak Mirip,1,Mirip,False,False,1.0607696751068754,0.6579,0.991327,6.97,7.69,6.25,"Nilai kemiripan 6.97% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_06.py,mhs_28.py,0,Tidak Mirip,1,Mirip,False,False,1.4865350414502376,0.7602,0.99368,27.88,30.77,25.0,"Nilai kemiripan 27.88% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_06.py,mhs_29.py,0,Tidak Mirip,1,Mirip,False,False,1.4906564187720366,0.821,0.996226,29.67,30.77,28.57,"Nilai kemiripan 29.67% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_06.py,mhs_30.py,0,Tidak Mirip,1,Mirip,False,False,1.1911006379979707,0.6681,0.993156,6.23,7.69,4.76,"Nilai kemiripan 6.23% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_06.py,mhs_31.py,0,Tidak Mirip,1,Mirip,False,False,1.1984926361806045,0.6952,0.992194,14.84,15.38,14.29,"Nilai kemiripan 14.84% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_06.py,mhs_32.py,0,Tidak Mirip,0,Tidak Mirip,True,False,0.9779152195606071,0.7886,0.992393,7.18,7.69,6.67,
+mhs_06.py,mhs_33.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.1924527700354213,0.7004,0.991921,7.69,7.69,7.69,
+mhs_06.py,mhs_34.py,0,Tidak Mirip,1,Mirip,False,False,1.1877730547587009,0.6816,0.992014,14.84,15.38,14.29,"Nilai kemiripan 14.84% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_06.py,mhs_35.py,0,Tidak Mirip,1,Mirip,False,False,1.1091767761675235,0.6805,0.994257,7.42,7.69,7.14,"Nilai kemiripan 7.42% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_07.py,mhs_08.py,0,Tidak Mirip,1,Mirip,False,False,1.253049279283395,0.7118,0.992827,6.9,6.67,7.14,"Nilai kemiripan 6.90% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_07.py,mhs_09.py,0,Tidak Mirip,0,Tidak Mirip,True,False,0.9807805310237669,0.5002,0.991754,6.67,6.67,6.67,
+mhs_07.py,mhs_10.py,0,Tidak Mirip,1,Mirip,False,False,1.4896339788472384,0.7811,0.994269,25.1,26.67,23.53,"Nilai kemiripan 25.10% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_07.py,mhs_11.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.003019895240238,0.7342,0.995272,15.76,13.33,18.18,
+mhs_07.py,mhs_12.py,0,Tidak Mirip,1,Mirip,False,False,1.1443351132749102,0.636,0.98977,19.38,20.0,18.75,"Nilai kemiripan 19.38% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_07.py,mhs_13.py,0,Tidak Mirip,1,Mirip,False,False,1.4370447838556961,0.6743,0.995066,7.18,6.67,7.69,"Nilai kemiripan 7.18% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_07.py,mhs_14.py,0,Tidak Mirip,1,Mirip,False,False,1.202541196870924,0.7427,0.992182,14.36,13.33,15.38,"Nilai kemiripan 14.36% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_07.py,mhs_15.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.5077620750302119,0.5655,0.992423,18.82,20.0,17.65,
+mhs_07.py,mhs_16.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0515631295807721,0.5547,0.989764,17.89,20.0,15.79,
+mhs_07.py,mhs_17.py,0,Tidak Mirip,1,Mirip,False,False,1.4311749151456508,0.6347,0.985038,19.38,20.0,18.75,"Nilai kemiripan 19.38% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_07.py,mhs_18.py,0,Tidak Mirip,0,Tidak Mirip,True,False,0.9615707536743321,0.7109,0.993258,6.9,6.67,7.14,
+mhs_07.py,mhs_19.py,0,Tidak Mirip,1,Mirip,False,False,1.3557706779843048,0.6982,0.995451,7.18,6.67,7.69,"Nilai kemiripan 7.18% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_07.py,mhs_20.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0091987782071152,0.7423,0.995369,15.76,13.33,18.18,
+mhs_07.py,mhs_21.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.5102568587314393,0.5964,0.994403,5.83,6.67,5.0,
+mhs_07.py,mhs_22.py,0,Tidak Mirip,0,Tidak Mirip,True,False,0.9995922333980201,0.7463,0.988546,22.5,20.0,25.0,
+mhs_07.py,mhs_23.py,0,Tidak Mirip,1,Mirip,False,False,1.1873958213086473,0.8205,0.997647,15.0,13.33,16.67,"Nilai kemiripan 15.00% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_07.py,mhs_24.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.147609604268373,0.736,0.997062,7.88,6.67,9.09,
+mhs_07.py,mhs_25.py,0,Tidak Mirip,1,Mirip,False,False,1.4572403218005487,0.7954,0.993001,8.89,6.67,11.11,"Nilai kemiripan 8.89% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_07.py,mhs_26.py,0,Tidak Mirip,1,Mirip,False,False,1.1135670213253297,0.4985,0.988293,11.43,13.33,9.52,"Nilai kemiripan 11.43% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_07.py,mhs_27.py,0,Tidak Mirip,1,Mirip,False,False,1.1945286963800839,0.6312,0.99002,19.38,20.0,18.75,"Nilai kemiripan 19.38% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_07.py,mhs_28.py,0,Tidak Mirip,1,Mirip,False,False,1.1901903236468523,0.612,0.990596,19.38,20.0,18.75,"Nilai kemiripan 19.38% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_07.py,mhs_29.py,0,Tidak Mirip,1,Mirip,False,False,1.157726657046744,0.6071,0.992054,6.9,6.67,7.14,"Nilai kemiripan 6.90% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_07.py,mhs_30.py,0,Tidak Mirip,1,Mirip,False,False,1.4116759166533488,0.6219,0.989934,22.86,26.67,19.05,"Nilai kemiripan 22.86% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_07.py,mhs_31.py,0,Tidak Mirip,1,Mirip,False,False,1.1345426609256244,0.5473,0.987302,13.81,13.33,14.29,"Nilai kemiripan 13.81% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_07.py,mhs_32.py,0,Tidak Mirip,1,Mirip,False,False,1.2165701043282109,0.735,0.99678,26.67,26.67,26.67,"Nilai kemiripan 26.67% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_07.py,mhs_33.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.495874632235307,0.6926,0.995343,7.18,6.67,7.69,
+mhs_07.py,mhs_34.py,0,Tidak Mirip,1,Mirip,False,False,1.126098374757995,0.5304,0.986231,13.81,13.33,14.29,"Nilai kemiripan 13.81% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_07.py,mhs_35.py,0,Tidak Mirip,1,Mirip,False,False,1.3560993956646163,0.7169,0.989134,6.9,6.67,7.14,"Nilai kemiripan 6.90% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_08.py,mhs_09.py,0,Tidak Mirip,1,Mirip,False,False,1.1519165351809977,0.6729,0.994065,6.9,7.14,6.67,"Nilai kemiripan 6.90% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_08.py,mhs_10.py,2,Sangat Mirip,1,Mirip,False,False,1.2064298038170855,0.9286,0.998989,91.18,100.0,82.35,"Nilai kemiripan 91.18% termasuk rentang Sangat Mirip (80% ke atas), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_08.py,mhs_11.py,0,Tidak Mirip,1,Mirip,False,False,1.4223108418097195,0.7377,0.991454,8.12,7.14,9.09,"Nilai kemiripan 8.12% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_08.py,mhs_12.py,0,Tidak Mirip,1,Mirip,False,False,1.0760600282192205,0.7291,0.997003,6.7,7.14,6.25,"Nilai kemiripan 6.70% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_08.py,mhs_13.py,0,Tidak Mirip,1,Mirip,False,False,1.434279033617106,0.7497,0.996835,29.67,28.57,30.77,"Nilai kemiripan 29.67% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_08.py,mhs_14.py,0,Tidak Mirip,1,Mirip,False,False,1.2175948644805892,0.7989,0.997105,14.84,14.29,15.38,"Nilai kemiripan 14.84% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_08.py,mhs_15.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.405080822882407,0.6475,0.996472,6.51,7.14,5.88,
+mhs_08.py,mhs_16.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0062034370256991,0.747,0.994293,24.81,28.57,21.05,
+mhs_08.py,mhs_17.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0104012575644434,0.8094,0.995533,6.7,7.14,6.25,
+mhs_08.py,mhs_18.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.5090505027321297,0.6952,0.996775,7.14,7.14,7.14,
+mhs_08.py,mhs_19.py,0,Tidak Mirip,1,Mirip,False,False,1.284556246126772,0.7789,0.997499,22.25,21.43,23.08,"Nilai kemiripan 22.25% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_08.py,mhs_20.py,0,Tidak Mirip,1,Mirip,False,False,1.4133059083166672,0.7159,0.991618,8.12,7.14,9.09,"Nilai kemiripan 8.12% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_08.py,mhs_21.py,0,Tidak Mirip,0,Tidak Mirip,True,False,0.9712629813957872,0.5901,0.993829,18.21,21.43,15.0,
+mhs_08.py,mhs_22.py,0,Tidak Mirip,1,Mirip,False,False,1.4047182022548366,0.8399,0.993959,23.21,21.43,25.0,"Nilai kemiripan 23.21% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_08.py,mhs_23.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0341482017432717,0.7517,0.992782,30.95,28.57,33.33,"Nilai kemiripan 30.95% termasuk rentang Mirip (30% hingga 79%), sedangkan kategori dari SVM adalah Tidak Mirip. Periksa manual."
+mhs_08.py,mhs_24.py,0,Tidak Mirip,1,Mirip,False,False,1.2614037154993878,0.6671,0.990786,8.12,7.14,9.09,"Nilai kemiripan 8.12% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_08.py,mhs_25.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0509491245638254,0.7613,0.981882,18.25,14.29,22.22,
+mhs_08.py,mhs_26.py,0,Tidak Mirip,1,Mirip,False,False,1.171578518801323,0.631,0.993997,5.95,7.14,4.76,"Nilai kemiripan 5.95% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_08.py,mhs_27.py,0,Tidak Mirip,1,Mirip,False,False,1.063891213312847,0.7218,0.99692,6.7,7.14,6.25,"Nilai kemiripan 6.70% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_08.py,mhs_28.py,0,Tidak Mirip,1,Mirip,False,False,1.105084925116684,0.7181,0.997012,6.7,7.14,6.25,"Nilai kemiripan 6.70% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_08.py,mhs_29.py,0,Tidak Mirip,1,Mirip,False,False,1.3538557966433449,0.7918,0.997651,14.29,14.29,14.29,"Nilai kemiripan 14.29% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_08.py,mhs_30.py,0,Tidak Mirip,1,Mirip,False,False,1.4847969723553835,0.7275,0.995162,29.76,35.71,23.81,"Nilai kemiripan 29.76% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_08.py,mhs_31.py,0,Tidak Mirip,1,Mirip,False,False,1.4737257625787537,0.7413,0.996478,7.14,7.14,7.14,"Nilai kemiripan 7.14% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_08.py,mhs_32.py,0,Tidak Mirip,1,Mirip,False,False,1.2750706043603817,0.7776,0.99588,6.9,7.14,6.67,"Nilai kemiripan 6.90% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_08.py,mhs_33.py,0,Tidak Mirip,1,Mirip,False,False,1.2616056287066126,0.672,0.988131,14.84,14.29,15.38,"Nilai kemiripan 14.84% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_08.py,mhs_34.py,0,Tidak Mirip,1,Mirip,False,False,1.472070105688597,0.732,0.996149,7.14,7.14,7.14,"Nilai kemiripan 7.14% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_08.py,mhs_35.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.4263260726228062,0.7755,0.996493,7.14,7.14,7.14,
+mhs_09.py,mhs_10.py,0,Tidak Mirip,1,Mirip,False,False,1.203830243663614,0.6524,0.995625,25.1,26.67,23.53,"Nilai kemiripan 25.10% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_09.py,mhs_11.py,0,Tidak Mirip,1,Mirip,False,False,1.1178862955956175,0.5202,0.989162,7.88,6.67,9.09,"Nilai kemiripan 7.88% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_09.py,mhs_12.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.1500248958677433,0.6618,0.994048,19.38,20.0,18.75,
+mhs_09.py,mhs_13.py,0,Tidak Mirip,1,Mirip,False,False,1.1628252587516101,0.4753,0.99249,14.36,13.33,15.38,"Nilai kemiripan 14.36% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_09.py,mhs_14.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.5283362570056147,0.5753,0.993346,14.36,13.33,15.38,
+mhs_09.py,mhs_15.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.1715475919836411,0.5745,0.993956,12.55,13.33,11.76,
+mhs_09.py,mhs_16.py,0,Tidak Mirip,1,Mirip,False,False,1.1129218271782946,0.5894,0.995651,5.96,6.67,5.26,"Nilai kemiripan 5.96% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_09.py,mhs_17.py,0,Tidak Mirip,1,Mirip,False,False,1.0989918245003683,0.6471,0.987564,6.46,6.67,6.25,"Nilai kemiripan 6.46% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_09.py,mhs_18.py,0,Tidak Mirip,0,Tidak Mirip,True,False,0.9851101426699092,0.5706,0.99173,6.9,6.67,7.14,
+mhs_09.py,mhs_19.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0890910894676622,0.505,0.993919,21.54,20.0,23.08,
+mhs_09.py,mhs_20.py,0,Tidak Mirip,1,Mirip,False,False,1.1002693442174543,0.4915,0.989292,7.88,6.67,9.09,"Nilai kemiripan 7.88% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_09.py,mhs_21.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.4167965136098388,0.5625,0.997367,11.67,13.33,10.0,
+mhs_09.py,mhs_22.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.3023190064862744,0.6175,0.986725,15.0,13.33,16.67,
+mhs_09.py,mhs_23.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.4465313871945333,0.4807,0.992789,7.5,6.67,8.33,
+mhs_09.py,mhs_24.py,0,Tidak Mirip,1,Mirip,False,False,1.193682954126655,0.5639,0.99088,7.88,6.67,9.09,"Nilai kemiripan 7.88% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_09.py,mhs_25.py,0,Tidak Mirip,1,Mirip,False,False,1.1963254721166559,0.5451,0.983327,8.89,6.67,11.11,"Nilai kemiripan 8.89% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_09.py,mhs_26.py,0,Tidak Mirip,0,Tidak Mirip,True,False,0.9864512174147522,0.6665,0.99338,17.14,20.0,14.29,
+mhs_09.py,mhs_27.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.1470743579608573,0.6319,0.994477,19.38,20.0,18.75,
+mhs_09.py,mhs_28.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0674791160336201,0.5653,0.993691,19.38,20.0,18.75,
+mhs_09.py,mhs_29.py,0,Tidak Mirip,1,Mirip,False,False,1.1472785832752057,0.6193,0.993488,20.71,20.0,21.43,"Nilai kemiripan 20.71% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_09.py,mhs_30.py,0,Tidak Mirip,1,Mirip,False,False,1.171786705565385,0.6634,0.993581,5.71,6.67,4.76,"Nilai kemiripan 5.71% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_09.py,mhs_31.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.09886810402132,0.5704,0.993196,20.71,20.0,21.43,
+mhs_09.py,mhs_32.py,0,Tidak Mirip,1,Mirip,False,False,1.089356978624679,0.5501,0.993364,13.33,13.33,13.33,"Nilai kemiripan 13.33% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_09.py,mhs_33.py,0,Tidak Mirip,1,Mirip,False,False,1.0372028843812306,0.5043,0.98696,14.36,13.33,15.38,"Nilai kemiripan 14.36% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_09.py,mhs_34.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0953214554286035,0.5593,0.992287,13.81,13.33,14.29,
+mhs_09.py,mhs_35.py,0,Tidak Mirip,0,Tidak Mirip,True,False,0.9926676706992241,0.5616,0.989044,6.9,6.67,7.14,
+mhs_10.py,mhs_11.py,0,Tidak Mirip,1,Mirip,False,False,1.415352986253,0.7354,0.991109,7.49,5.88,9.09,"Nilai kemiripan 7.49% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_10.py,mhs_12.py,0,Tidak Mirip,1,Mirip,False,False,1.0947258865081801,0.7098,0.996535,6.07,5.88,6.25,"Nilai kemiripan 6.07% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_10.py,mhs_13.py,0,Tidak Mirip,1,Mirip,False,False,1.437988574253681,0.756,0.996648,20.36,17.65,23.08,"Nilai kemiripan 20.36% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_10.py,mhs_14.py,0,Tidak Mirip,1,Mirip,False,False,1.1519285518809081,0.7484,0.996836,20.36,17.65,23.08,"Nilai kemiripan 20.36% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_10.py,mhs_15.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.4705579652933698,0.6778,0.99704,5.88,5.88,5.88,
+mhs_10.py,mhs_16.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0243237684708209,0.7328,0.994927,22.29,23.53,21.05,
+mhs_10.py,mhs_17.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0881391689836222,0.7752,0.993776,6.07,5.88,6.25,
+mhs_10.py,mhs_18.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.5169105165174188,0.6977,0.996065,26.05,23.53,28.57,
+mhs_10.py,mhs_19.py,0,Tidak Mirip,1,Mirip,False,False,1.2230766712225554,0.7916,0.997698,20.36,17.65,23.08,"Nilai kemiripan 20.36% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_10.py,mhs_20.py,0,Tidak Mirip,1,Mirip,False,False,1.4017984500901393,0.7174,0.991276,7.49,5.88,9.09,"Nilai kemiripan 7.49% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_10.py,mhs_21.py,0,Tidak Mirip,1,Mirip,False,False,1.0458942554198338,0.6735,0.995753,16.32,17.65,15.0,"Nilai kemiripan 16.32% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_10.py,mhs_22.py,0,Tidak Mirip,1,Mirip,False,False,1.399598394648926,0.7876,0.991942,21.32,17.65,25.0,"Nilai kemiripan 21.32% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_10.py,mhs_23.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0517551551152111,0.7007,0.993669,28.43,23.53,33.33,
+mhs_10.py,mhs_24.py,0,Tidak Mirip,1,Mirip,False,False,1.2989766400010487,0.6124,0.991617,7.49,5.88,9.09,"Nilai kemiripan 7.49% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_10.py,mhs_25.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0336192524886045,0.692,0.982227,16.99,11.76,22.22,
+mhs_10.py,mhs_26.py,0,Tidak Mirip,1,Mirip,False,False,1.1233326841364877,0.5888,0.993495,5.32,5.88,4.76,"Nilai kemiripan 5.32% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_10.py,mhs_27.py,0,Tidak Mirip,1,Mirip,False,False,1.0804116127418408,0.7027,0.996563,6.07,5.88,6.25,"Nilai kemiripan 6.07% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_10.py,mhs_28.py,0,Tidak Mirip,1,Mirip,False,False,1.4019997004172888,0.7733,0.997057,18.2,17.65,18.75,"Nilai kemiripan 18.20% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_10.py,mhs_29.py,0,Tidak Mirip,1,Mirip,False,False,1.243956156035938,0.7983,0.99727,6.51,5.88,7.14,"Nilai kemiripan 6.51% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_10.py,mhs_30.py,0,Tidak Mirip,1,Mirip,False,False,1.5195029401762847,0.8193,0.996065,37.25,41.18,33.33,
+mhs_10.py,mhs_31.py,0,Tidak Mirip,1,Mirip,False,False,1.4501824756096626,0.7618,0.996097,26.05,23.53,28.57,"Nilai kemiripan 26.05% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_10.py,mhs_32.py,0,Tidak Mirip,1,Mirip,False,False,1.3115074937912365,0.7789,0.996217,6.27,5.88,6.67,"Nilai kemiripan 6.27% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_10.py,mhs_33.py,0,Tidak Mirip,1,Mirip,False,False,1.2124496919739338,0.6026,0.98837,13.57,11.76,15.38,"Nilai kemiripan 13.57% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_10.py,mhs_34.py,0,Tidak Mirip,1,Mirip,False,False,1.4477950829212105,0.7516,0.99558,6.51,5.88,7.14,"Nilai kemiripan 6.51% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_10.py,mhs_35.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.4729016004367814,0.7654,0.995136,6.51,5.88,7.14,
+mhs_11.py,mhs_12.py,0,Tidak Mirip,1,Mirip,False,False,1.0875587753929397,0.6653,0.988883,7.67,9.09,6.25,"Nilai kemiripan 7.67% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_11.py,mhs_13.py,0,Tidak Mirip,1,Mirip,False,False,1.5116867523194673,0.7649,0.993986,25.17,27.27,23.08,"Nilai kemiripan 25.17% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_11.py,mhs_14.py,0,Tidak Mirip,1,Mirip,False,False,1.4530851832860043,0.7492,0.990565,25.17,27.27,23.08,"Nilai kemiripan 25.17% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_11.py,mhs_15.py,0,Tidak Mirip,1,Mirip,False,False,1.4954026637769886,0.6696,0.991658,29.95,36.36,23.53,"Nilai kemiripan 29.95% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_11.py,mhs_16.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.1635959936298557,0.6903,0.992042,14.35,18.18,10.53,
+mhs_11.py,mhs_17.py,0,Tidak Mirip,1,Mirip,False,False,1.4226469745339003,0.6621,0.986906,7.67,9.09,6.25,"Nilai kemiripan 7.67% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_11.py,mhs_18.py,0,Tidak Mirip,1,Mirip,False,False,1.4804414327857474,0.7859,0.994249,24.35,27.27,21.43,"Nilai kemiripan 24.35% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_11.py,mhs_19.py,0,Tidak Mirip,1,Mirip,False,False,1.4654946623884113,0.7552,0.993486,25.17,27.27,23.08,"Nilai kemiripan 25.17% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_11.py,mhs_20.py,2,Sangat Mirip,1,Mirip,False,False,1.616385891883904,0.968,0.99973,81.82,81.82,81.82,"Nilai kemiripan 81.82% termasuk rentang Sangat Mirip (80% ke atas), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_11.py,mhs_21.py,0,Tidak Mirip,1,Mirip,False,False,1.1935392490864982,0.5621,0.991099,7.05,9.09,5.0,"Nilai kemiripan 7.05% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_11.py,mhs_22.py,0,Tidak Mirip,1,Mirip,False,False,1.2736465061248734,0.7507,0.99262,8.71,9.09,8.33,"Nilai kemiripan 8.71% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_11.py,mhs_23.py,0,Tidak Mirip,1,Mirip,False,False,1.3963399458112409,0.7025,0.992992,17.42,18.18,16.67,"Nilai kemiripan 17.42% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_11.py,mhs_24.py,0,Tidak Mirip,1,Mirip,False,False,1.252486158049329,0.6233,0.993197,9.09,9.09,9.09,"Nilai kemiripan 9.09% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_11.py,mhs_25.py,0,Tidak Mirip,1,Mirip,False,False,1.4357391026154975,0.7025,0.993983,30.3,27.27,33.33,
+mhs_11.py,mhs_26.py,0,Tidak Mirip,1,Mirip,False,False,1.030618249659531,0.5666,0.992346,6.93,9.09,4.76,"Nilai kemiripan 6.93% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_11.py,mhs_27.py,0,Tidak Mirip,1,Mirip,False,False,1.136295245469941,0.6814,0.988936,15.34,18.18,12.5,"Nilai kemiripan 15.34% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_11.py,mhs_28.py,0,Tidak Mirip,1,Mirip,False,False,1.1011844050807122,0.645,0.990062,7.67,9.09,6.25,"Nilai kemiripan 7.67% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_11.py,mhs_29.py,0,Tidak Mirip,1,Mirip,False,False,1.2576477353442952,0.748,0.992882,8.12,9.09,7.14,"Nilai kemiripan 8.12% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_11.py,mhs_30.py,0,Tidak Mirip,1,Mirip,False,False,1.4947410603173448,0.6665,0.991345,20.78,27.27,14.29,"Nilai kemiripan 20.78% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_11.py,mhs_31.py,0,Tidak Mirip,1,Mirip,False,False,1.5206363073619513,0.7346,0.989658,24.35,27.27,21.43,"Nilai kemiripan 24.35% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_11.py,mhs_32.py,0,Tidak Mirip,1,Mirip,False,False,1.510039851803048,0.7585,0.993965,23.64,27.27,20.0,"Nilai kemiripan 23.64% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_11.py,mhs_33.py,0,Tidak Mirip,1,Mirip,False,False,1.1366497858026072,0.6483,0.995417,8.39,9.09,7.69,"Nilai kemiripan 8.39% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_11.py,mhs_34.py,0,Tidak Mirip,1,Mirip,False,False,1.5195895473880852,0.729,0.988908,24.35,27.27,21.43,"Nilai kemiripan 24.35% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_11.py,mhs_35.py,0,Tidak Mirip,1,Mirip,False,False,1.3619767345256582,0.6807,0.989407,8.12,9.09,7.14,"Nilai kemiripan 8.12% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_12.py,mhs_13.py,0,Tidak Mirip,1,Mirip,False,False,1.1736796544129982,0.6862,0.995557,6.97,6.25,7.69,"Nilai kemiripan 6.97% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_12.py,mhs_14.py,0,Tidak Mirip,1,Mirip,False,False,1.0657132766766642,0.7353,0.996125,6.97,6.25,7.69,"Nilai kemiripan 6.97% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_12.py,mhs_15.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0217612287540554,0.6652,0.996308,18.2,18.75,17.65,
+mhs_12.py,mhs_16.py,0,Tidak Mirip,1,Mirip,False,False,1.096876363158975,0.6417,0.9933,5.76,6.25,5.26,"Nilai kemiripan 5.76% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_12.py,mhs_17.py,0,Tidak Mirip,1,Mirip,False,False,1.357235160873501,0.8051,0.9961,18.75,18.75,18.75,"Nilai kemiripan 18.75% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_12.py,mhs_18.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.4725405640465683,0.7348,0.996479,6.7,6.25,7.14,
+mhs_12.py,mhs_19.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.5303845284876614,0.7067,0.996052,20.91,18.75,23.08,
+mhs_12.py,mhs_20.py,0,Tidak Mirip,1,Mirip,False,False,1.1433116522893523,0.6726,0.98921,15.34,12.5,18.18,"Nilai kemiripan 15.34% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_12.py,mhs_21.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0526532523162593,0.6623,0.993933,33.75,37.5,30.0,"Nilai kemiripan 33.75% termasuk rentang Mirip (30% hingga 79%), sedangkan kategori dari SVM adalah Tidak Mirip. Periksa manual."
+mhs_12.py,mhs_22.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0224022425565984,0.6659,0.991862,7.29,6.25,8.33,
+mhs_12.py,mhs_23.py,0,Tidak Mirip,0,Tidak Mirip,True,False,0.9461355132648512,0.6193,0.989375,7.29,6.25,8.33,
+mhs_12.py,mhs_24.py,0,Tidak Mirip,1,Mirip,False,False,1.3036285025651264,0.5636,0.987417,23.01,18.75,27.27,"Nilai kemiripan 23.01% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_12.py,mhs_25.py,0,Tidak Mirip,1,Mirip,False,False,1.1893126044186477,0.6365,0.976921,8.68,6.25,11.11,"Nilai kemiripan 8.68% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_12.py,mhs_26.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0542653463649458,0.7242,0.994988,22.02,25.0,19.05,
+mhs_12.py,mhs_27.py,2,Sangat Mirip,1,Mirip,False,False,1.3491537357871297,0.9881,0.999904,93.75,93.75,93.75,"Nilai kemiripan 93.75% termasuk rentang Sangat Mirip (80% ke atas), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_12.py,mhs_28.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0473497993581316,0.6779,0.997425,6.25,6.25,6.25,
+mhs_12.py,mhs_29.py,0,Tidak Mirip,1,Mirip,False,False,1.068288945573834,0.6947,0.996602,6.7,6.25,7.14,"Nilai kemiripan 6.70% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_12.py,mhs_30.py,0,Tidak Mirip,1,Mirip,False,False,1.3977558971802702,0.7529,0.995647,16.52,18.75,14.29,"Nilai kemiripan 16.52% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_12.py,mhs_31.py,0,Tidak Mirip,0,Tidak Mirip,True,False,0.9824995864347683,0.7148,0.996869,6.7,6.25,7.14,
+mhs_12.py,mhs_32.py,0,Tidak Mirip,1,Mirip,False,False,1.1427614339822902,0.6882,0.993951,19.38,18.75,20.0,"Nilai kemiripan 19.38% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_12.py,mhs_33.py,0,Tidak Mirip,1,Mirip,False,False,1.2305102838087623,0.615,0.984668,20.91,18.75,23.08,"Nilai kemiripan 20.91% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_12.py,mhs_34.py,0,Tidak Mirip,0,Tidak Mirip,True,False,0.9839321866906716,0.7099,0.996637,6.7,6.25,7.14,
+mhs_12.py,mhs_35.py,0,Tidak Mirip,1,Mirip,False,False,1.4389984823096282,0.8209,0.997012,20.09,18.75,21.43,"Nilai kemiripan 20.09% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_13.py,mhs_14.py,0,Tidak Mirip,1,Mirip,False,False,1.235895787332867,0.7218,0.995184,7.69,7.69,7.69,"Nilai kemiripan 7.69% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_13.py,mhs_15.py,0,Tidak Mirip,1,Mirip,False,False,1.4765553918338696,0.7028,0.996208,20.36,23.08,17.65,"Nilai kemiripan 20.36% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_13.py,mhs_16.py,0,Tidak Mirip,1,Mirip,False,False,1.3731073490561119,0.6411,0.991777,6.48,7.69,5.26,"Nilai kemiripan 6.48% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_13.py,mhs_17.py,0,Tidak Mirip,1,Mirip,False,False,1.2924954366812433,0.5832,0.99183,6.97,7.69,6.25,"Nilai kemiripan 6.97% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_13.py,mhs_18.py,0,Tidak Mirip,1,Mirip,False,False,1.2389882249121937,0.7373,0.997014,22.25,23.08,21.43,"Nilai kemiripan 22.25% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_13.py,mhs_19.py,1,Mirip,1,Mirip,True,False,1.4230187330926949,0.9719,0.999492,84.62,84.62,84.62,"Nilai kemiripan 84.62% termasuk rentang Sangat Mirip (80% ke atas), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_13.py,mhs_20.py,0,Tidak Mirip,1,Mirip,False,False,1.521839049312625,0.7945,0.994317,25.17,23.08,27.27,"Nilai kemiripan 25.17% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_13.py,mhs_21.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.1283031086603645,0.5977,0.994208,19.04,23.08,15.0,
+mhs_13.py,mhs_22.py,0,Tidak Mirip,1,Mirip,False,False,1.4614872047771994,0.708,0.991744,24.04,23.08,25.0,"Nilai kemiripan 24.04% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_13.py,mhs_23.py,0,Tidak Mirip,1,Mirip,False,False,1.3071344240186467,0.6922,0.994207,24.04,23.08,25.0,"Nilai kemiripan 24.04% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_13.py,mhs_24.py,0,Tidak Mirip,0,Tidak Mirip,True,False,0.9248451369811257,0.5316,0.992537,8.39,7.69,9.09,
+mhs_13.py,mhs_25.py,0,Tidak Mirip,1,Mirip,False,False,1.4020555819791882,0.6607,0.984838,9.4,7.69,11.11,"Nilai kemiripan 9.40% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_13.py,mhs_26.py,0,Tidak Mirip,0,Tidak Mirip,True,False,0.993538686677728,0.4018,0.991106,6.23,7.69,4.76,
+mhs_13.py,mhs_27.py,0,Tidak Mirip,1,Mirip,False,False,1.3065128638746775,0.7025,0.995811,6.97,7.69,6.25,"Nilai kemiripan 6.97% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_13.py,mhs_28.py,0,Tidak Mirip,1,Mirip,False,False,1.251502078987265,0.6732,0.996198,27.88,30.77,25.0,"Nilai kemiripan 27.88% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_13.py,mhs_29.py,0,Tidak Mirip,1,Mirip,False,False,1.2870496314494106,0.7121,0.996784,14.84,15.38,14.29,"Nilai kemiripan 14.84% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_13.py,mhs_30.py,0,Tidak Mirip,1,Mirip,False,False,1.4939003756017393,0.6492,0.993178,37.36,46.15,28.57,
+mhs_13.py,mhs_31.py,0,Tidak Mirip,1,Mirip,False,False,1.505466336779202,0.7301,0.993901,29.67,30.77,28.57,"Nilai kemiripan 29.67% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_13.py,mhs_32.py,0,Tidak Mirip,1,Mirip,False,False,1.4389579572854263,0.831,0.998081,21.54,23.08,20.0,"Nilai kemiripan 21.54% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_13.py,mhs_33.py,0,Tidak Mirip,0,Tidak Mirip,True,False,0.9810910313519423,0.5381,0.990418,7.69,7.69,7.69,
+mhs_13.py,mhs_34.py,0,Tidak Mirip,1,Mirip,False,False,1.506488101747981,0.7344,0.993406,29.67,30.77,28.57,"Nilai kemiripan 29.67% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_13.py,mhs_35.py,0,Tidak Mirip,1,Mirip,False,False,1.2126828957884372,0.6941,0.994596,7.42,7.69,7.14,"Nilai kemiripan 7.42% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_14.py,mhs_15.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.5200512136499533,0.622,0.997,13.57,15.38,11.76,
+mhs_14.py,mhs_16.py,0,Tidak Mirip,1,Mirip,False,False,1.496192684392718,0.7751,0.994369,25.91,30.77,21.05,"Nilai kemiripan 25.91% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_14.py,mhs_17.py,0,Tidak Mirip,1,Mirip,False,False,1.2425258658420826,0.7737,0.995621,13.94,15.38,12.5,"Nilai kemiripan 13.94% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_14.py,mhs_18.py,0,Tidak Mirip,0,Tidak Mirip,True,False,0.9862816412033586,0.7418,0.996945,14.84,15.38,14.29,
+mhs_14.py,mhs_19.py,0,Tidak Mirip,1,Mirip,False,False,1.4101711061383628,0.7495,0.99635,15.38,15.38,15.38,"Nilai kemiripan 15.38% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_14.py,mhs_20.py,0,Tidak Mirip,1,Mirip,False,False,1.474883244982045,0.7571,0.991017,25.17,23.08,27.27,"Nilai kemiripan 25.17% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_14.py,mhs_21.py,0,Tidak Mirip,1,Mirip,False,False,1.1453751334620113,0.4865,0.992874,6.35,7.69,5.0,"Nilai kemiripan 6.35% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_14.py,mhs_22.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.4720113121809713,0.7971,0.993402,8.01,7.69,8.33,
+mhs_14.py,mhs_23.py,1,Mirip,1,Mirip,True,False,1.5602804989957844,0.8749,0.994268,80.13,76.92,83.33,"Nilai kemiripan 80.13% termasuk rentang Sangat Mirip (80% ke atas), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_14.py,mhs_24.py,0,Tidak Mirip,1,Mirip,False,False,1.4357480645095788,0.691,0.992171,8.39,7.69,9.09,"Nilai kemiripan 8.39% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_14.py,mhs_25.py,0,Tidak Mirip,1,Mirip,False,False,1.4816798187394675,0.7264,0.981833,9.4,7.69,11.11,"Nilai kemiripan 9.40% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_14.py,mhs_26.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.4914106677659866,0.7111,0.994427,6.23,7.69,4.76,
+mhs_14.py,mhs_27.py,0,Tidak Mirip,1,Mirip,False,False,1.1122760560395053,0.7436,0.996081,13.94,15.38,12.5,"Nilai kemiripan 13.94% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_14.py,mhs_28.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.5120131021045364,0.6298,0.996533,6.97,7.69,6.25,
+mhs_14.py,mhs_29.py,0,Tidak Mirip,1,Mirip,False,False,1.278507856737709,0.7412,0.997257,7.42,7.69,7.14,"Nilai kemiripan 7.42% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_14.py,mhs_30.py,0,Tidak Mirip,0,Tidak Mirip,True,False,0.9728845299943645,0.6771,0.995329,6.23,7.69,4.76,
+mhs_14.py,mhs_31.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.4971798510967782,0.7155,0.995615,22.25,23.08,21.43,
+mhs_14.py,mhs_32.py,0,Tidak Mirip,1,Mirip,False,False,1.3723242134515852,0.7335,0.994233,7.18,7.69,6.67,"Nilai kemiripan 7.18% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_14.py,mhs_33.py,0,Tidak Mirip,1,Mirip,False,False,1.3842146266805853,0.7121,0.989168,7.69,7.69,7.69,"Nilai kemiripan 7.69% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_14.py,mhs_34.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.495093447412296,0.7043,0.995315,7.42,7.69,7.14,
+mhs_14.py,mhs_35.py,0,Tidak Mirip,1,Mirip,False,False,1.1373758631484343,0.7666,0.996393,7.42,7.69,7.14,"Nilai kemiripan 7.42% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_15.py,mhs_16.py,0,Tidak Mirip,1,Mirip,False,False,1.084900559335662,0.5966,0.994365,22.29,23.53,21.05,"Nilai kemiripan 22.29% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_15.py,mhs_17.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0612021057978263,0.6467,0.995359,18.2,17.65,18.75,
+mhs_15.py,mhs_18.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0609350645282225,0.7386,0.997627,26.05,23.53,28.57,
+mhs_15.py,mhs_19.py,0,Tidak Mirip,1,Mirip,False,False,1.390988599435392,0.7376,0.997121,20.36,17.65,23.08,"Nilai kemiripan 20.36% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_15.py,mhs_20.py,0,Tidak Mirip,1,Mirip,False,False,1.4977722006667127,0.6678,0.991934,29.95,23.53,36.36,"Nilai kemiripan 29.95% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_15.py,mhs_21.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.1359408318451705,0.6922,0.994513,16.32,17.65,15.0,
+mhs_15.py,mhs_22.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.3772368235797574,0.6323,0.993215,21.32,17.65,25.0,
+mhs_15.py,mhs_23.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.4999819989714864,0.587,0.992599,14.22,11.76,16.67,
+mhs_15.py,mhs_24.py,0,Tidak Mirip,1,Mirip,False,False,1.0738881642526614,0.5227,0.99125,7.49,5.88,9.09,"Nilai kemiripan 7.49% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_15.py,mhs_25.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.4649462529902866,0.5148,0.981629,8.5,5.88,11.11,
+mhs_15.py,mhs_26.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0596874309418278,0.6094,0.994775,21.29,23.53,19.05,
+mhs_15.py,mhs_27.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.002636866636167,0.6631,0.996304,18.2,17.65,18.75,
+mhs_15.py,mhs_28.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.1528541881788923,0.6389,0.997165,12.13,11.76,12.5,
+mhs_15.py,mhs_29.py,0,Tidak Mirip,1,Mirip,False,False,1.0544317729686163,0.6934,0.997426,13.03,11.76,14.29,"Nilai kemiripan 13.03% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_15.py,mhs_30.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0129721614974407,0.6601,0.996312,26.61,29.41,23.81,
+mhs_15.py,mhs_31.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0042547204481875,0.665,0.99586,26.05,23.53,28.57,
+mhs_15.py,mhs_32.py,0,Tidak Mirip,1,Mirip,False,False,1.158660328891632,0.6919,0.994757,18.82,17.65,20.0,"Nilai kemiripan 18.82% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_15.py,mhs_33.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0278959725732073,0.6257,0.989912,27.15,23.53,30.77,
+mhs_15.py,mhs_34.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0038340938022894,0.655,0.995496,26.05,23.53,28.57,
+mhs_15.py,mhs_35.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.1984498852848102,0.6374,0.995908,19.54,17.65,21.43,
+mhs_16.py,mhs_17.py,0,Tidak Mirip,1,Mirip,False,False,1.4999033853792545,0.7457,0.991256,28.78,26.32,31.25,"Nilai kemiripan 28.78% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_16.py,mhs_18.py,0,Tidak Mirip,1,Mirip,False,False,1.1829495726964518,0.6732,0.993524,12.41,10.53,14.29,"Nilai kemiripan 12.41% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_16.py,mhs_19.py,0,Tidak Mirip,1,Mirip,False,False,1.2395223507115796,0.6782,0.993138,6.48,5.26,7.69,"Nilai kemiripan 6.48% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_16.py,mhs_20.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.1677559676550955,0.7082,0.992427,14.35,10.53,18.18,
+mhs_16.py,mhs_21.py,0,Tidak Mirip,1,Mirip,False,False,1.2315263552922016,0.5183,0.994685,20.53,21.05,20.0,"Nilai kemiripan 20.53% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_16.py,mhs_22.py,0,Tidak Mirip,1,Mirip,False,False,1.3111927046650997,0.6715,0.991218,6.8,5.26,8.33,"Nilai kemiripan 6.80% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_16.py,mhs_23.py,0,Tidak Mirip,1,Mirip,False,False,1.4733734116536685,0.6572,0.990981,27.19,21.05,33.33,"Nilai kemiripan 27.19% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_16.py,mhs_24.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0582863067671766,0.5452,0.988887,7.18,5.26,9.09,
+mhs_16.py,mhs_25.py,0,Tidak Mirip,1,Mirip,False,False,1.1775273021001238,0.5568,0.984299,8.19,5.26,11.11,"Nilai kemiripan 8.19% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_16.py,mhs_26.py,0,Tidak Mirip,1,Mirip,False,False,1.3461429041066082,0.589,0.996552,5.01,5.26,4.76,"Nilai kemiripan 5.01% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_16.py,mhs_27.py,0,Tidak Mirip,1,Mirip,False,False,1.2708826074483428,0.6626,0.993441,11.51,10.53,12.5,"Nilai kemiripan 11.51% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_16.py,mhs_28.py,0,Tidak Mirip,1,Mirip,False,False,1.4544781189105591,0.6061,0.993689,23.03,21.05,25.0,"Nilai kemiripan 23.03% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_16.py,mhs_29.py,0,Tidak Mirip,1,Mirip,False,False,1.5180538123479095,0.7671,0.995176,24.81,21.05,28.57,"Nilai kemiripan 24.81% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_16.py,mhs_30.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.1379646153119356,0.73,0.99684,20.05,21.05,19.05,
+mhs_16.py,mhs_31.py,0,Tidak Mirip,1,Mirip,False,False,1.1647810824562577,0.771,0.995602,6.2,5.26,7.14,"Nilai kemiripan 6.20% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_16.py,mhs_32.py,0,Tidak Mirip,1,Mirip,False,False,1.1573176906906726,0.6516,0.991355,5.96,5.26,6.67,"Nilai kemiripan 5.96% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_16.py,mhs_33.py,0,Tidak Mirip,1,Mirip,False,False,1.1020915244546408,0.5101,0.988224,25.91,21.05,30.77,"Nilai kemiripan 25.91% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_16.py,mhs_34.py,0,Tidak Mirip,1,Mirip,False,False,1.164304159666883,0.7701,0.995083,6.2,5.26,7.14,"Nilai kemiripan 6.20% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_16.py,mhs_35.py,0,Tidak Mirip,1,Mirip,False,False,1.1087273587503714,0.625,0.990906,6.2,5.26,7.14,"Nilai kemiripan 6.20% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_17.py,mhs_18.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.5034041198841641,0.7218,0.996252,13.39,12.5,14.29,
+mhs_17.py,mhs_19.py,0,Tidak Mirip,1,Mirip,False,False,1.1862394680531787,0.6086,0.992307,6.97,6.25,7.69,"Nilai kemiripan 6.97% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_17.py,mhs_20.py,0,Tidak Mirip,1,Mirip,False,False,1.4212394074466357,0.6685,0.987328,7.67,6.25,9.09,"Nilai kemiripan 7.67% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_17.py,mhs_21.py,0,Tidak Mirip,1,Mirip,False,False,1.131128107719436,0.5568,0.98674,16.88,18.75,15.0,"Nilai kemiripan 16.88% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_17.py,mhs_22.py,0,Tidak Mirip,1,Mirip,False,False,1.4299016565001001,0.7646,0.995264,14.58,12.5,16.67,"Nilai kemiripan 14.58% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_17.py,mhs_23.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.085565650400015,0.6225,0.98478,14.58,12.5,16.67,
+mhs_17.py,mhs_24.py,0,Tidak Mirip,1,Mirip,False,False,1.1709982716089344,0.6436,0.983555,7.67,6.25,9.09,"Nilai kemiripan 7.67% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_17.py,mhs_25.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.096139110766142,0.6517,0.972813,17.36,12.5,22.22,
+mhs_17.py,mhs_26.py,0,Tidak Mirip,1,Mirip,False,False,1.4483281883846642,0.7755,0.994568,16.52,18.75,14.29,"Nilai kemiripan 16.52% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_17.py,mhs_27.py,0,Tidak Mirip,1,Mirip,False,False,1.2969467575182827,0.7789,0.995537,18.75,18.75,18.75,"Nilai kemiripan 18.75% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_17.py,mhs_28.py,0,Tidak Mirip,1,Mirip,False,False,1.1530645162423943,0.7111,0.995776,6.25,6.25,6.25,"Nilai kemiripan 6.25% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_17.py,mhs_29.py,0,Tidak Mirip,1,Mirip,False,False,1.303832155848561,0.8021,0.996242,6.7,6.25,7.14,"Nilai kemiripan 6.70% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_17.py,mhs_30.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.027609156926384,0.7768,0.994587,16.52,18.75,14.29,
+mhs_17.py,mhs_31.py,0,Tidak Mirip,1,Mirip,False,False,1.4636273903566257,0.7549,0.996307,13.39,12.5,14.29,"Nilai kemiripan 13.39% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_17.py,mhs_32.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0059643261927405,0.6538,0.989162,6.46,6.25,6.67,
+mhs_17.py,mhs_33.py,0,Tidak Mirip,1,Mirip,False,False,1.385130280073083,0.7002,0.983088,20.91,18.75,23.08,"Nilai kemiripan 20.91% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_17.py,mhs_34.py,0,Tidak Mirip,1,Mirip,False,False,1.4614254106628315,0.7466,0.996564,13.39,12.5,14.29,"Nilai kemiripan 13.39% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_17.py,mhs_35.py,0,Tidak Mirip,1,Mirip,False,False,1.511898078415933,0.8279,0.997898,20.09,18.75,21.43,"Nilai kemiripan 20.09% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_18.py,mhs_19.py,0,Tidak Mirip,1,Mirip,False,False,1.2389027734470752,0.7467,0.997064,22.25,21.43,23.08,"Nilai kemiripan 22.25% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_18.py,mhs_20.py,0,Tidak Mirip,1,Mirip,False,False,1.4913295755457274,0.8102,0.994511,24.35,21.43,27.27,"Nilai kemiripan 24.35% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_18.py,mhs_21.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.044607410360821,0.5817,0.992564,6.07,7.14,5.0,
+mhs_18.py,mhs_22.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0262929425208573,0.7447,0.995805,23.21,21.43,25.0,
+mhs_18.py,mhs_23.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.465984390162316,0.6715,0.992389,7.74,7.14,8.33,
+mhs_18.py,mhs_24.py,0,Tidak Mirip,1,Mirip,False,False,1.3727003061295786,0.6592,0.991673,8.12,7.14,9.09,"Nilai kemiripan 8.12% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_18.py,mhs_25.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0524987860668646,0.681,0.983585,27.38,21.43,33.33,
+mhs_18.py,mhs_26.py,0,Tidak Mirip,1,Mirip,False,False,1.286207139684349,0.6229,0.995041,17.86,21.43,14.29,"Nilai kemiripan 17.86% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_18.py,mhs_27.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.4836237469464766,0.7269,0.996278,6.7,7.14,6.25,
+mhs_18.py,mhs_28.py,0,Tidak Mirip,1,Mirip,False,False,1.0253864212547459,0.6894,0.996975,6.7,7.14,6.25,"Nilai kemiripan 6.70% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_18.py,mhs_29.py,0,Tidak Mirip,1,Mirip,False,False,1.3529854367818106,0.8116,0.998231,21.43,21.43,21.43,"Nilai kemiripan 21.43% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_18.py,mhs_30.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0937976598919275,0.6907,0.995318,17.86,21.43,14.29,
+mhs_18.py,mhs_31.py,0,Tidak Mirip,1,Mirip,False,False,1.4345102472256392,0.7616,0.996148,50.0,50.0,50.0,
+mhs_18.py,mhs_32.py,0,Tidak Mirip,1,Mirip,False,False,1.3890702846501124,0.8362,0.99617,20.71,21.43,20.0,"Nilai kemiripan 20.71% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_18.py,mhs_33.py,0,Tidak Mirip,1,Mirip,False,False,1.0435412746471617,0.667,0.990803,7.42,7.14,7.69,"Nilai kemiripan 7.42% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_18.py,mhs_34.py,0,Tidak Mirip,1,Mirip,False,False,1.4286257984718722,0.7467,0.995899,21.43,21.43,21.43,"Nilai kemiripan 21.43% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_18.py,mhs_35.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.4922732546131834,0.7343,0.99697,14.29,14.29,14.29,
+mhs_19.py,mhs_20.py,0,Tidak Mirip,1,Mirip,False,False,1.4700729923204592,0.7739,0.993753,25.17,23.08,27.27,"Nilai kemiripan 25.17% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_19.py,mhs_21.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.4428382627120222,0.6444,0.995583,19.04,23.08,15.0,
+mhs_19.py,mhs_22.py,0,Tidak Mirip,1,Mirip,False,False,1.3914809473656822,0.7157,0.99166,24.04,23.08,25.0,"Nilai kemiripan 24.04% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_19.py,mhs_23.py,0,Tidak Mirip,1,Mirip,False,False,1.473929088744405,0.7429,0.99539,32.05,30.77,33.33,
+mhs_19.py,mhs_24.py,0,Tidak Mirip,1,Mirip,False,False,1.0701558706333956,0.571,0.993548,8.39,7.69,9.09,"Nilai kemiripan 8.39% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_19.py,mhs_25.py,0,Tidak Mirip,1,Mirip,False,False,1.377570992882657,0.679,0.984999,9.4,7.69,11.11,"Nilai kemiripan 9.40% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_19.py,mhs_26.py,0,Tidak Mirip,1,Mirip,False,False,1.0346404131744567,0.4439,0.991883,6.23,7.69,4.76,"Nilai kemiripan 6.23% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_19.py,mhs_27.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.512658524014078,0.7203,0.996266,6.97,7.69,6.25,
+mhs_19.py,mhs_28.py,0,Tidak Mirip,1,Mirip,False,False,1.2230166023506592,0.6627,0.996473,6.97,7.69,6.25,"Nilai kemiripan 6.97% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_19.py,mhs_29.py,0,Tidak Mirip,1,Mirip,False,False,1.270206452848535,0.7128,0.996891,14.84,15.38,14.29,"Nilai kemiripan 14.84% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_19.py,mhs_30.py,0,Tidak Mirip,1,Mirip,False,False,1.3942462269631721,0.6652,0.994112,24.91,30.77,19.05,"Nilai kemiripan 24.91% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_19.py,mhs_31.py,0,Tidak Mirip,1,Mirip,False,False,1.4575122571407082,0.7541,0.994591,29.67,30.77,28.57,"Nilai kemiripan 29.67% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_19.py,mhs_32.py,0,Tidak Mirip,1,Mirip,False,False,1.3345980432998943,0.8446,0.998177,21.54,23.08,20.0,"Nilai kemiripan 21.54% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_19.py,mhs_33.py,0,Tidak Mirip,0,Tidak Mirip,True,False,0.9978096144925861,0.5514,0.99074,7.69,7.69,7.69,
+mhs_19.py,mhs_34.py,0,Tidak Mirip,1,Mirip,False,False,1.4420088239155533,0.757,0.994047,29.67,30.77,28.57,"Nilai kemiripan 29.67% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_19.py,mhs_35.py,0,Tidak Mirip,1,Mirip,False,False,1.1475995451561845,0.7354,0.995039,7.42,7.69,7.14,"Nilai kemiripan 7.42% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_20.py,mhs_21.py,0,Tidak Mirip,1,Mirip,False,False,1.1835090754231465,0.5824,0.991426,7.05,9.09,5.0,"Nilai kemiripan 7.05% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_20.py,mhs_22.py,0,Tidak Mirip,1,Mirip,False,False,1.1847432678183945,0.7397,0.992692,8.71,9.09,8.33,"Nilai kemiripan 8.71% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_20.py,mhs_23.py,0,Tidak Mirip,1,Mirip,False,False,1.4163125817554438,0.7099,0.993311,17.42,18.18,16.67,"Nilai kemiripan 17.42% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_20.py,mhs_24.py,0,Tidak Mirip,1,Mirip,False,False,1.1340023963313866,0.6276,0.993361,9.09,9.09,9.09,"Nilai kemiripan 9.09% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_20.py,mhs_25.py,0,Tidak Mirip,1,Mirip,False,False,1.38659763223618,0.7068,0.993972,10.1,9.09,11.11,"Nilai kemiripan 10.10% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_20.py,mhs_26.py,0,Tidak Mirip,1,Mirip,False,False,1.0127390622531929,0.5511,0.992523,6.93,9.09,4.76,"Nilai kemiripan 6.93% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_20.py,mhs_27.py,0,Tidak Mirip,1,Mirip,False,False,1.2065160598040527,0.6912,0.989294,7.67,9.09,6.25,"Nilai kemiripan 7.67% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_20.py,mhs_28.py,0,Tidak Mirip,1,Mirip,False,False,1.0662896351568618,0.6496,0.990418,7.67,9.09,6.25,"Nilai kemiripan 7.67% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_20.py,mhs_29.py,0,Tidak Mirip,1,Mirip,False,False,1.2451557291531228,0.7476,0.993183,8.12,9.09,7.14,"Nilai kemiripan 8.12% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_20.py,mhs_30.py,0,Tidak Mirip,1,Mirip,False,False,1.495739187949597,0.6806,0.991796,20.78,27.27,14.29,"Nilai kemiripan 20.78% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_20.py,mhs_31.py,0,Tidak Mirip,1,Mirip,False,False,1.5213026351741719,0.7418,0.989942,24.35,27.27,21.43,"Nilai kemiripan 24.35% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_20.py,mhs_32.py,0,Tidak Mirip,1,Mirip,False,False,1.5125381784571408,0.7706,0.994071,23.64,27.27,20.0,"Nilai kemiripan 23.64% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_20.py,mhs_33.py,0,Tidak Mirip,1,Mirip,False,False,1.0703191183804708,0.6469,0.995481,8.39,9.09,7.69,"Nilai kemiripan 8.39% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_20.py,mhs_34.py,0,Tidak Mirip,1,Mirip,False,False,1.5210478026760346,0.7404,0.989243,24.35,27.27,21.43,"Nilai kemiripan 24.35% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_20.py,mhs_35.py,0,Tidak Mirip,1,Mirip,False,False,1.3844656553875894,0.6914,0.989884,8.12,9.09,7.14,"Nilai kemiripan 8.12% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_21.py,mhs_22.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.3457003297750734,0.5011,0.986047,20.0,15.0,25.0,
+mhs_21.py,mhs_23.py,0,Tidak Mirip,1,Mirip,False,False,1.1183293964401355,0.5267,0.994771,26.67,20.0,33.33,"Nilai kemiripan 26.67% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_21.py,mhs_24.py,0,Tidak Mirip,1,Mirip,False,False,1.2097854009691131,0.4889,0.993008,14.09,10.0,18.18,"Nilai kemiripan 14.09% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_21.py,mhs_25.py,0,Tidak Mirip,1,Mirip,False,False,1.184049158806118,0.4966,0.986259,8.06,5.0,11.11,"Nilai kemiripan 8.06% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_21.py,mhs_26.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.061446231511807,0.5385,0.992298,43.93,45.0,42.86,"Nilai kemiripan 43.93% termasuk rentang Mirip (30% hingga 79%), sedangkan kategori dari SVM adalah Tidak Mirip. Periksa manual."
+mhs_21.py,mhs_27.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0695915491191341,0.6479,0.994258,22.5,20.0,25.0,
+mhs_21.py,mhs_28.py,0,Tidak Mirip,1,Mirip,False,False,1.2694629651779292,0.5874,0.992953,22.5,20.0,25.0,"Nilai kemiripan 22.50% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_21.py,mhs_29.py,0,Tidak Mirip,1,Mirip,False,False,1.378294904930482,0.5622,0.993319,24.29,20.0,28.57,"Nilai kemiripan 24.29% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_21.py,mhs_30.py,0,Tidak Mirip,1,Mirip,False,False,1.1038739731413916,0.6593,0.994014,14.64,15.0,14.29,"Nilai kemiripan 14.64% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_21.py,mhs_31.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.1361665793641724,0.5371,0.991795,6.07,5.0,7.14,
+mhs_21.py,mhs_32.py,0,Tidak Mirip,1,Mirip,False,False,1.1370547977764358,0.6341,0.995308,5.83,5.0,6.67,"Nilai kemiripan 5.83% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_21.py,mhs_33.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0106690335429132,0.5081,0.990075,19.04,15.0,23.08,
+mhs_21.py,mhs_34.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.1349399972672056,0.5407,0.990786,6.07,5.0,7.14,
+mhs_21.py,mhs_35.py,0,Tidak Mirip,1,Mirip,False,False,1.2881206142960024,0.6452,0.989914,24.29,20.0,28.57,"Nilai kemiripan 24.29% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_22.py,mhs_23.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.1815309947525785,0.7754,0.987795,25.0,25.0,25.0,
+mhs_22.py,mhs_24.py,0,Tidak Mirip,1,Mirip,False,False,1.2318865709250533,0.6469,0.985946,8.71,8.33,9.09,"Nilai kemiripan 8.71% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_22.py,mhs_25.py,0,Tidak Mirip,1,Mirip,False,False,1.3422341148680084,0.7733,0.982159,9.72,8.33,11.11,"Nilai kemiripan 9.72% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_22.py,mhs_26.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.1619439404743905,0.6539,0.994808,19.64,25.0,14.29,
+mhs_22.py,mhs_27.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.032259053327121,0.6615,0.991392,7.29,8.33,6.25,
+mhs_22.py,mhs_28.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.1697555008543563,0.7145,0.99307,14.58,16.67,12.5,
+mhs_22.py,mhs_29.py,0,Tidak Mirip,1,Mirip,False,False,1.4794076771880815,0.6931,0.994514,15.48,16.67,14.29,"Nilai kemiripan 15.48% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_22.py,mhs_30.py,0,Tidak Mirip,1,Mirip,False,False,1.296434758426659,0.6697,0.992855,6.55,8.33,4.76,"Nilai kemiripan 6.55% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_22.py,mhs_31.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0107009570630596,0.7118,0.994004,30.95,33.33,28.57,"Nilai kemiripan 30.95% termasuk rentang Mirip (30% hingga 79%), sedangkan kategori dari SVM adalah Tidak Mirip. Periksa manual."
+mhs_22.py,mhs_32.py,0,Tidak Mirip,1,Mirip,False,False,1.16650039343527,0.7039,0.98951,7.5,8.33,6.67,"Nilai kemiripan 7.50% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_22.py,mhs_33.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.4771352359617174,0.678,0.987758,8.01,8.33,7.69,
+mhs_22.py,mhs_34.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0100426220658272,0.7025,0.994108,30.95,33.33,28.57,"Nilai kemiripan 30.95% termasuk rentang Mirip (30% hingga 79%), sedangkan kategori dari SVM adalah Tidak Mirip. Periksa manual."
+mhs_22.py,mhs_35.py,0,Tidak Mirip,1,Mirip,False,False,1.3386167637424107,0.7201,0.994154,7.74,8.33,7.14,"Nilai kemiripan 7.74% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_23.py,mhs_24.py,0,Tidak Mirip,1,Mirip,False,False,1.4186669850317482,0.7681,0.997837,8.71,8.33,9.09,"Nilai kemiripan 8.71% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_23.py,mhs_25.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0055050596698094,0.7949,0.99173,19.44,16.67,22.22,
+mhs_23.py,mhs_26.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.3836681367433648,0.5375,0.988125,13.1,16.67,9.52,
+mhs_23.py,mhs_27.py,0,Tidak Mirip,1,Mirip,False,False,1.0798400522967264,0.6351,0.989795,14.58,16.67,12.5,"Nilai kemiripan 14.58% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_23.py,mhs_28.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.4835508483016533,0.5007,0.990159,7.29,8.33,6.25,
+mhs_23.py,mhs_29.py,0,Tidak Mirip,1,Mirip,False,False,1.1135057314906016,0.5831,0.991641,7.74,8.33,7.14,"Nilai kemiripan 7.74% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_23.py,mhs_30.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.4862576877800895,0.5203,0.989257,6.55,8.33,4.76,
+mhs_23.py,mhs_31.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.2401779141042855,0.5338,0.987119,7.74,8.33,7.14,
+mhs_23.py,mhs_32.py,0,Tidak Mirip,1,Mirip,False,False,1.389430703661201,0.7021,0.99582,7.5,8.33,6.67,"Nilai kemiripan 7.50% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_23.py,mhs_33.py,0,Tidak Mirip,1,Mirip,False,False,1.340385044142875,0.7285,0.994653,8.01,8.33,7.69,"Nilai kemiripan 8.01% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_23.py,mhs_34.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.2338503268954772,0.5245,0.986086,23.21,25.0,21.43,
+mhs_23.py,mhs_35.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.1131536627612488,0.6642,0.988288,7.74,8.33,7.14,
+mhs_24.py,mhs_25.py,0,Tidak Mirip,1,Mirip,False,False,1.287241451049426,0.7536,0.992869,10.1,9.09,11.11,"Nilai kemiripan 10.10% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_24.py,mhs_26.py,0,Tidak Mirip,1,Mirip,False,False,1.3484732863295241,0.5417,0.987263,6.93,9.09,4.76,"Nilai kemiripan 6.93% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_24.py,mhs_27.py,0,Tidak Mirip,1,Mirip,False,False,1.1793630840027252,0.5193,0.987444,23.01,27.27,18.75,"Nilai kemiripan 23.01% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_24.py,mhs_28.py,0,Tidak Mirip,1,Mirip,False,False,1.1367799172418114,0.4906,0.988687,7.67,9.09,6.25,"Nilai kemiripan 7.67% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_24.py,mhs_29.py,0,Tidak Mirip,1,Mirip,False,False,1.1649756951142383,0.624,0.990937,8.12,9.09,7.14,"Nilai kemiripan 8.12% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_24.py,mhs_30.py,0,Tidak Mirip,1,Mirip,False,False,1.1699733840876603,0.5109,0.987861,6.93,9.09,4.76,"Nilai kemiripan 6.93% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_24.py,mhs_31.py,0,Tidak Mirip,1,Mirip,False,False,1.0833193813505029,0.465,0.985131,8.12,9.09,7.14,"Nilai kemiripan 8.12% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_24.py,mhs_32.py,0,Tidak Mirip,1,Mirip,False,False,1.4081932414201743,0.6719,0.99505,7.88,9.09,6.67,"Nilai kemiripan 7.88% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_24.py,mhs_33.py,0,Tidak Mirip,1,Mirip,False,False,1.1659097785332864,0.7563,0.995871,8.39,9.09,7.69,"Nilai kemiripan 8.39% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_24.py,mhs_34.py,0,Tidak Mirip,1,Mirip,False,False,1.078958208109572,0.4541,0.984,8.12,9.09,7.14,"Nilai kemiripan 8.12% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_24.py,mhs_35.py,0,Tidak Mirip,1,Mirip,False,False,1.2075032634344218,0.639,0.987366,24.35,27.27,21.43,"Nilai kemiripan 24.35% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_25.py,mhs_26.py,0,Tidak Mirip,1,Mirip,False,False,1.3350732135831525,0.5474,0.982883,15.87,22.22,9.52,"Nilai kemiripan 15.87% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_25.py,mhs_27.py,0,Tidak Mirip,1,Mirip,False,False,1.1626974789618127,0.6116,0.976962,17.36,22.22,12.5,"Nilai kemiripan 17.36% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_25.py,mhs_28.py,0,Tidak Mirip,1,Mirip,False,False,1.30023216314477,0.4993,0.977831,17.36,22.22,12.5,"Nilai kemiripan 17.36% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_25.py,mhs_29.py,0,Tidak Mirip,1,Mirip,False,False,1.3589051222641473,0.5664,0.981777,9.13,11.11,7.14,"Nilai kemiripan 9.13% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_25.py,mhs_30.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.080532174180639,0.5448,0.981901,15.87,22.22,9.52,
+mhs_25.py,mhs_31.py,0,Tidak Mirip,1,Mirip,False,False,1.247137416815229,0.5365,0.97605,9.13,11.11,7.14,"Nilai kemiripan 9.13% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_25.py,mhs_32.py,0,Tidak Mirip,1,Mirip,False,False,1.3999075713383642,0.6778,0.987091,8.89,11.11,6.67,"Nilai kemiripan 8.89% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_25.py,mhs_33.py,0,Tidak Mirip,1,Mirip,False,False,1.263929155344404,0.7378,0.995306,9.4,11.11,7.69,"Nilai kemiripan 9.40% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_25.py,mhs_34.py,0,Tidak Mirip,1,Mirip,False,False,1.2360017181029965,0.5287,0.974695,9.13,11.11,7.14,"Nilai kemiripan 9.13% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_25.py,mhs_35.py,1,Mirip,0,Tidak Mirip,False,False,0.9774885602604715,0.7196,0.977908,36.51,44.44,28.57,"Nilai kemiripan 36.51% termasuk rentang Mirip (30% hingga 79%), sedangkan kategori dari SVM adalah Tidak Mirip. Periksa manual."
+mhs_26.py,mhs_27.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.049657823374867,0.6838,0.99463,22.02,19.05,25.0,
+mhs_26.py,mhs_28.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0465455321935897,0.5936,0.994683,16.52,14.29,18.75,
+mhs_26.py,mhs_29.py,0,Tidak Mirip,1,Mirip,False,False,1.3542529548313995,0.6332,0.995647,17.86,14.29,21.43,"Nilai kemiripan 17.86% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_26.py,mhs_30.py,0,Tidak Mirip,1,Mirip,False,False,1.4183872521856111,0.6775,0.997035,14.29,14.29,14.29,"Nilai kemiripan 14.29% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_26.py,mhs_31.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.4458084850699369,0.6066,0.996276,11.9,9.52,14.29,
+mhs_26.py,mhs_32.py,0,Tidak Mirip,1,Mirip,False,False,1.1146974758437447,0.4861,0.989788,11.43,9.52,13.33,"Nilai kemiripan 11.43% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_26.py,mhs_33.py,0,Tidak Mirip,1,Mirip,False,False,1.4464878109227008,0.6542,0.988151,18.68,14.29,23.08,"Nilai kemiripan 18.68% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_26.py,mhs_34.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.4405205252363311,0.5937,0.995987,11.9,9.52,14.29,
+mhs_26.py,mhs_35.py,0,Tidak Mirip,1,Mirip,False,False,1.4369015008661266,0.6938,0.993927,17.86,14.29,21.43,"Nilai kemiripan 17.86% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_27.py,mhs_28.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0563166621160391,0.67,0.997436,6.25,6.25,6.25,
+mhs_27.py,mhs_29.py,0,Tidak Mirip,1,Mirip,False,False,1.0545820759504598,0.6823,0.996492,6.7,6.25,7.14,"Nilai kemiripan 6.70% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_27.py,mhs_30.py,0,Tidak Mirip,1,Mirip,False,False,1.3891259858387297,0.7453,0.995382,16.52,18.75,14.29,"Nilai kemiripan 16.52% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_27.py,mhs_31.py,0,Tidak Mirip,1,Mirip,False,False,1.0219999602304228,0.721,0.99675,6.7,6.25,7.14,"Nilai kemiripan 6.70% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_27.py,mhs_32.py,0,Tidak Mirip,1,Mirip,False,False,1.143590241989149,0.6869,0.994194,19.38,18.75,20.0,"Nilai kemiripan 19.38% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_27.py,mhs_33.py,0,Tidak Mirip,1,Mirip,False,False,1.210388790153644,0.5953,0.984649,20.91,18.75,23.08,"Nilai kemiripan 20.91% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_27.py,mhs_34.py,0,Tidak Mirip,0,Tidak Mirip,True,False,0.979135659789454,0.7172,0.996485,6.7,6.25,7.14,
+mhs_27.py,mhs_35.py,0,Tidak Mirip,1,Mirip,False,False,1.4169779883445937,0.8133,0.996597,20.09,18.75,21.43,"Nilai kemiripan 20.09% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_28.py,mhs_29.py,0,Tidak Mirip,1,Mirip,False,False,1.4488806231936011,0.7809,0.998108,26.79,25.0,28.57,"Nilai kemiripan 26.79% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_28.py,mhs_30.py,0,Tidak Mirip,1,Mirip,False,False,1.4749037180085671,0.7948,0.99599,16.52,18.75,14.29,"Nilai kemiripan 16.52% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_28.py,mhs_31.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.1283941104834276,0.8028,0.997793,13.39,12.5,14.29,
+mhs_28.py,mhs_32.py,0,Tidak Mirip,1,Mirip,False,False,1.4052957781442739,0.7085,0.994465,19.38,18.75,20.0,"Nilai kemiripan 19.38% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_28.py,mhs_33.py,0,Tidak Mirip,1,Mirip,False,False,1.112989654597616,0.5192,0.985497,6.97,6.25,7.69,"Nilai kemiripan 6.97% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_28.py,mhs_34.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.1248282848096156,0.7966,0.997588,13.39,12.5,14.29,
+mhs_28.py,mhs_35.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0111587902117884,0.6929,0.995999,6.7,6.25,7.14,
+mhs_29.py,mhs_30.py,0,Tidak Mirip,1,Mirip,False,False,1.237750795094814,0.7525,0.995953,5.95,7.14,4.76,"Nilai kemiripan 5.95% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_29.py,mhs_31.py,0,Tidak Mirip,1,Mirip,False,False,1.1553827539940302,0.8132,0.99722,7.14,7.14,7.14,"Nilai kemiripan 7.14% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_29.py,mhs_32.py,0,Tidak Mirip,1,Mirip,False,False,1.03704360091839,0.7894,0.995556,20.71,21.43,20.0,"Nilai kemiripan 20.71% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_29.py,mhs_33.py,0,Tidak Mirip,1,Mirip,False,False,1.0989876526639974,0.6116,0.98892,7.42,7.14,7.69,"Nilai kemiripan 7.42% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_29.py,mhs_34.py,0,Tidak Mirip,1,Mirip,False,False,1.1511837052254248,0.8045,0.997007,7.14,7.14,7.14,"Nilai kemiripan 7.14% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_29.py,mhs_35.py,0,Tidak Mirip,1,Mirip,False,False,1.1820088371156359,0.6999,0.996202,7.14,7.14,7.14,"Nilai kemiripan 7.14% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_30.py,mhs_31.py,0,Tidak Mirip,1,Mirip,False,False,1.5199597763922403,0.795,0.996854,29.76,23.81,35.71,"Nilai kemiripan 29.76% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_30.py,mhs_32.py,0,Tidak Mirip,1,Mirip,False,False,1.4209440549653911,0.6961,0.991755,17.14,14.29,20.0,"Nilai kemiripan 17.14% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_30.py,mhs_33.py,0,Tidak Mirip,1,Mirip,False,False,1.3930437343116153,0.579,0.98815,18.68,14.29,23.08,"Nilai kemiripan 18.68% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_30.py,mhs_34.py,0,Tidak Mirip,1,Mirip,False,False,1.5218001143761186,0.7816,0.99646,29.76,23.81,35.71,"Nilai kemiripan 29.76% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_30.py,mhs_35.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0306540193994838,0.7357,0.99503,29.76,23.81,35.71,
+mhs_31.py,mhs_32.py,0,Tidak Mirip,1,Mirip,False,False,1.3184397137438775,0.7173,0.991859,20.71,21.43,20.0,"Nilai kemiripan 20.71% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_31.py,mhs_33.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.0200470852779875,0.4976,0.983413,7.42,7.14,7.69,
+mhs_31.py,mhs_34.py,2,Sangat Mirip,2,Sangat Mirip,True,False,1.006782692776463,0.9955,0.999916,100.0,100.0,100.0,
+mhs_31.py,mhs_35.py,0,Tidak Mirip,1,Mirip,False,False,1.3101883944695638,0.758,0.995868,7.14,7.14,7.14,"Nilai kemiripan 7.14% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_32.py,mhs_33.py,0,Tidak Mirip,1,Mirip,False,False,1.5187897548036782,0.6829,0.992652,28.72,26.67,30.77,"Nilai kemiripan 28.72% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_32.py,mhs_34.py,0,Tidak Mirip,1,Mirip,False,False,1.3123901897074426,0.7023,0.99103,20.71,20.0,21.43,"Nilai kemiripan 20.71% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_32.py,mhs_35.py,0,Tidak Mirip,1,Mirip,False,False,1.093522734034909,0.7261,0.992442,6.9,6.67,7.14,"Nilai kemiripan 6.90% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_33.py,mhs_34.py,0,Tidak Mirip,0,Tidak Mirip,True,False,1.022630962393348,0.4733,0.982279,7.42,7.69,7.14,
+mhs_33.py,mhs_35.py,0,Tidak Mirip,1,Mirip,False,False,1.3640537398854786,0.6732,0.986154,22.25,23.08,21.43,"Nilai kemiripan 22.25% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."
+mhs_34.py,mhs_35.py,0,Tidak Mirip,1,Mirip,False,False,1.3105733711136718,0.7587,0.995903,7.14,7.14,7.14,"Nilai kemiripan 7.14% termasuk rentang Tidak Mirip (di bawah 30%), sedangkan kategori dari SVM adalah Mirip. Periksa manual."

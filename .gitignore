@@ -1,0 +1,33 @@
+﻿# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Rahasia dan data lokal
+.env
+data/database.db
+data/submissions/
+data/cache/
+
+# Salinan dan file sementara
+data/dataset/Machine_Learning.zip
+data/train-00000-of-00001.parquet
+data/models/codebert_svm_hf_saja.joblib
+~$*
+*.tmp
+.vscode/
+New folder/
+_ml_patch/
+/hasil/
+
+# Laporan percobaan lama
+reports/lihat_html/
+reports/ml/compact_v5/
+reports/ml/kandidat_llm/
+reports/ml/kandidat_llm2/
+reports/ml/kandidat_llm3/
+reports/ml/training_hf_saja/
+reports/ml/robustness/
+reports/ml/benchmark_*_ipynb/

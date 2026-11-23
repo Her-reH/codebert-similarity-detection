@@ -1,0 +1,561 @@
+{
+  "metadata": {
+    "created_at": "2026-11-21T17:01:53.386995+00:00",
+    "model_name": "microsoft/codebert-base",
+    "encoder_version": "codebert_token_mean_chunkmean",
+    "preprocessing_version": "token_normalization_quote",
+    "evidence_version": "statement_gst",
+    "whitening": {
+      "version": "bert_whitening",
+      "components": 128,
+      "fit_on": "file train+validation saja (test tidak pernah dipakai)"
+    },
+    "classes": [
+      0,
+      1,
+      2
+    ],
+    "label_mapping": {
+      "0": "Tidak Mirip",
+      "1": "Mirip",
+      "2": "Sangat Mirip"
+    },
+    "label_strategy": "hf_levels",
+    "label_derivation": {
+      "huggingface": {
+        "strategy": "hf_levels",
+        "source_dataset": {
+          "title": "Python Plagiarism Code Dataset",
+          "url": "https://huggingface.co/datasets/nop12/python_plagiarism_code_dataset",
+          "used_fields": [
+            "Label",
+            "Kind",
+            "Group"
+          ]
+        },
+        "original_rows": 1591,
+        "included_rows": 1411,
+        "excluded_rows": 180,
+        "excluded_reasons": {
+          "copy_extent_unspecified_or_variable": 180
+        },
+        "label_distribution": {
+          "0": 361,
+          "1": 567,
+          "2": 483
+        },
+        "transformation_level_distribution": {
+          "1": 150,
+          "2": 162,
+          "3": 171,
+          "4": 177,
+          "5": 196,
+          "6": 194
+        },
+        "mapping": {
+          "0": "Tidak Mirip: original binary Label=0",
+          "2": "Sangat Mirip: positive pair with highest Kind level 1-3",
+          "1": "Mirip: positive pair with highest Kind level 4-6"
+        },
+        "mixed_level_rule": "Use the highest numbered transformation level in Kind.",
+        "exclusion_rule": "Exclude Kind categories beginning with 'panjang-salin-' because copied extent (full/partial/added) changes overall similarity independently of transformation level.",
+        "ground_truth_note": "Three classes are operationally derived from the dataset's documented transformation levels; they are not native three-class labels supplied by the source CSV."
+      },
+      "llm": {
+        "strategy": "hf_levels",
+        "source_dataset": {
+          "title": "Python Plagiarism Code Dataset",
+          "url": "https://huggingface.co/datasets/nop12/python_plagiarism_code_dataset",
+          "used_fields": [
+            "Label",
+            "Kind",
+            "Group"
+          ]
+        },
+        "original_rows": 1879,
+        "included_rows": 1879,
+        "excluded_rows": 0,
+        "excluded_reasons": {},
+        "label_distribution": {
+          "0": 584,
+          "1": 755,
+          "2": 540
+        },
+        "transformation_level_distribution": {
+          "1": 84,
+          "2": 84,
+          "3": 372,
+          "4": 168,
+          "5": 191,
+          "6": 396
+        },
+        "mapping": {
+          "0": "Tidak Mirip: original binary Label=0",
+          "2": "Sangat Mirip: positive pair with highest Kind level 1-3",
+          "1": "Mirip: positive pair with highest Kind level 4-6"
+        },
+        "mixed_level_rule": "Use the highest numbered transformation level in Kind.",
+        "exclusion_rule": "Exclude Kind categories beginning with 'panjang-salin-' because copied extent (full/partial/added) changes overall similarity independently of transformation level.",
+        "ground_truth_note": "Three classes are operationally derived from the dataset's documented transformation levels; they are not native three-class labels supplied by the source CSV."
+      }
+    },
+    "classifier": "SVC RBF (class_weight=balanced) dalam Pipeline scaler",
+    "best_params": {
+      "model__C": 100.0,
+      "model__gamma": 0.1,
+      "scaler": "StandardScaler"
+    },
+    "cv_f1_macro": 0.9232,
+    "validation_metrics": {
+      "accuracy": 0.9410150891632373,
+      "precision_macro": 0.935868477230652,
+      "recall_macro": 0.9416259965272283,
+      "f1_macro": 0.9383291342101411,
+      "precision_weighted": 0.9413130150298187,
+      "recall_weighted": 0.9410150891632373,
+      "f1_weighted": 0.940824098575697,
+      "confusion_matrix": [
+        [
+          300,
+          10,
+          0
+        ],
+        [
+          11,
+          226,
+          16
+        ],
+        [
+          0,
+          6,
+          160
+        ]
+      ],
+      "classification_report": {
+        "Tidak Mirip": {
+          "precision": 0.9646302250803859,
+          "recall": 0.967741935483871,
+          "f1-score": 0.966183574879227,
+          "support": 310.0
+        },
+        "Mirip": {
+          "precision": 0.9338842975206612,
+          "recall": 0.8932806324110671,
+          "f1-score": 0.9131313131313131,
+          "support": 253.0
+        },
+        "Sangat Mirip": {
+          "precision": 0.9090909090909091,
+          "recall": 0.963855421686747,
+          "f1-score": 0.935672514619883,
+          "support": 166.0
+        },
+        "accuracy": 0.9410150891632373,
+        "macro avg": {
+          "precision": 0.935868477230652,
+          "recall": 0.9416259965272283,
+          "f1-score": 0.9383291342101411,
+          "support": 729.0
+        },
+        "weighted avg": {
+          "precision": 0.9413130150298187,
+          "recall": 0.9410150891632373,
+          "f1-score": 0.940824098575697,
+          "support": 729.0
+        }
+      },
+      "class_labels": [
+        0,
+        1,
+        2
+      ]
+    },
+    "test_metrics": {
+      "accuracy": 0.9541864139020537,
+      "precision_macro": 0.9536454056811555,
+      "recall_macro": 0.9601972101972102,
+      "f1_macro": 0.9558444331716559,
+      "precision_weighted": 0.9558972158269965,
+      "recall_weighted": 0.9541864139020537,
+      "f1_weighted": 0.9538876123532409,
+      "confusion_matrix": [
+        [
+          183,
+          0,
+          0
+        ],
+        [
+          7,
+          227,
+          18
+        ],
+        [
+          0,
+          4,
+          194
+        ]
+      ],
+      "classification_report": {
+        "Tidak Mirip": {
+          "precision": 0.9631578947368421,
+          "recall": 1.0,
+          "f1-score": 0.9812332439678284,
+          "support": 183.0
+        },
+        "Mirip": {
+          "precision": 0.9826839826839827,
+          "recall": 0.9007936507936508,
+          "f1-score": 0.9399585921325052,
+          "support": 252.0
+        },
+        "Sangat Mirip": {
+          "precision": 0.9150943396226415,
+          "recall": 0.9797979797979798,
+          "f1-score": 0.9463414634146341,
+          "support": 198.0
+        },
+        "accuracy": 0.9541864139020537,
+        "macro avg": {
+          "precision": 0.9536454056811555,
+          "recall": 0.9601972101972102,
+          "f1-score": 0.9558444331716559,
+          "support": 633.0
+        },
+        "weighted avg": {
+          "precision": 0.9558972158269965,
+          "recall": 0.9541864139020537,
+          "f1-score": 0.9538876123532409,
+          "support": 633.0
+        }
+      },
+      "class_labels": [
+        0,
+        1,
+        2
+      ]
+    },
+    "split_sizes": {
+      "train": 2592,
+      "validation": 729,
+      "test": 633
+    },
+    "label_distribution": {
+      "0": 1609,
+      "1": 1322,
+      "2": 1023
+    },
+    "datasets": {
+      "huggingface": 1411,
+      "lintas_soal": 822,
+      "llm": 1879
+    },
+    "cross_negatives": {
+      "ratio": 0.25,
+      "train": 518,
+      "validation": 146,
+      "test_lintas_soal": {
+        "pairs": 158,
+        "benar_tidak_mirip": 151,
+        "salah_mirip": 7,
+        "salah_sangat_mirip": 0,
+        "accuracy": 0.9557
+      }
+    },
+    "random_seed": 42,
+    "python": "3.14.2",
+    "sklearn_version": "1.9.1",
+    "decision_policy": "Kategori akhir = prediksi SVM. Bukti baris hanya memberi peringatan tinjauan manual."
+  },
+  "comparison": [
+    {
+      "test_lintas_soal": {
+        "pairs": 158,
+        "benar_tidak_mirip": 151,
+        "salah_mirip": 7,
+        "salah_sangat_mirip": 0,
+        "accuracy": 0.9557
+      },
+      "model": "SVM",
+      "best_params": {
+        "model__C": 100.0,
+        "model__gamma": 0.1,
+        "scaler": "StandardScaler"
+      },
+      "cv_f1_macro": 0.9232,
+      "validation": {
+        "accuracy": 0.9410150891632373,
+        "precision_macro": 0.935868477230652,
+        "recall_macro": 0.9416259965272283,
+        "f1_macro": 0.9383291342101411,
+        "precision_weighted": 0.9413130150298187,
+        "recall_weighted": 0.9410150891632373,
+        "f1_weighted": 0.940824098575697,
+        "confusion_matrix": [
+          [
+            300,
+            10,
+            0
+          ],
+          [
+            11,
+            226,
+            16
+          ],
+          [
+            0,
+            6,
+            160
+          ]
+        ],
+        "classification_report": {
+          "Tidak Mirip": {
+            "precision": 0.9646302250803859,
+            "recall": 0.967741935483871,
+            "f1-score": 0.966183574879227,
+            "support": 310.0
+          },
+          "Mirip": {
+            "precision": 0.9338842975206612,
+            "recall": 0.8932806324110671,
+            "f1-score": 0.9131313131313131,
+            "support": 253.0
+          },
+          "Sangat Mirip": {
+            "precision": 0.9090909090909091,
+            "recall": 0.963855421686747,
+            "f1-score": 0.935672514619883,
+            "support": 166.0
+          },
+          "accuracy": 0.9410150891632373,
+          "macro avg": {
+            "precision": 0.935868477230652,
+            "recall": 0.9416259965272283,
+            "f1-score": 0.9383291342101411,
+            "support": 729.0
+          },
+          "weighted avg": {
+            "precision": 0.9413130150298187,
+            "recall": 0.9410150891632373,
+            "f1-score": 0.940824098575697,
+            "support": 729.0
+          }
+        },
+        "class_labels": [
+          0,
+          1,
+          2
+        ]
+      },
+      "test": {
+        "accuracy": 0.9541864139020537,
+        "precision_macro": 0.9536454056811555,
+        "recall_macro": 0.9601972101972102,
+        "f1_macro": 0.9558444331716559,
+        "precision_weighted": 0.9558972158269965,
+        "recall_weighted": 0.9541864139020537,
+        "f1_weighted": 0.9538876123532409,
+        "confusion_matrix": [
+          [
+            183,
+            0,
+            0
+          ],
+          [
+            7,
+            227,
+            18
+          ],
+          [
+            0,
+            4,
+            194
+          ]
+        ],
+        "classification_report": {
+          "Tidak Mirip": {
+            "precision": 0.9631578947368421,
+            "recall": 1.0,
+            "f1-score": 0.9812332439678284,
+            "support": 183.0
+          },
+          "Mirip": {
+            "precision": 0.9826839826839827,
+            "recall": 0.9007936507936508,
+            "f1-score": 0.9399585921325052,
+            "support": 252.0
+          },
+          "Sangat Mirip": {
+            "precision": 0.9150943396226415,
+            "recall": 0.9797979797979798,
+            "f1-score": 0.9463414634146341,
+            "support": 198.0
+          },
+          "accuracy": 0.9541864139020537,
+          "macro avg": {
+            "precision": 0.9536454056811555,
+            "recall": 0.9601972101972102,
+            "f1-score": 0.9558444331716559,
+            "support": 633.0
+          },
+          "weighted avg": {
+            "precision": 0.9558972158269965,
+            "recall": 0.9541864139020537,
+            "f1-score": 0.9538876123532409,
+            "support": 633.0
+          }
+        },
+        "class_labels": [
+          0,
+          1,
+          2
+        ]
+      },
+      "test_per_dataset": {
+        "huggingface": {
+          "accuracy": 0.9459459459459459,
+          "precision_macro": 0.9421377308419121,
+          "recall_macro": 0.9535483870967743,
+          "f1_macro": 0.9463942544687886,
+          "precision_weighted": 0.9485668321664823,
+          "recall_weighted": 0.9459459459459459,
+          "f1_weighted": 0.9460817790010337,
+          "confusion_matrix": [
+            [
+              54,
+              0,
+              0
+            ],
+            [
+              7,
+              85,
+              1
+            ],
+            [
+              0,
+              4,
+              71
+            ]
+          ],
+          "classification_report": {
+            "Tidak Mirip": {
+              "precision": 0.8852459016393442,
+              "recall": 1.0,
+              "f1-score": 0.9391304347826087,
+              "support": 54.0
+            },
+            "Mirip": {
+              "precision": 0.9550561797752809,
+              "recall": 0.9139784946236559,
+              "f1-score": 0.9340659340659341,
+              "support": 93.0
+            },
+            "Sangat Mirip": {
+              "precision": 0.9861111111111112,
+              "recall": 0.9466666666666667,
+              "f1-score": 0.9659863945578231,
+              "support": 75.0
+            },
+            "accuracy": 0.9459459459459459,
+            "macro avg": {
+              "precision": 0.9421377308419121,
+              "recall": 0.9535483870967743,
+              "f1-score": 0.9463942544687886,
+              "support": 222.0
+            },
+            "weighted avg": {
+              "precision": 0.9485668321664823,
+              "recall": 0.9459459459459459,
+              "f1-score": 0.9460817790010337,
+              "support": 222.0
+            }
+          },
+          "class_labels": [
+            0,
+            1,
+            2
+          ]
+        },
+        "llm": {
+          "accuracy": 0.9586374695863747,
+          "precision_macro": 0.9595238095238096,
+          "recall_macro": 0.9643605870020965,
+          "f1_macro": 0.9596276038048078,
+          "precision_weighted": 0.963660062565172,
+          "recall_weighted": 0.9586374695863747,
+          "f1_weighted": 0.9588062365270364,
+          "confusion_matrix": [
+            [
+              129,
+              0,
+              0
+            ],
+            [
+              0,
+              142,
+              17
+            ],
+            [
+              0,
+              0,
+              123
+            ]
+          ],
+          "classification_report": {
+            "Tidak Mirip": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 129.0
+            },
+            "Mirip": {
+              "precision": 1.0,
+              "recall": 0.8930817610062893,
+              "f1-score": 0.9435215946843853,
+              "support": 159.0
+            },
+            "Sangat Mirip": {
+              "precision": 0.8785714285714286,
+              "recall": 1.0,
+              "f1-score": 0.935361216730038,
+              "support": 123.0
+            },
+            "accuracy": 0.9586374695863747,
+            "macro avg": {
+              "precision": 0.9595238095238096,
+              "recall": 0.9643605870020965,
+              "f1-score": 0.9596276038048078,
+              "support": 411.0
+            },
+            "weighted avg": {
+              "precision": 0.963660062565172,
+              "recall": 0.9586374695863747,
+              "f1-score": 0.9588062365270364,
+              "support": 411.0
+            }
+          },
+          "class_labels": [
+            0,
+            1,
+            2
+          ]
+        }
+      }
+    }
+  ],
+  "feature_names": [
+    "codebert_whitened_cosine",
+    "shingle_jaccard",
+    "token_containment",
+    "sequence_similarity",
+    "token_length_ratio",
+    "token_jaccard",
+    "line_coverage_min",
+    "line_coverage_max",
+    "line_coverage_mean",
+    "line_lcs_similarity",
+    "numeric_constant_jaccard",
+    "numeric_constant_containment"
+  ],
+  "feature_version": "whitened_cosine_statement_lines",
+  "benchmark": null
+}

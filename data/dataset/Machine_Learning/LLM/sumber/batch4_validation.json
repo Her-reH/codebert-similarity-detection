@@ -1,0 +1,385 @@
+{
+  "batch": 4,
+  "topics": [
+    "T31_optimizer_nn",
+    "T32_kmeans_segmentasi_pelanggan",
+    "T33_kmeans_dari_nol",
+    "T34_hierarchical_dbscan",
+    "T35_gaussian_mixture",
+    "T36_pca_reduksi_dimensi",
+    "T37_segmentasi_citra_kmeans",
+    "T38_deteksi_anomali",
+    "T39_tfidf_klasifikasi_teks",
+    "T40_analisis_sentimen"
+  ],
+  "created_files": 60,
+  "compile_errors": 0,
+  "execution_passed": 60,
+  "execution_failed": 0,
+  "line_range": [
+    62,
+    63
+  ],
+  "files": [
+    {
+      "file": "T31_optimizer_nn/solusi_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "15.63947, 14.33425]\n=== PERBANDINGAN OPTIMIZER JARINGAN SEDERHANA ===\nJumlah sampel dan fitur: (280, 3)\nTarget dibentuk dari relasi linear dengan noise: 0.42\nSGD: MSE akhir=0.198661; bias=3.1442\nMomentum: MSE akhir=0.198661; bias=3.1442\nAdam: MSE akhir=14.334248; bias=0.5051\nOptimizer dengan MSE terkecil: Momentum\nSimulasi pembaruan bobot selesai.\n"
+    },
+    {
+      "file": "T31_optimizer_nn/solusi_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "772, 27.48066, 25.71066]\n=== PERBANDINGAN OPTIMIZER JARINGAN SEDERHANA ===\nJumlah sampel dan fitur: (360, 3)\nTarget dibentuk dari relasi linear dengan noise: 0.55\nSGD: MSE akhir=0.306149; bias=3.3826\nMomentum: MSE akhir=0.306149; bias=3.3826\nAdam: MSE akhir=25.710662; bias=0.4871\nOptimizer dengan MSE terkecil: SGD\nSimulasi pembaruan bobot selesai.\n"
+    },
+    {
+      "file": "T31_optimizer_nn/solusi_3.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": ", 19.1575, 17.2685]\n=== PERBANDINGAN OPTIMIZER JARINGAN SEDERHANA ===\nJumlah sampel dan fitur: (310, 3)\nTarget dibentuk dari relasi linear dengan noise: 0.36\nSGD: MSE akhir=0.129941; bias=3.0517\nMomentum: MSE akhir=0.129941; bias=3.0517\nAdam: MSE akhir=17.268499; bias=0.6381\nOptimizer dengan MSE terkecil: Momentum\nSimulasi pembaruan bobot selesai.\n"
+    },
+    {
+      "file": "T31_optimizer_nn/solusi_4.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "32.15816, 30.16468]\n=== PERBANDINGAN OPTIMIZER JARINGAN SEDERHANA ===\nJumlah sampel dan fitur: (420, 3)\nTarget dibentuk dari relasi linear dengan noise: 0.62\nSGD: MSE akhir=0.346067; bias=2.8574\nMomentum: MSE akhir=0.346067; bias=2.8574\nAdam: MSE akhir=30.164683; bias=0.4840\nOptimizer dengan MSE terkecil: Momentum\nSimulasi pembaruan bobot selesai.\n"
+    },
+    {
+      "file": "T31_optimizer_nn/tulis_ulang_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "15, 15.63947, 14.33425]\n=== EVALUASI STRATEGI PEMBARUAN PARAMETER ===\nJumlah sampel dan fitur: (280, 3)\nTarget dibentuk dari relasi linear dengan noise: 0.42\nSGD: MSE akhir=0.198661; bias=3.1442\nMomentum: MSE akhir=0.198661; bias=3.1442\nAdam: MSE akhir=14.334248; bias=0.5051\nOptimizer dengan MSE terkecil: Momentum\nSimulasi pembaruan bobot selesai.\n"
+    },
+    {
+      "file": "T31_optimizer_nn/tulis_ulang_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "9.34772, 27.48066, 25.71066]\n=== EVALUASI STRATEGI PEMBARUAN PARAMETER ===\nJumlah sampel dan fitur: (360, 3)\nTarget dibentuk dari relasi linear dengan noise: 0.55\nSGD: MSE akhir=0.306149; bias=3.3826\nMomentum: MSE akhir=0.306149; bias=3.3826\nAdam: MSE akhir=25.710662; bias=0.4871\nOptimizer dengan MSE terkecil: SGD\nSimulasi pembaruan bobot selesai.\n"
+    },
+    {
+      "file": "T32_kmeans_segmentasi_pelanggan/solusi_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "gmen                                                 \n0          167      75.57            5.05          9.19\n1          218      46.14            8.60          3.68\n2          135      27.86            3.44          1.77\nJumlah anggota tiap segmen: {0: 167, 1: 218, 2: 135}\nInertia model terpilih: 347.7703\nPemetaan kelompok pelanggan telah dibuat.\n"
+    },
+    {
+      "file": "T32_kmeans_segmentasi_pelanggan/solusi_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "gmen                                                 \n0          269      47.76            8.29          4.01\n1          138      28.27            3.24          1.58\n2          203      76.10            4.86          9.39\nJumlah anggota tiap segmen: {0: 269, 1: 138, 2: 203}\nInertia model terpilih: 434.4673\nPemetaan kelompok pelanggan telah dibuat.\n"
+    },
+    {
+      "file": "T32_kmeans_segmentasi_pelanggan/solusi_3.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "gmen                                                 \n0          105      28.13            3.22          1.59\n1          137      75.44            4.90          9.20\n2          228      47.13            8.41          3.67\nJumlah anggota tiap segmen: {0: 105, 1: 137, 2: 228}\nInertia model terpilih: 324.5072\nPemetaan kelompok pelanggan telah dibuat.\n"
+    },
+    {
+      "file": "T32_kmeans_segmentasi_pelanggan/solusi_4.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "gmen                                                 \n0          184      28.14            3.07          1.47\n1          300      45.96            8.46          3.65\n2          196      74.97            5.19          9.21\nJumlah anggota tiap segmen: {0: 184, 1: 300, 2: 196}\nInertia model terpilih: 458.6166\nPemetaan kelompok pelanggan telah dibuat.\n"
+    },
+    {
+      "file": "T32_kmeans_segmentasi_pelanggan/tulis_ulang_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "                                               \n0            167      75.57            5.05          9.19\n1            218      46.14            8.60          3.68\n2            135      27.86            3.44          1.77\nJumlah anggota tiap segmen: {0: 167, 1: 218, 2: 135}\nInertia model terpilih: 347.7703\nPemetaan kelompok pelanggan telah dibuat.\n"
+    },
+    {
+      "file": "T32_kmeans_segmentasi_pelanggan/tulis_ulang_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "                                               \n0            269      47.76            8.29          4.01\n1            138      28.27            3.24          1.58\n2            203      76.10            4.86          9.39\nJumlah anggota tiap segmen: {0: 269, 1: 138, 2: 203}\nInertia model terpilih: 434.4673\nPemetaan kelompok pelanggan telah dibuat.\n"
+    },
+    {
+      "file": "T33_kmeans_dari_nol/solusi_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "label pembentuk: 1.0\nARI sklearn terhadap label pembentuk: 1.0\nPusat cluster manual:\n [[ 9.235  9.364  3.476]\n [-4.859  3.848  3.99 ]\n [-5.74   2.699 -5.527]\n [ 7.114 -8.455  1.458]]\nPusat cluster sklearn:\n [[-4.859  3.848  3.99 ]\n [ 7.114 -8.455  1.458]\n [ 9.235  9.364  3.476]\n [-5.74   2.699 -5.527]]\nPerbandingan implementasi clustering selesai.\n"
+    },
+    {
+      "file": "T33_kmeans_dari_nol/solusi_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "el pembentuk: 0.6287\nARI sklearn terhadap label pembentuk: 1.0\nPusat cluster manual:\n [[-7.44   0.241 -9.49 ]\n [ 0.914  6.96   4.967]\n [-5.563  1.709  5.708]\n [-4.239  1.992  6.416]]\nPusat cluster sklearn:\n [[ 1.245  4.849  2.991]\n [-7.44   0.241 -9.49 ]\n [-4.881  1.855  6.073]\n [ 0.581  9.087  6.959]]\nPerbandingan implementasi clustering selesai.\n"
+    },
+    {
+      "file": "T33_kmeans_dari_nol/solusi_3.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "label pembentuk: 1.0\nARI sklearn terhadap label pembentuk: 1.0\nPusat cluster manual:\n [[ 3.742  0.951  8.352]\n [-2.983  0.035 -0.48 ]\n [-3.865 -7.14   0.191]\n [-7.646  2.601 -3.66 ]]\nPusat cluster sklearn:\n [[-2.983  0.035 -0.48 ]\n [ 3.742  0.951  8.352]\n [-3.865 -7.14   0.191]\n [-7.646  2.601 -3.66 ]]\nPerbandingan implementasi clustering selesai.\n"
+    },
+    {
+      "file": "T33_kmeans_dari_nol/solusi_4.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "label pembentuk: 1.0\nARI sklearn terhadap label pembentuk: 1.0\nPusat cluster manual:\n [[-7.441 -0.232 -6.167]\n [ 3.67   9.025 -6.241]\n [ 6.084 -9.231  4.18 ]\n [-5.949 -5.64   8.662]]\nPusat cluster sklearn:\n [[ 3.67   9.025 -6.241]\n [-5.949 -5.64   8.662]\n [-7.441 -0.232 -6.167]\n [ 6.084 -9.231  4.18 ]]\nPerbandingan implementasi clustering selesai.\n"
+    },
+    {
+      "file": "T33_kmeans_dari_nol/tulis_ulang_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "label pembentuk: 1.0\nARI sklearn terhadap label pembentuk: 1.0\nPusat cluster manual:\n [[ 9.235  9.364  3.476]\n [-4.859  3.848  3.99 ]\n [-5.74   2.699 -5.527]\n [ 7.114 -8.455  1.458]]\nPusat cluster sklearn:\n [[-4.859  3.848  3.99 ]\n [ 7.114 -8.455  1.458]\n [ 9.235  9.364  3.476]\n [-5.74   2.699 -5.527]]\nPerbandingan implementasi clustering selesai.\n"
+    },
+    {
+      "file": "T33_kmeans_dari_nol/tulis_ulang_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "el pembentuk: 0.6287\nARI sklearn terhadap label pembentuk: 1.0\nPusat cluster manual:\n [[-7.44   0.241 -9.49 ]\n [ 0.914  6.96   4.967]\n [-5.563  1.709  5.708]\n [-4.239  1.992  6.416]]\nPusat cluster sklearn:\n [[ 1.245  4.849  2.991]\n [-7.44   0.241 -9.49 ]\n [-4.881  1.855  6.073]\n [ 0.581  9.087  6.959]]\nPerbandingan implementasi clustering selesai.\n"
+    },
+    {
+      "file": "T34_hierarchical_dbscan/solusi_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "abel pada sepuluh observasi awal: [0, 0, 3, 3, 2, 3, 1, 1, 2, 1]\nUkuran kelompok DBSCAN : {-1: 13, 0: 109, 1: 108, 2: 111, 3: 107}\nLabel pada sepuluh observasi awal: [0, 0, 1, 1, 2, 1, 3, 3, 2, 3]\nLabel -1 pada DBSCAN menandai titik yang dianggap noise.\nPerbedaan label antaralgoritma: 228\nAnalisis clustering berbasis kepadatan dan hirarki selesai.\n"
+    },
+    {
+      "file": "T34_hierarchical_dbscan/solusi_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "3: 127}\nLabel pada sepuluh observasi awal: [2, 1, 3, 3, 1, 3, 3, 0, 0, 2]\nUkuran kelompok DBSCAN : {-1: 8, 0: 132, 1: 262, 2: 130}\nLabel pada sepuluh observasi awal: [0, 1, 1, 1, 1, 1, 1, 2, 2, 0]\nLabel -1 pada DBSCAN menandai titik yang dianggap noise.\nPerbedaan label antaralgoritma: 396\nAnalisis clustering berbasis kepadatan dan hirarki selesai.\n"
+    },
+    {
+      "file": "T34_hierarchical_dbscan/solusi_3.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "}\nLabel pada sepuluh observasi awal: [2, 1, 2, 0, 0, 2, 2, 0, 0, 3]\nUkuran kelompok DBSCAN : {-1: 12, 0: 97, 1: 98, 2: 98, 3: 100}\nLabel pada sepuluh observasi awal: [0, 1, 0, 2, 2, 0, 0, 2, 2, 3]\nLabel -1 pada DBSCAN menandai titik yang dianggap noise.\nPerbedaan label antaralgoritma: 207\nAnalisis clustering berbasis kepadatan dan hirarki selesai.\n"
+    },
+    {
+      "file": "T34_hierarchical_dbscan/solusi_4.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": ": 149, 3: 143}\nLabel pada sepuluh observasi awal: [2, 1, 3, 0, 1, 0, 1, 0, 0, 3]\nUkuran kelompok DBSCAN : {-1: 10, 0: 437, 1: 148}\nLabel pada sepuluh observasi awal: [0, 0, 0, 1, 0, 1, 0, 1, 1, 0]\nLabel -1 pada DBSCAN menandai titik yang dianggap noise.\nPerbedaan label antaralgoritma: 595\nAnalisis clustering berbasis kepadatan dan hirarki selesai.\n"
+    },
+    {
+      "file": "T34_hierarchical_dbscan/tulis_ulang_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "abel pada sepuluh observasi awal: [0, 0, 3, 3, 2, 3, 1, 1, 2, 1]\nUkuran kelompok DBSCAN : {-1: 13, 0: 109, 1: 108, 2: 111, 3: 107}\nLabel pada sepuluh observasi awal: [0, 0, 1, 1, 2, 1, 3, 3, 2, 3]\nLabel -1 pada DBSCAN menandai titik yang dianggap noise.\nPerbedaan label antaralgoritma: 228\nAnalisis clustering berbasis kepadatan dan hirarki selesai.\n"
+    },
+    {
+      "file": "T34_hierarchical_dbscan/tulis_ulang_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "3: 127}\nLabel pada sepuluh observasi awal: [2, 1, 3, 3, 1, 3, 3, 0, 0, 2]\nUkuran kelompok DBSCAN : {-1: 8, 0: 132, 1: 262, 2: 130}\nLabel pada sepuluh observasi awal: [0, 1, 1, 1, 1, 1, 1, 2, 2, 0]\nLabel -1 pada DBSCAN menandai titik yang dianggap noise.\nPerbedaan label antaralgoritma: 396\nAnalisis clustering berbasis kepadatan dan hirarki selesai.\n"
+    },
+    {
+      "file": "T35_gaussian_mixture/solusi_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": " memakai BIC: 3\nSilhouette GMM: 0.8585\nSilhouette KMeans: 0.8585\nARI GMM terhadap label asal: 1.0\nARI KMeans terhadap label asal: 1.0\nUkuran cluster GMM: [160, 160, 160]\nUkuran cluster KMeans: [160, 160, 160]\nProbabilitas keanggotaan lima data:\n [[1. 0. 0.]\n [0. 1. 0.]\n [1. 0. 0.]\n [0. 0. 1.]\n [0. 0. 1.]]\nPemilihan model campuran Gaussian selesai.\n"
+    },
+    {
+      "file": "T35_gaussian_mixture/solusi_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": " memakai BIC: 3\nSilhouette GMM: 0.8262\nSilhouette KMeans: 0.8262\nARI GMM terhadap label asal: 1.0\nARI KMeans terhadap label asal: 1.0\nUkuran cluster GMM: [187, 186, 187]\nUkuran cluster KMeans: [187, 186, 187]\nProbabilitas keanggotaan lima data:\n [[0. 1. 0.]\n [0. 0. 1.]\n [1. 0. 0.]\n [1. 0. 0.]\n [0. 1. 0.]]\nPemilihan model campuran Gaussian selesai.\n"
+    },
+    {
+      "file": "T35_gaussian_mixture/solusi_3.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "ih memakai BIC: 3\nSilhouette GMM: 0.806\nSilhouette KMeans: 0.806\nARI GMM terhadap label asal: 1.0\nARI KMeans terhadap label asal: 1.0\nUkuran cluster GMM: [140, 140, 140]\nUkuran cluster KMeans: [140, 140, 140]\nProbabilitas keanggotaan lima data:\n [[1. 0. 0.]\n [0. 0. 1.]\n [1. 0. 0.]\n [1. 0. 0.]\n [1. 0. 0.]]\nPemilihan model campuran Gaussian selesai.\n"
+    },
+    {
+      "file": "T35_gaussian_mixture/solusi_4.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": " memakai BIC: 3\nSilhouette GMM: 0.8114\nSilhouette KMeans: 0.8114\nARI GMM terhadap label asal: 1.0\nARI KMeans terhadap label asal: 1.0\nUkuran cluster GMM: [210, 210, 210]\nUkuran cluster KMeans: [210, 210, 210]\nProbabilitas keanggotaan lima data:\n [[0. 0. 1.]\n [0. 0. 1.]\n [0. 0. 1.]\n [0. 1. 0.]\n [0. 0. 1.]]\nPemilihan model campuran Gaussian selesai.\n"
+    },
+    {
+      "file": "T35_gaussian_mixture/tulis_ulang_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": " memakai BIC: 3\nSilhouette GMM: 0.8585\nSilhouette KMeans: 0.8585\nARI GMM terhadap label asal: 1.0\nARI KMeans terhadap label asal: 1.0\nUkuran cluster GMM: [160, 160, 160]\nUkuran cluster KMeans: [160, 160, 160]\nProbabilitas keanggotaan lima data:\n [[1. 0. 0.]\n [0. 1. 0.]\n [1. 0. 0.]\n [0. 0. 1.]\n [0. 0. 1.]]\nPemilihan model campuran Gaussian selesai.\n"
+    },
+    {
+      "file": "T35_gaussian_mixture/tulis_ulang_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": " memakai BIC: 3\nSilhouette GMM: 0.8262\nSilhouette KMeans: 0.8262\nARI GMM terhadap label asal: 1.0\nARI KMeans terhadap label asal: 1.0\nUkuran cluster GMM: [187, 186, 187]\nUkuran cluster KMeans: [187, 186, 187]\nProbabilitas keanggotaan lima data:\n [[0. 1. 0.]\n [0. 0. 1.]\n [1. 0. 0.]\n [1. 0. 0.]\n [0. 1. 0.]]\nPemilihan model campuran Gaussian selesai.\n"
+    },
+    {
+      "file": "T36_pca_reduksi_dimensi/solusi_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "sio varians PCA sklearn: [0.3543, 0.1658, 0.1456, 0.1108]\nDimensi sesudah reduksi: 4\nAkurasi tanpa PCA: 0.7785\nAkurasi setelah PCA manual: 0.7718\nAkurasi setelah PCA sklearn: 0.7718\nSelisih proyeksi nilai singular tidak dibandingkan karena arah eigen dapat berbeda tanda.\nVarians yang dipertahankan manual: 0.7766\nEksperimen reduksi dimensi selesai.\n"
+    },
+    {
+      "file": "T36_pca_reduksi_dimensi/solusi_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "arians PCA sklearn: [0.3477, 0.1678, 0.1356, 0.1136, 0.1]\nDimensi sesudah reduksi: 5\nAkurasi tanpa PCA: 0.8025\nAkurasi setelah PCA manual: 0.7643\nAkurasi setelah PCA sklearn: 0.7643\nSelisih proyeksi nilai singular tidak dibandingkan karena arah eigen dapat berbeda tanda.\nVarians yang dipertahankan manual: 0.8647\nEksperimen reduksi dimensi selesai.\n"
+    },
+    {
+      "file": "T36_pca_reduksi_dimensi/solusi_3.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": " 1.0]\nRasio varians PCA sklearn: [0.2941, 0.1849, 0.1427]\nDimensi sesudah reduksi: 3\nAkurasi tanpa PCA: 0.8158\nAkurasi setelah PCA manual: 0.6974\nAkurasi setelah PCA sklearn: 0.6974\nSelisih proyeksi nilai singular tidak dibandingkan karena arah eigen dapat berbeda tanda.\nVarians yang dipertahankan manual: 0.6218\nEksperimen reduksi dimensi selesai.\n"
+    },
+    {
+      "file": "T36_pca_reduksi_dimensi/solusi_4.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": " sklearn: [0.3211, 0.2142, 0.148, 0.1093, 0.0922, 0.0681]\nDimensi sesudah reduksi: 6\nAkurasi tanpa PCA: 0.8462\nAkurasi setelah PCA manual: 0.7857\nAkurasi setelah PCA sklearn: 0.7857\nSelisih proyeksi nilai singular tidak dibandingkan karena arah eigen dapat berbeda tanda.\nVarians yang dipertahankan manual: 0.9529\nEksperimen reduksi dimensi selesai.\n"
+    },
+    {
+      "file": "T36_pca_reduksi_dimensi/tulis_ulang_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "sio varians PCA sklearn: [0.3543, 0.1658, 0.1456, 0.1108]\nDimensi sesudah reduksi: 4\nAkurasi tanpa PCA: 0.7785\nAkurasi setelah PCA manual: 0.7718\nAkurasi setelah PCA sklearn: 0.7718\nSelisih proyeksi nilai singular tidak dibandingkan karena arah eigen dapat berbeda tanda.\nVarians yang dipertahankan manual: 0.7766\nEksperimen reduksi dimensi selesai.\n"
+    },
+    {
+      "file": "T36_pca_reduksi_dimensi/tulis_ulang_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "arians PCA sklearn: [0.3477, 0.1678, 0.1356, 0.1136, 0.1]\nDimensi sesudah reduksi: 5\nAkurasi tanpa PCA: 0.8025\nAkurasi setelah PCA manual: 0.7643\nAkurasi setelah PCA sklearn: 0.7643\nSelisih proyeksi nilai singular tidak dibandingkan karena arah eigen dapat berbeda tanda.\nVarians yang dipertahankan manual: 0.8647\nEksperimen reduksi dimensi selesai.\n"
+    },
+    {
+      "file": "T37_segmentasi_citra_kmeans/solusi_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "02\nARI terhadap wilayah sintetis: 1.0\nContoh piksel asli: [[224, 43, 47], [212, 47, 27], [237, 69, 40], [216, 57, 29], [237, 45, 39], [208, 61, 42]]\nContoh piksel hasil: [[220, 54, 44], [220, 54, 44], [220, 54, 44], [220, 54, 44], [220, 54, 44], [220, 54, 44]]\nUkuran array hasil segmentasi: (28, 34, 3)\nPemisahan warna pada citra selesai dilakukan.\n"
+    },
+    {
+      "file": "T37_segmentasi_citra_kmeans/solusi_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "61\nARI terhadap wilayah sintetis: 1.0\nContoh piksel asli: [[208, 40, 27], [214, 76, 54], [221, 76, 35], [250, 39, 68], [196, 58, 41], [239, 58, 55]]\nContoh piksel hasil: [[218, 54, 43], [218, 54, 43], [218, 54, 43], [218, 54, 43], [218, 54, 43], [218, 54, 43]]\nUkuran array hasil segmentasi: (32, 38, 3)\nPemisahan warna pada citra selesai dilakukan.\n"
+    },
+    {
+      "file": "T37_segmentasi_citra_kmeans/solusi_3.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": ".7\nARI terhadap wilayah sintetis: 1.0\nContoh piksel asli: [[212, 60, 39], [218, 65, 38], [212, 49, 48], [221, 57, 30], [235, 53, 47], [230, 45, 44]]\nContoh piksel hasil: [[219, 55, 45], [219, 55, 45], [219, 55, 45], [219, 55, 45], [219, 55, 45], [219, 55, 45]]\nUkuran array hasil segmentasi: (26, 31, 3)\nPemisahan warna pada citra selesai dilakukan.\n"
+    },
+    {
+      "file": "T37_segmentasi_citra_kmeans/solusi_4.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "39\nARI terhadap wilayah sintetis: 1.0\nContoh piksel asli: [[214, 47, 35], [236, 56, 24], [229, 48, 60], [214, 49, 42], [202, 55, 63], [219, 65, 48]]\nContoh piksel hasil: [[220, 54, 45], [220, 54, 45], [220, 54, 45], [220, 54, 45], [220, 54, 45], [220, 54, 45]]\nUkuran array hasil segmentasi: (35, 41, 3)\nPemisahan warna pada citra selesai dilakukan.\n"
+    },
+    {
+      "file": "T37_segmentasi_citra_kmeans/tulis_ulang_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "02\nARI terhadap wilayah sintetis: 1.0\nContoh piksel asli: [[224, 43, 47], [212, 47, 27], [237, 69, 40], [216, 57, 29], [237, 45, 39], [208, 61, 42]]\nContoh piksel hasil: [[220, 54, 44], [220, 54, 44], [220, 54, 44], [220, 54, 44], [220, 54, 44], [220, 54, 44]]\nUkuran array hasil segmentasi: (28, 34, 3)\nPemisahan warna pada citra selesai dilakukan.\n"
+    },
+    {
+      "file": "T37_segmentasi_citra_kmeans/tulis_ulang_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "61\nARI terhadap wilayah sintetis: 1.0\nContoh piksel asli: [[208, 40, 27], [214, 76, 54], [221, 76, 35], [250, 39, 68], [196, 58, 41], [239, 58, 55]]\nContoh piksel hasil: [[218, 54, 43], [218, 54, 43], [218, 54, 43], [218, 54, 43], [218, 54, 43], [218, 54, 43]]\nUkuran array hasil segmentasi: (32, 38, 3)\nPemisahan warna pada citra selesai dilakukan.\n"
+    },
+    {
+      "file": "T38_deteksi_anomali/solusi_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "199, -1.085, -1.56, -0.979]\nIndeks anomali menurut Isolation Forest: [121, 274, 406, 420, 421, 422, 423, 424, 425, 426, 427, 428]\nIndeks anomali menurut LOF: [121, 160, 296, 420, 421, 422, 423, 424, 425, 427, 428, 429]\nRasio deteksi tiap metode: {'IsolationForest': 0.0563, 'LocalOutlierFactor': 0.0563, 'Z-score': 0.0541}\nEvaluasi pencilan selesai.\n"
+    },
+    {
+      "file": "T38_deteksi_anomali/solusi_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": ".053, -0.986, -1.142, -0.999]\nIndeks anomali menurut Isolation Forest: [127, 263, 431, 510, 511, 512, 513, 514, 515, 516, 517, 518]\nIndeks anomali menurut LOF: [123, 263, 431, 510, 511, 512, 513, 514, 515, 516, 517, 518]\nRasio deteksi tiap metode: {'IsolationForest': 0.061, 'LocalOutlierFactor': 0.061, 'Z-score': 0.0555}\nEvaluasi pencilan selesai.\n"
+    },
+    {
+      "file": "T38_deteksi_anomali/solusi_3.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": ".275, -0.983, -1.308, -1.096]\nIndeks anomali menurut Isolation Forest: [36, 317, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389]\nIndeks anomali menurut LOF: [36, 317, 380, 381, 382, 383, 384, 386, 387, 388, 389, 390]\nRasio deteksi tiap metode: {'IsolationForest': 0.0501, 'LocalOutlierFactor': 0.0501, 'Z-score': 0.0551}\nEvaluasi pencilan selesai.\n"
+    },
+    {
+      "file": "T38_deteksi_anomali/solusi_4.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "1.156, -1.054, -1.044, -1.053]\nIndeks anomali menurut Isolation Forest: [20, 75, 252, 297, 487, 519, 590, 591, 593, 594, 595, 596]\nIndeks anomali menurut LOF: [20, 226, 297, 305, 308, 508, 519, 590, 591, 593, 594, 595]\nRasio deteksi tiap metode: {'IsolationForest': 0.0655, 'LocalOutlierFactor': 0.0655, 'Z-score': 0.0543}\nEvaluasi pencilan selesai.\n"
+    },
+    {
+      "file": "T38_deteksi_anomali/tulis_ulang_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "199, -1.085, -1.56, -0.979]\nIndeks anomali menurut Isolation Forest: [121, 274, 406, 420, 421, 422, 423, 424, 425, 426, 427, 428]\nIndeks anomali menurut LOF: [121, 160, 296, 420, 421, 422, 423, 424, 425, 427, 428, 429]\nRasio deteksi tiap metode: {'IsolationForest': 0.0563, 'LocalOutlierFactor': 0.0563, 'Z-score': 0.0541}\nEvaluasi pencilan selesai.\n"
+    },
+    {
+      "file": "T38_deteksi_anomali/tulis_ulang_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": ".053, -0.986, -1.142, -0.999]\nIndeks anomali menurut Isolation Forest: [127, 263, 431, 510, 511, 512, 513, 514, 515, 516, 517, 518]\nIndeks anomali menurut LOF: [123, 263, 431, 510, 511, 512, 513, 514, 515, 516, 517, 518]\nRasio deteksi tiap metode: {'IsolationForest': 0.061, 'LocalOutlierFactor': 0.061, 'Z-score': 0.0555}\nEvaluasi pencilan selesai.\n"
+    },
+    {
+      "file": "T39_tfidf_klasifikasi_teks/solusi_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "  1.00        14\n           2       1.00      1.00      1.00        14\n\n    accuracy                           1.00        42\n   macro avg       1.00      1.00      1.00        42\nweighted avg       1.00      1.00      1.00        42\n\nLima token awal: ['babak', 'berlatih', 'bersama', 'bola', 'bumbu']\nKlasifikasi teks berbasis bobot TF-IDF selesai.\n"
+    },
+    {
+      "file": "T39_tfidf_klasifikasi_teks/solusi_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "  1.00        15\n           2       1.00      1.00      1.00        15\n\n    accuracy                           1.00        45\n   macro avg       1.00      1.00      1.00        45\nweighted avg       1.00      1.00      1.00        45\n\nLima token awal: ['babak', 'berlatih', 'bersama', 'bola', 'bumbu']\nKlasifikasi teks berbasis bobot TF-IDF selesai.\n"
+    },
+    {
+      "file": "T39_tfidf_klasifikasi_teks/solusi_3.py",
+      "returncode": 0,
+      "lines": 63,
+      "output_tail": "  1.00        14\n           2       1.00      1.00      1.00        14\n\n    accuracy                           1.00        42\n   macro avg       1.00      1.00      1.00        42\nweighted avg       1.00      1.00      1.00        42\n\nLima token awal: ['babak', 'berlatih', 'bersama', 'bola', 'bumbu']\nKlasifikasi teks berbasis bobot TF-IDF selesai.\n"
+    },
+    {
+      "file": "T39_tfidf_klasifikasi_teks/solusi_4.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "  1.00        17\n           2       1.00      1.00      1.00        17\n\n    accuracy                           1.00        51\n   macro avg       1.00      1.00      1.00        51\nweighted avg       1.00      1.00      1.00        51\n\nLima token awal: ['babak', 'berlatih', 'bersama', 'bola', 'bumbu']\nKlasifikasi teks berbasis bobot TF-IDF selesai.\n"
+    },
+    {
+      "file": "T39_tfidf_klasifikasi_teks/tulis_ulang_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "  1.00        14\n           2       1.00      1.00      1.00        14\n\n    accuracy                           1.00        42\n   macro avg       1.00      1.00      1.00        42\nweighted avg       1.00      1.00      1.00        42\n\nLima token awal: ['babak', 'berlatih', 'bersama', 'bola', 'bumbu']\nKlasifikasi teks berbasis bobot TF-IDF selesai.\n"
+    },
+    {
+      "file": "T39_tfidf_klasifikasi_teks/tulis_ulang_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "  1.00        15\n           2       1.00      1.00      1.00        15\n\n    accuracy                           1.00        45\n   macro avg       1.00      1.00      1.00        45\nweighted avg       1.00      1.00      1.00        45\n\nLima token awal: ['babak', 'berlatih', 'bersama', 'bola', 'bumbu']\nKlasifikasi teks berbasis bobot TF-IDF selesai.\n"
+    },
+    {
+      "file": "T40_analisis_sentimen/solusi_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "itif       1.00      1.00      1.00        16\n\n    accuracy                           1.00        31\n   macro avg       1.00      1.00      1.00        31\nweighted avg       1.00      1.00      1.00        31\n\nContoh: pelayanan cepat dan sangat ramah => positif\nContoh: barang rusak serta mengecewakan => negatif\nPerbandingan model sentimen selesai.\n"
+    },
+    {
+      "file": "T40_analisis_sentimen/solusi_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "itif       1.00      1.00      1.00        16\n\n    accuracy                           1.00        32\n   macro avg       1.00      1.00      1.00        32\nweighted avg       1.00      1.00      1.00        32\n\nContoh: pelayanan cepat dan sangat ramah => positif\nContoh: barang rusak serta mengecewakan => negatif\nPerbandingan model sentimen selesai.\n"
+    },
+    {
+      "file": "T40_analisis_sentimen/solusi_3.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "itif       1.00      1.00      1.00        16\n\n    accuracy                           1.00        31\n   macro avg       1.00      1.00      1.00        31\nweighted avg       1.00      1.00      1.00        31\n\nContoh: pelayanan cepat dan sangat ramah => positif\nContoh: barang rusak serta mengecewakan => negatif\nPerbandingan model sentimen selesai.\n"
+    },
+    {
+      "file": "T40_analisis_sentimen/solusi_4.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "itif       1.00      1.00      1.00        19\n\n    accuracy                           1.00        38\n   macro avg       1.00      1.00      1.00        38\nweighted avg       1.00      1.00      1.00        38\n\nContoh: pelayanan cepat dan sangat ramah => positif\nContoh: barang rusak serta mengecewakan => negatif\nPerbandingan model sentimen selesai.\n"
+    },
+    {
+      "file": "T40_analisis_sentimen/tulis_ulang_1.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "itif       1.00      1.00      1.00        16\n\n    accuracy                           1.00        31\n   macro avg       1.00      1.00      1.00        31\nweighted avg       1.00      1.00      1.00        31\n\nContoh: pelayanan cepat dan sangat ramah => positif\nContoh: barang rusak serta mengecewakan => negatif\nPerbandingan model sentimen selesai.\n"
+    },
+    {
+      "file": "T40_analisis_sentimen/tulis_ulang_2.py",
+      "returncode": 0,
+      "lines": 62,
+      "output_tail": "itif       1.00      1.00      1.00        16\n\n    accuracy                           1.00        32\n   macro avg       1.00      1.00      1.00        32\nweighted avg       1.00      1.00      1.00        32\n\nContoh: pelayanan cepat dan sangat ramah => positif\nContoh: barang rusak serta mengecewakan => negatif\nPerbandingan model sentimen selesai.\n"
+    }
+  ]
+}
