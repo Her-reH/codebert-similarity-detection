@@ -5,7 +5,7 @@ Aplikasi desktop untuk mendeteksi kemiripan *source code* Python pada tugas maha
 Proyek ini dikembangkan sebagai bagian dari skripsi:
 
 > **Aplikasi Deteksi Kemiripan Source Code Menggunakan CodeBERT dan Machine Learning untuk Mendukung Integritas Akademik Mahasiswa Informatika**
-> Valwa Giraldy, Universitas Bunda Mulia
+> Hery Wijaya, Universitas Bunda Mulia
 
 ## Fitur
 
