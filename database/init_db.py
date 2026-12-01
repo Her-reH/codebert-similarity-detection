@@ -1,5 +1,6 @@
 from database.connection import get_connection
 
+# Tabel pengumpulan tugas: satu mahasiswa hanya punya satu kiriman per tugas
 SUBMISSIONS_SQL = """
     CREATE TABLE IF NOT EXISTS submissions (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -14,6 +15,7 @@ SUBMISSIONS_SQL = """
     )
 """
 
+# Tabel hasil deteksi: satu baris untuk setiap pasangan source code dalam satu tugas
 DETECTION_RESULTS_SQL = """
     CREATE TABLE IF NOT EXISTS detection_results (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -35,12 +37,8 @@ DETECTION_RESULTS_SQL = """
 """
 
 
+# Menyesuaikan struktur tabel hasil deteksi versi lama tanpa menghapus datanya
 def migrate_detection_results(connection):
-    """Sesuaikan tabel detection_results lama tanpa menghapus hasil deteksi.
-
-    Kolom cosine_similarity dan decision_note (catatan rentang 30/80) ditambahkan bila
-    belum ada. Kolom lama svm_probability dan raw_svm_label dihapus karena tidak dipakai.
-    """
     columns = {
         row[1] for row in connection.execute("PRAGMA table_info(detection_results)")
     }
@@ -57,6 +55,7 @@ def migrate_detection_results(connection):
             connection.execute(f"ALTER TABLE detection_results DROP COLUMN {name}")
 
 
+# Template tabel mata kuliah; nama tabel diisi lewat format agar bisa dipakai saat migrasi
 COURSES_SQL = """
     CREATE TABLE IF NOT EXISTS {table} (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -83,7 +82,7 @@ COURSE_LECTURERS_SQL = """
 
 
 def migrate_course_lecturers(connection):
-    """Pindahkan kolom courses.lecturer_id lama ke tabel course_lecturers tanpa menghapus data."""
+    # Pindahkan kolom courses.lecturer_id lama ke tabel course_lecturers tanpa menghapus data.
     connection.execute(COURSE_LECTURERS_SQL)
     columns = {row[1] for row in connection.execute("PRAGMA table_info(courses)")}
 
@@ -111,6 +110,7 @@ def migrate_course_lecturers(connection):
         connection.execute("PRAGMA foreign_keys = ON")
 
 
+# Token link pemulihan password; yang disimpan hanya hash token, bukan token aslinya
 PASSWORD_RESET_TOKENS_SQL = """
     CREATE TABLE IF NOT EXISTS password_reset_tokens (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -124,6 +124,7 @@ PASSWORD_RESET_TOKENS_SQL = """
 """
 
 
+# Menghapus tabel token versi lama (yang masih memakai kolom salt)
 def migrate_password_reset_tokens(connection):
     columns = [
         row[1] for row in connection.execute("PRAGMA table_info(password_reset_tokens)")

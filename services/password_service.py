@@ -4,9 +4,11 @@ import secrets
 
 
 class PasswordService:
+    # Jumlah iterasi PBKDF2; sengaja besar agar tebakan password secara massal menjadi lambat
     ITERATIONS = 600_000
     SALT_LENGTH = 16
 
+    # Membuat hash password dengan salt acak, disimpan dalam format salt:hash
     def hash_password(self, password):
         salt = secrets.token_bytes(self.SALT_LENGTH)
 
@@ -16,6 +18,7 @@ class PasswordService:
 
         return f"{salt.hex()}:{password_hash.hex()}"
 
+    # Mencocokkan password yang diketik dengan hash yang tersimpan
     def verify_password(self, password, stored_password):
         try:
             salt_hex, password_hash_hex = stored_password.split(":")

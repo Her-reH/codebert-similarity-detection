@@ -1,15 +1,4 @@
-"""Evaluasi aplikasi pada folder tugas berlabel (7, 30, atau berapa pun file).
-
-    python -m ml.evaluate_benchmark uji1
-    python -m ml.evaluate_benchmark uji2 --labels uji2/labels.csv --strict
-
-Output (reports/ml/benchmark_<folder>/):
-  * pairs.csv      : prediksi CodeBERT + SVM dan ground truth per pasangan
-  * metrics.json   : akurasi, precision/recall/F1 per kelas, confusion matrix
-  * metrics.md     : tabel ringkas siap dikutip di Bab 4
-
-Pembanding string matching dijalankan terpisah lewat string_matching.py.
-"""
+# Evaluasi aplikasi pada folder tugas berlabel (7, 30, atau berapa pun file).
 from __future__ import annotations
 
 import argparse
@@ -31,6 +20,7 @@ from ml.preprocessing import read_source
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 
+# Mengevaluasi aplikasi pada satu folder uji berlabel
 def evaluate(folder, labels_csv=None, model_path=None, output_dir=None, strict=False, templates=None):
     folder = Path(folder)
     labels_csv = Path(labels_csv) if labels_csv else folder / "labels.csv"
@@ -69,6 +59,7 @@ def evaluate(folder, labels_csv=None, model_path=None, output_dir=None, strict=F
 
     present = sorted(set(y_true))
 
+    # F1-macro hanya dihitung dari kelas yang benar-benar ada di folder tersebut
     def scored(y_pred):
         result = evaluate_predictions(y_true, y_pred)
         # F1 macro hanya atas kelas yang benar-benar ada di ground truth; kelas
@@ -120,6 +111,7 @@ def _markdown(metrics, rows):
     return "\n".join(lines) + "\n"
 
 
+# Contoh: python -m ml.evaluate_benchmark uji1
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Evaluasi aplikasi pada folder tugas berlabel.")
     parser.add_argument("folder")

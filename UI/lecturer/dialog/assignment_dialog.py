@@ -9,12 +9,14 @@ from UI.admin.dialog.themes import (
 )
 
 
+# Menampilkan pop-up pemberitahuan
 def show_notice(parent, theme, title, message, symbol="check"):
     dialog = NoticeDialog(parent, theme, title, message, symbol)
     dialog.exec()
     dialog.deleteLater()
 
 
+# Menampilkan pop-up konfirmasi, hasilnya True bila pengguna setuju
 def ask_confirm(parent, theme):
     dialog = ConfirmDialog(parent, theme)
     accepted = dialog.exec() == QDialog.DialogCode.Accepted
@@ -23,6 +25,7 @@ def ask_confirm(parent, theme):
     return accepted
 
 
+# Kumpulan konfirmasi dan pemberitahuan untuk tambah, ubah, dan hapus tugas
 def ask_add_assignment(parent):
     theme = dict(PRIMARY_THEME)
     theme["confirm_title"] = "Tambah Tugas?"

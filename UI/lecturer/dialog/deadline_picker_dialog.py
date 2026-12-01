@@ -272,6 +272,7 @@ def place_below(popup, field):
     popup.move(position)
 
 
+# Pop-up kalender untuk memilih tanggal deadline
 class CalendarPopup(QFrame):
     dateSelected = Signal(QDate)
 
@@ -380,12 +381,14 @@ class CalendarPopup(QFrame):
         button.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         return button
 
+    # Pindah ke bulan sebelumnya atau berikutnya
     def shift_month(self, step):
         month_index = self.year * 12 + (self.month - 1) + step
         self.year, self.month = divmod(month_index, 12)
         self.month += 1
         self.refresh()
 
+    # Menggambar ulang tanggal-tanggal di kalender; tanggal sebelum batas minimum dinonaktifkan
     def refresh(self):
         first = QDate(self.year, self.month, 1)
         start = first.addDays(-(first.dayOfWeek() - 1))
@@ -434,6 +437,7 @@ class CalendarPopup(QFrame):
         self.show()
 
 
+# Dasar kolom input yang membuka pop-up saat diklik
 class PopupField(QFrame):
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -495,6 +499,7 @@ class PopupField(QFrame):
         super().keyPressEvent(event)
 
 
+# Kolom tanggal deadline
 class DateField(PopupField):
     dateChanged = Signal(QDate)
 
@@ -533,6 +538,7 @@ class DateField(PopupField):
         self.popup.popup_below(self, self._date, self._minimum, self._today)
 
 
+# Pop-up pilihan jam dan menit
 class TimePopup(QFrame):
     timeSelected = Signal(QTime)
 
@@ -639,6 +645,7 @@ class TimePopup(QFrame):
             )
 
 
+# Kolom jam deadline
 class TimeField(PopupField):
     timeChanged = Signal(QTime)
 

@@ -70,6 +70,7 @@ def build_dialog_style(theme):
     )
 
 
+# Lapisan gelap transparan di belakang pop-up
 class DimOverlay(QWidget):
     def __init__(self, window):
         super().__init__(window)
@@ -89,6 +90,7 @@ class DimOverlay(QWidget):
         painter = QPainter(self)
         painter.fillRect(self.rect(), QColor(15, 23, 42))
 
+    # Animasi memudar lapisan gelap
     def fade_to(self, value, duration, on_finished=None):
         animation = QPropertyAnimation(self.effect, b"opacity", self)
         animation.setDuration(duration)
@@ -103,6 +105,7 @@ class DimOverlay(QWidget):
         self.animation = animation
 
 
+# Ikon bulat (centang atau tanda seru) dengan animasi membesar
 class StatusIcon(QWidget):
     def __init__(self, color, soft_color, symbol="check"):
         super().__init__()
@@ -171,6 +174,7 @@ class StatusIcon(QWidget):
             )
 
 
+# Dasar pop-up dengan animasi muncul dan hilang, dipakai semua dialog
 class AnimatedDialog(QDialog):
     WIDTH = 560
 
@@ -239,6 +243,7 @@ class AnimatedDialog(QDialog):
 
         self.show_animation = group
 
+    # Animasi saat pop-up ditutup sebelum benar-benar selesai
     def done(self, result):
         if self.is_closing:
             return

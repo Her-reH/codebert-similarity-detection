@@ -6,6 +6,7 @@ from UI.admin.dialog.themes import (
 from UI.lecturer.dialog.assignment_dialog import ask_confirm, show_notice
 
 
+# Konfirmasi sebelum memulai perbandingan pertama kali
 def ask_start_comparison(parent):
     theme = dict(PRIMARY_THEME)
     theme["confirm_title"] = "Mulai Perbandingan?"
@@ -16,6 +17,7 @@ def ask_start_comparison(parent):
     return ask_confirm(parent, theme)
 
 
+# Konfirmasi sebelum membandingkan ulang (hasil lama akan diganti)
 def ask_recompare(parent):
     theme = dict(PRIMARY_THEME)
     theme["confirm_title"] = "Bandingkan Ulang?"
@@ -27,6 +29,7 @@ def ask_recompare(parent):
     return ask_confirm(parent, theme)
 
 
+# Kumpulan pemberitahuan bila halaman hasil atau perbandingan belum bisa dibuka, atau proses gagal
 def notify_result_page_unavailable(parent):
     show_notice(
         parent,

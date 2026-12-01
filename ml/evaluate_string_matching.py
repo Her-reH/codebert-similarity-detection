@@ -32,8 +32,8 @@ import string_matching as sm  # noqa: E402
 NAMA = {0: "Tidak Mirip", 1: "Mirip", 2: "Sangat Mirip"}
 
 
+# Membentuk ulang data uji (633 pasangan) dan pasangan lintas soal (158) dengan seed yang sama
 def data_uji(cross_ratio=DEFAULT_RATIO):
-    """Bentuk ulang pasangan test dan uji lintas soal persis seperti ml.train_svm."""
     rows, groups = _load_dataset(DEFAULT_PAIRS, derive_training_rows)[:2]
     l_rows, l_groups = _load_dataset(Path(LLM_ROOT) / "pasangan_detail.csv", derive_training_rows, LLM_PREFIX)[:2]
     rows, group_list = rows + l_rows, groups + l_groups
@@ -56,6 +56,7 @@ def data_uji(cross_ratio=DEFAULT_RATIO):
     return test, cross
 
 
+# Menjalankan string matching pada setiap pasangan data uji
 def jalankan_string_matching(items, resolver, l_resolver):
     hasil = []
     for (a, b), label, dataset in items:
@@ -79,6 +80,7 @@ def cetak_metrik(judul, metrik):
     print(f"  confusion matrix (baris = label, kolom = prediksi): {metrik['confusion_matrix']}")
 
 
+# Menampilkan metrik CodeBERT + SVM dari laporan pelatihan sebagai pembanding
 def cetak_svm(report_path):
     if not report_path.is_file():
         print(f"\n(Laporan CodeBERT + SVM tidak ditemukan: {report_path})")

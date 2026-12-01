@@ -6,14 +6,15 @@ from typing import Any
 
 from ml.labels import NOT_SIMILAR, SIMILAR, VERY_SIMILAR
 
+# Strategi label bawaan: dari level perubahan pada dataset HuggingFace
 LABEL_STRATEGY = "hf_levels"
 _LEVEL_PATTERN = re.compile(r"level([1-6])", flags=re.IGNORECASE)
 _LEVEL_LOOKUP = {str(level): level for level in range(1, 7)}
 _AMBIGUOUS_KIND_PREFIXES = ("panjang-salin-",)
 
 
+# Membaca label biner asli dataset (0 = tidak mirip, 1 = salinan)
 def _parse_binary_label(raw_label: Any, row_number: Any) -> int:
-    """Parse the source CSV's binary label without passing None to int()."""
     if raw_label is None:
         raise ValueError(
             f"Label biner sumber kosong pada baris {row_number}."
@@ -31,16 +32,8 @@ def _parse_binary_label(raw_label: Any, row_number: Any) -> int:
     )
 
 
+# Mengubah label biner menjadi 3 kelas berdasarkan level perubahan
 def derive_training_rows(rows: list[dict]) -> tuple[list[dict], dict]:
-    """Map binary labels + Kind metadata to 0/1/2 without editing the CSV.
-
-    Policy:
-      - source Label=0 -> 0 (independent / not similar)
-      - positive pairs whose highest transformation level is 1-3 -> 2
-      - positive pairs whose highest transformation level is 4-6 -> 1
-      - length-dependent copy categories are excluded because copied extent
-        changes overall similarity independently of transformation level.
-    """
     selected: list[dict] = []
     excluded: Counter[str] = Counter()
     class_counts: Counter[int] = Counter()
@@ -126,15 +119,13 @@ def derive_training_rows(rows: list[dict]) -> tuple[list[dict], dict]:
     return selected, summary
 
 
-# ---------------------------------------------------------------------------
-# hf_levels_copy_extent: sertakan pasangan "panjang-salin-*" (salin penuh/sebagian/tambah)
-# ---------------------------------------------------------------------------
+# Strategi eksperimen: ikut memakai pasangan salin penuh, sebagian, atau tambah
 LABEL_STRATEGY_COPY_EXTENT = "hf_levels_copy_extent"
 _COPY_PREFIX = "panjang-salin-"
 
 
 def _copy_kind_label(kind: str):
-    """Label untuk Kind panjang-salin-<penuh|sebagian|tambah>-levelN."""
+    # Label untuk Kind panjang-salin-<penuh|sebagian|tambah>-levelN.
     levels = [int(x) for x in _LEVEL_PATTERN.findall(kind)]
     if not levels:
         return None, None
@@ -144,14 +135,8 @@ def _copy_kind_label(kind: str):
     return (VERY_SIMILAR if level <= 3 else SIMILAR), f"full_or_padded_copy_level_{level}"
 
 
+# Versi label yang juga memberi label pada pasangan panjang-salin-*
 def derive_training_rows_copy_extent(rows: list[dict]) -> tuple[list[dict], dict]:
-    """hf_levels + pasangan salin dengan cakupan bervariasi, diberi label terdokumentasi.
-
-    * salin penuh / salin + tambah kode, level N -> aturan level (1-3 Sangat Mirip, 4-6 Mirip)
-    * salin sebagian, level berapa pun        -> Mirip
-    * salin vs salin (dua turunan satu sumber) -> Mirip bila salah satunya salinan
-      sebagian, selain itu aturan level atas level tertinggi kedua turunan
-    """
     base_rows = []
     copy_rows = []
     for row in rows:

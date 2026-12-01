@@ -97,6 +97,7 @@ FORM_STYLE = """
 """
 
 
+# Form tambah atau ubah mata kuliah beserta pilihan dosen pengampu
 class CourseFormDialog(AnimatedDialog):
     def __init__(self, parent, campus_id, course=None, name=None, lecturer_ids=None):
         super().__init__(parent)
@@ -205,6 +206,7 @@ class CourseFormDialog(AnimatedDialog):
 
         self.name_input.textChanged.connect(self.clear_error)
 
+    # Menampilkan daftar dosen di kampus admin sebagai pilihan centang
     def load_lecturers(self, selected_ids):
         selected = set(selected_ids)
         current_ids = self.repository.find_lecturer_ids(self.course["id"]) if self.course else []
@@ -241,6 +243,7 @@ class CourseFormDialog(AnimatedDialog):
         checkbox.setChecked(not checkbox.isChecked())
         self.clear_error()
 
+    # Id dosen yang dicentang
     def checked_lecturer_ids(self):
         return [lecturer_id for lecturer_id, box in self.lecturer_checks if box.isChecked()]
 
@@ -260,6 +263,7 @@ class CourseFormDialog(AnimatedDialog):
         self.set_invalid(widget, True)
         widget.setFocus()
 
+    # Validasi: nama wajib diisi, minimal satu dosen, dan nama tidak boleh ganda
     def handle_save(self):
         name = " ".join(self.name_input.text().split())
         lecturer_ids = self.checked_lecturer_ids()

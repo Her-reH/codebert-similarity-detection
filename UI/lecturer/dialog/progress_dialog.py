@@ -27,6 +27,7 @@ PROGRESS_STYLE = """
 """
 
 
+# Ikon lingkaran berputar sebagai tanda proses sedang berjalan
 class Spinner(QWidget):
     def __init__(self):
         super().__init__()
@@ -67,6 +68,7 @@ class Spinner(QWidget):
         painter.drawArc(rect, int(-self.angle * 16), -100 * 16)
 
 
+# Pop-up progress selama proses perbandingan berjalan
 class ProgressDialog(AnimatedDialog):
     WIDTH = 480
 
@@ -114,6 +116,7 @@ class ProgressDialog(AnimatedDialog):
         self.bar_animation = None
         self.setStyleSheet(build_dialog_style(PRIMARY_THEME) + PROGRESS_STYLE)
 
+    # Memperbarui persentase dan teks tahap proses
     def set_progress(self, percent, text=None):
         percent = max(0, min(100, int(percent)))
 
@@ -137,5 +140,6 @@ class ProgressDialog(AnimatedDialog):
 
         super().keyPressEvent(event)
 
+    # Pop-up tidak bisa ditutup manual selama proses berjalan
     def reject(self):
         pass

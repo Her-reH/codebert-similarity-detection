@@ -1,34 +1,4 @@
-"""Deteksi kemiripan source code Python dengan metode string matching (pembanding).
-
-Program ini berdiri sendiri: tidak memakai CodeBERT, SVM, maupun modul lain di
-proyek aplikasi. Hanya memakai pustaka bawaan Python.
-
-Acuan metode: teknik berbasis teks (text-based) pada G. Lee et al. (2023),
-"Review of Code Similarity and Plagiarism Detection Research Studies",
-Applied Sciences 13(20), 11358, Bagian 3.2. Teknik berbasis teks memperlakukan kode
-sebagai rangkaian string, membandingkannya per satuan string yang ditentukan, dan
-mencari string cocok yang paling panjang dengan transformasi kode seminimal mungkin.
-Langkah mengikuti contoh Ducasse et al. pada bagian yang sama: file dibaca, dibagi
-per baris, spasi dan komentar dihapus, lalu baris-baris dicocokkan.
-
-Alur:
-  1. Preprocessing : hapus komentar (termasuk docstring), hapus semua spasi di tiap
-                     baris, buang baris kosong. Satuan string = satu baris.
-  2. Pasangan      : semua pasangan unik file .py/.ipynb di folder (7 file = 21 pasangan).
-  3. Pencocokan    : difflib.SequenceMatcher pada daftar baris, yaitu mencari
-                     rangkaian baris cocok terpanjang secara berulang.
-  4. Similarity    : 2 x jumlah baris cocok / (jumlah baris A + jumlah baris B) x 100%.
-  5. Kategori      : rentang yang sama dengan aplikasi
-                       similarity >= 80%       -> Sangat Mirip
-                       30% <= similarity < 80% -> Mirip
-                       similarity < 30%        -> Tidak Mirip
-  6. Evaluasi      : dibandingkan dengan labels.csv (file_a,file_b,label; pasangan yang
-                     tidak tercantum dianggap Tidak Mirip).
-
-Contoh:
-    py string_matching/string_matching.py uji
-    py string_matching/string_matching.py uji2 --ambang-sangat 80 --ambang-mirip 30
-"""
+# Deteksi kemiripan source code Python dengan metode string matching (pembanding).
 from __future__ import annotations
 
 import argparse
@@ -44,14 +14,13 @@ from itertools import combinations
 from pathlib import Path
 
 LABEL_NAMES = {0: "Tidak Mirip", 1: "Mirip", 2: "Sangat Mirip"}
+# Ambang kategori, sama dengan rentang di aplikasi (80% dan 30%)
 AMBANG_SANGAT_MIRIP = 80.0
 AMBANG_MIRIP = 30.0
 FOLDER_PROGRAM = Path(__file__).resolve().parent
 
 
-# ---------------------------------------------------------------------------
-# 1. Preprocessing
-# ---------------------------------------------------------------------------
+# Membaca file dengan beberapa encoding; notebook diambil sel kodenya saja
 def baca_file(path: Path) -> str:
     data = path.read_bytes()
     teks = None
@@ -69,11 +38,7 @@ def baca_file(path: Path) -> str:
 
 
 def _kode_notebook(teks: str) -> str:
-    """Ambil isi sel kode dari notebook (.ipynb, misalnya dari Google Colab).
-
-    Sel markdown dilewati. Baris perintah notebook (%... dan !...) dibuang karena
-    bukan kode Python. Sel digabung berurutan menjadi satu teks kode.
-    """
+    # Ambil isi sel kode dari notebook (.ipynb, misalnya dari Google Colab).
     sel_kode = []
     for sel in json.loads(teks).get("cells", []):
         if sel.get("cell_type") != "code":
@@ -86,7 +51,7 @@ def _kode_notebook(teks: str) -> str:
 
 
 def _hapus_komentar_docstring(kode: str) -> str:
-    """Hapus komentar (#) dan docstring memakai tokenizer Python."""
+    # Hapus komentar (#) dan docstring memakai tokenizer Python.
     hasil = []
     sebelumnya = tokenize.INDENT
     baris_terakhir, kolom_terakhir = -1, 0
@@ -111,7 +76,7 @@ def _hapus_komentar_docstring(kode: str) -> str:
 
 
 def preprocessing(kode: str) -> list[str]:
-    """Kembalikan daftar baris tanpa komentar, docstring, spasi, dan baris kosong."""
+    # Kembalikan daftar baris tanpa komentar, docstring, spasi, dan baris kosong.
     kode = kode.replace("\r\n", "\n").replace("\r", "\n")
     try:
         kode = _hapus_komentar_docstring(kode)
@@ -121,16 +86,15 @@ def preprocessing(kode: str) -> list[str]:
     return [line for line in baris if line]
 
 
-# ---------------------------------------------------------------------------
-# 3-5. Pencocokan, similarity, dan kategori
-# ---------------------------------------------------------------------------
+# Pencocokan, similarity, dan kategori
 def similarity(baris_a: list[str], baris_b: list[str]) -> float:
-    """Persentase kemiripan: 2 x jumlah baris cocok / (baris A + baris B) x 100%."""
+    # Persentase kemiripan: 2 x jumlah baris cocok / (baris A + baris B) x 100%.
     if not baris_a and not baris_b:
         return 100.0
     return SequenceMatcher(None, baris_a, baris_b, autojunk=False).ratio() * 100.0
 
 
+# Menentukan kategori dari nilai similarity
 def kategori(nilai: float, ambang_sangat: float = AMBANG_SANGAT_MIRIP,
              ambang_mirip: float = AMBANG_MIRIP) -> int:
     if nilai >= ambang_sangat:
@@ -140,9 +104,7 @@ def kategori(nilai: float, ambang_sangat: float = AMBANG_SANGAT_MIRIP,
     return 0
 
 
-# ---------------------------------------------------------------------------
-# 6. Label dan evaluasi
-# ---------------------------------------------------------------------------
+# Membaca labels.csv; pasangan yang tidak tercantum dianggap Tidak Mirip
 def baca_label(path: Path, nama_file: list[str]) -> tuple[dict, int]:
     label = {}
     if path.is_file():
@@ -159,6 +121,7 @@ def baca_label(path: Path, nama_file: list[str]) -> tuple[dict, int]:
     return label, len(kosong)
 
 
+# Menghitung confusion matrix, precision, recall, F1, dan akurasi secara manual
 def evaluasi(y_true: list[int], y_pred: list[int]) -> dict:
     kelas = [0, 1, 2]
     matriks = [[0, 0, 0] for _ in kelas]
@@ -183,9 +146,7 @@ def evaluasi(y_true: list[int], y_pred: list[int]) -> dict:
     }
 
 
-# ---------------------------------------------------------------------------
-# Program utama
-# ---------------------------------------------------------------------------
+# Menjalankan string matching untuk semua pasangan di satu folder
 def jalankan(folder: Path, labels_csv: Path | None = None, ambang_sangat: float = AMBANG_SANGAT_MIRIP,
              ambang_mirip: float = AMBANG_MIRIP, output: Path | None = None) -> tuple[dict, list, Path]:
     folder = Path(folder)
@@ -245,6 +206,7 @@ def _ringkasan(hasil: dict, baris: list) -> str:
     return "\n".join(teks) + "\n"
 
 
+# Contoh: py string_matching/string_matching.py uji1
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Deteksi kemiripan source code dengan string matching.")
     parser.add_argument("folder", help="Folder berisi file .py dan labels.csv")

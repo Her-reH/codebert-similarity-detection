@@ -16,10 +16,12 @@ from PySide6.QtGui import QFont, QIcon, QColor, QPalette, QPainter
 from services.password_change_service import PasswordChangeService
 
 
+# Halaman ganti password: dipakai saat login pertama dan setelah pemulihan password
 class ChangePasswordWindow(QMainWindow):
     ICON_COLOR = "#6b7280"
     PLACEHOLDER_COLOR = "#98a2b3"
 
+    # on_success dipanggil setelah password tersimpan; reset_token terisi bila datang dari link pemulihan
     def __init__(self, user, on_success, reset_token=None):
         super().__init__()
 
@@ -294,6 +296,7 @@ class ChangePasswordWindow(QMainWindow):
             }
         """)
 
+    # Menambah satu baris ketentuan password beserta indikatornya
     def add_rule(self, layout, rule_key, text):
         row = QHBoxLayout()
         row.setContentsMargins(0, 0, 0, 0)
@@ -315,6 +318,7 @@ class ChangePasswordWindow(QMainWindow):
 
         self.rule_labels[rule_key] = (indicator, label)
 
+    # Memperbarui tanda centang setiap ketentuan sesuai password yang diketik
     def update_password_rules(self):
         password = self.new_password_input.text()
 
@@ -338,6 +342,7 @@ class ChangePasswordWindow(QMainWindow):
     def update_confirmation(self):
         self.update_save_button()
 
+    # Tombol simpan aktif hanya bila password valid dan konfirmasinya sama
     def update_save_button(self):
         password = self.new_password_input.text()
         confirmation = self.confirmation_input.text()
@@ -358,6 +363,7 @@ class ChangePasswordWindow(QMainWindow):
             field.setEchoMode(QLineEdit.EchoMode.Password)
             button.setIcon(self.tinted_icon("see.svg", self.ICON_COLOR))
 
+    # Menyimpan password baru (dicek ulang sebelum dikirim ke service)
     def handle_save_password(self):
         new_password = self.new_password_input.text()
         confirmation = self.confirmation_input.text()

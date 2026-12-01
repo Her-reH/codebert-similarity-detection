@@ -68,6 +68,7 @@ def format_deadline(deadline):
     return format_deadline_text(deadline)
 
 
+# Halaman detail pengumpulan: daftar mahasiswa dan status pengumpulan satu tugas
 class SubmissionDetailPage(QWidget):
     back_requested = Signal()
 
@@ -306,6 +307,7 @@ class SubmissionDetailPage(QWidget):
         label.setFixedHeight(ROW_HEIGHT * 2)
         return label
 
+    # Mengisi halaman dengan data tugas yang dipilih
     def open(self, assignment, course_name):
         self.assignment = assignment
         self.course_name = course_name
@@ -316,6 +318,7 @@ class SubmissionDetailPage(QWidget):
         self.current_page = 1
         self.refresh()
 
+    # Mengambil daftar mahasiswa beserta status pengumpulannya
     def refresh(self):
         if self.assignment is None:
             return
@@ -388,6 +391,7 @@ class SubmissionDetailPage(QWidget):
         self.current_page = page
         self.render_page()
 
+    # Menyalin file tugas mahasiswa ke lokasi yang dipilih dosen
     def download(self, student):
         source = self.repository.stored_file(student["file_path"])
         if not source.is_file():

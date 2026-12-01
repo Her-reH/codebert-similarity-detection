@@ -5,12 +5,14 @@ from UI.admin.dialog.notice_dialog import NoticeDialog
 from UI.admin.dialog.themes import PRIMARY_THEME, SUCCESS_THEME, WARNING_THEME
 
 
+# Menampilkan pop-up pemberitahuan
 def show_notice(parent, theme, title, message, symbol="check"):
     dialog = NoticeDialog(parent, theme, title, message, symbol)
     dialog.exec()
     dialog.deleteLater()
 
 
+# Menampilkan pop-up konfirmasi, hasilnya True bila pengguna setuju
 def ask_confirm(parent, theme):
     dialog = ConfirmDialog(parent, theme)
     accepted = dialog.exec() == QDialog.DialogCode.Accepted
@@ -18,6 +20,7 @@ def ask_confirm(parent, theme):
     return accepted
 
 
+# Konfirmasi pengumpulan; pesannya berbeda untuk pengumpulan ulang
 def ask_submit(parent, is_resubmit):
     theme = dict(PRIMARY_THEME)
     theme["confirm_title"] = "Kumpulkan Ulang?" if is_resubmit else "Kumpulkan Tugas?"

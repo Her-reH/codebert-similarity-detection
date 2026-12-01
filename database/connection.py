@@ -2,6 +2,7 @@ from pathlib import Path
 import sqlite3
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+# Lokasi file database SQLite aplikasi
 DATABASE_PATH = BASE_DIR / "data" / "database.db"
 
 

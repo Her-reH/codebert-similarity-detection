@@ -54,6 +54,7 @@ FORM_STYLE = """
 """
 
 
+# Form tambah atau ubah tugas (judul, deskripsi, tanggal, dan jam deadline)
 class AssignmentFormDialog(AnimatedDialog):
     def __init__(self, parent, course, assignment=None, values=None):
         super().__init__(parent)
@@ -206,6 +207,7 @@ class AssignmentFormDialog(AnimatedDialog):
         self.set_invalid(widget, True)
         widget.setFocus()
 
+    # Validasi isian sebelum disimpan
     def handle_save(self):
         title = " ".join(self.title_input.text().split())
         description = self.description_input.toPlainText().strip()

@@ -10,6 +10,7 @@ class PasswordChangeService:
         self.password_service = PasswordService()
         self.password_recovery_service = PasswordRecoveryService()
 
+    # Aturan password: minimal 8 karakter, huruf besar, huruf kecil, angka, dan simbol
     def validate_password(self, password):
         return {
             "length": len(password) >= 8,
@@ -26,6 +27,7 @@ class PasswordChangeService:
     def is_confirmation_valid(self, password, confirmation):
         return password == confirmation
 
+    # Mengganti password, baik saat login pertama maupun lewat link pemulihan
     def change_password(self, user_id, new_password, reset_token=None):
         if not self.is_password_valid(new_password):
             return False, "Password belum memenuhi seluruh ketentuan."

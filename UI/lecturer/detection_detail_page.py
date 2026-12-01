@@ -25,6 +25,7 @@ COMMON_HIGHLIGHT = "#eef0f3"
 CODE_HEIGHT = 520
 
 
+# Thread untuk menyiapkan data detail agar tampilan tidak membeku
 class DetailWorker(QThread):
     loaded = Signal(int, object)
     failed = Signal(int, str)
@@ -35,6 +36,7 @@ class DetailWorker(QThread):
         self.result = result
         self.storage_dir = storage_dir
 
+    # Membaca kedua file, menghitung kode umum kelas, lalu mencari baris yang cocok
     def run(self):
         try:
             repository = SubmissionRepository(self.storage_dir)
@@ -51,7 +53,7 @@ class DetailWorker(QThread):
 
 
 def build_detail(code_a, code_b, common=None):
-    """Baris yang disorot = baris yang punya padanan di berkas pasangan (bukan template umum)."""
+    # Baris yang disorot = baris yang punya padanan di berkas pasangan (bukan template umum).
     groups = matched_line_groups(code_a, code_b, common or set())
     marked_a, marked_b = set(), set()
     for pair in groups["line_pairs"]:  # seluruh rentang statement, termasuk baris penutup ) } ]
@@ -64,6 +66,7 @@ def build_detail(code_a, code_b, common=None):
     }
 
 
+# Halaman detail kemiripan dua source code yang dibandingkan berdampingan
 class DetectionDetailPage(QWidget):
     back_requested = Signal()
 
@@ -124,6 +127,7 @@ class DetectionDetailPage(QWidget):
                 widget.setParent(None)
                 widget.deleteLater()
 
+    # Membuka detail satu pasangan; datanya disiapkan di thread terpisah
     def open(self, result):
         self._request_id += 1
         request_id = self._request_id
@@ -147,6 +151,7 @@ class DetectionDetailPage(QWidget):
         worker.start()
         return True
 
+    # Data detail siap: tampilkan ringkasan dan kode berdampingan
     def _detail_loaded(self, request_id, detail):
         if request_id != self._request_id or self._pending_result is None:
             return
@@ -156,6 +161,7 @@ class DetectionDetailPage(QWidget):
         self.body.addWidget(self.create_summary_card(result, detail))
         self.body.addWidget(self.create_code_card(result, detail))
 
+    # Menampilkan pesan bila detail gagal dimuat
     def _detail_failed(self, request_id, message):
         if request_id != self._request_id:
             return
@@ -245,6 +251,7 @@ class DetectionDetailPage(QWidget):
             layout.addWidget(note_label)
         return card
 
+    # Mengubah kode menjadi HTML dengan sorotan warna per baris
     def code_html(self, code, marked, common=()):
         marked, common = set(marked), set(common)
         lines = []

@@ -48,6 +48,7 @@ def tinted_icon(icon_name, color, size):
     return QIcon(result)
 
 
+# Halaman dosen untuk memilih tugas dan menjalankan deteksi kemiripan
 class DetectionPage(QWidget):
     result_requested = Signal(object, str)
 
@@ -194,6 +195,7 @@ class DetectionPage(QWidget):
         button.setIcon(tinted_icon(icon_name, color, 20))
         return button
 
+    # Mengisi pilihan mata kuliah yang diampu dosen
     def load_courses(self):
         lecturer = self.assignment_repository.find_lecturer_by_user(self.user["id"])
         if lecturer is None:
@@ -212,6 +214,7 @@ class DetectionPage(QWidget):
         self.course_combo.blockSignals(False)
         self.load_assignments()
 
+    # Mengisi pilihan tugas dari mata kuliah yang dipilih
     def load_assignments(self):
         course_id = self.course_combo.currentData()
         self.assignments = (
@@ -249,6 +252,7 @@ class DetectionPage(QWidget):
             if index != self.assignment_combo.currentIndex():
                 self.assignment_combo.setCurrentIndex(index)
 
+    # Menampilkan jumlah source code dan status hasil deteksi tugas terpilih
     def refresh_info(self):
         assignment = self.selected_assignment()
         if assignment is None:
@@ -280,6 +284,7 @@ class DetectionPage(QWidget):
         self.result_value.style().unpolish(self.result_value)
         self.result_value.style().polish(self.result_value)
 
+    # Menentukan tombol yang tampil sesuai kondisi tugas
     def show_actions(self, has_assignment):
         for button in (
             self.view_button,
@@ -321,19 +326,23 @@ class DetectionPage(QWidget):
     def handle_assignment_changed(self):
         self.refresh_info()
 
+    # Membuka halaman hasil deteksi
     def handle_view_result(self):
         assignment = self.selected_assignment()
         if assignment is not None:
             self.result_requested.emit(assignment, self.course_combo.currentText())
 
+    # Mulai perbandingan pertama kali setelah konfirmasi
     def handle_start(self):
         if ask_start_comparison(self):
             self.run_comparison()
 
+    # Membandingkan ulang setelah konfirmasi; embedding diambil dari cache sehingga lebih cepat
     def handle_recompare(self):
         if ask_recompare(self):
             self.run_comparison()
 
+    # Menjalankan deteksi di thread terpisah sambil menampilkan pop-up progress
     def run_comparison(self):
         assignment = self.selected_assignment()
         if assignment is None or self.worker is not None:
@@ -349,15 +358,18 @@ class DetectionPage(QWidget):
         self.worker.finished.connect(self.cleanup_worker)
         self.worker.start()
 
+    # Meneruskan persentase progress ke pop-up
     def handle_progress(self, percent, text):
         if self.progress_dialog is not None:
             self.progress_dialog.set_progress(percent, text)
 
+    # Deteksi selesai: tutup progress lalu langsung buka halaman hasil
     def handle_comparison_succeeded(self, _total):
         self.close_progress()
         self.refresh_info()
         self.handle_view_result()
 
+    # Deteksi gagal: tampilkan pesan error
     def handle_comparison_failed(self, message):
         self.close_progress()
         notify_comparison_failed(self, message)
@@ -369,6 +381,7 @@ class DetectionPage(QWidget):
             dialog.finished.connect(dialog.deleteLater)
             dialog.accept()
 
+    # Membersihkan thread setelah selesai
     def cleanup_worker(self):
         if self.worker is not None:
             self.worker.deleteLater()

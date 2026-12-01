@@ -3,6 +3,7 @@ import traceback
 from PySide6.QtCore import QThread, Signal
 
 
+# Menjalankan tugas berat di thread terpisah agar tampilan tidak membeku
 class TaskWorker(QThread):
     succeeded = Signal(object)
     failed = Signal(str)
@@ -11,6 +12,7 @@ class TaskWorker(QThread):
         super().__init__(parent)
         self.task = task
 
+    # Hasil dikirim lewat sinyal: succeeded bila berhasil, failed bila error
     def run(self):
         try:
             result = self.task()

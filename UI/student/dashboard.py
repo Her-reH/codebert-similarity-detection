@@ -77,6 +77,7 @@ def shorten(text, limit):
     return text[:limit].rstrip() + "…"
 
 
+# Dashboard mahasiswa: daftar tugas dari semua mata kuliah di kampusnya
 class StudentDashboard(QMainWindow):
     def __init__(self, user, logout_callback):
         super().__init__()
@@ -186,10 +187,12 @@ class StudentDashboard(QMainWindow):
     def show_list(self):
         self.stack.setCurrentIndex(0)
 
+    # Setelah berhasil mengumpulkan, kembali ke daftar dan status diperbarui
     def handle_submitted(self):
         self.load_tasks()
         self.show_list()
 
+    # Memuat ulang daftar tugas: kartu lama dihapus lalu dibuat ulang
     def load_tasks(self):
         while self.grid.count():
             item = self.grid.takeAt(0)
@@ -226,6 +229,7 @@ class StudentDashboard(QMainWindow):
         layout.addWidget(message)
         return card
 
+    # Status tugas: terkumpul, belum terkumpul, atau berakhir
     def task_status(self, task):
         if task["is_submitted"]:
             return "submitted"
@@ -324,6 +328,7 @@ class StudentDashboard(QMainWindow):
         footer.addWidget(button, 1)
         return footer
 
+    # Membuka halaman pengumpulan untuk tugas yang dipilih
     def handle_submit(self, task):
         self.submission_page.open(task)
         self.stack.setCurrentIndex(1)

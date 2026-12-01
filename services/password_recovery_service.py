@@ -6,11 +6,13 @@ from database.connection import get_connection
 
 
 class PasswordRecoveryService:
+    # Link pemulihan berlaku 5 menit; permintaan link baru dibatasi tiap 60 detik
     TOKEN_DURATION_MINUTES = 5
     RESEND_COOLDOWN_SECONDS = 60
 
     INVALID_LINK_MESSAGE = "Link tidak valid atau sudah kedaluwarsa."
 
+    # Mencari akun dan email pemulihan berdasarkan login id
     def find_user_by_login_id(self, login_id):
         login_id = login_id.strip()
 
@@ -62,6 +64,7 @@ class PasswordRecoveryService:
             (now.isoformat(), user_id),
         )
 
+        # Yang disimpan ke database hanya hash token
         connection.execute(
             """
             INSERT INTO password_reset_tokens (
@@ -85,6 +88,7 @@ class PasswordRecoveryService:
 
         return True, "", token
 
+    # Menghitung sisa jeda (detik) sebelum boleh meminta link lagi
     def get_cooldown_remaining(self, user_id):
         connection = get_connection()
 
@@ -109,6 +113,7 @@ class PasswordRecoveryService:
 
         return max(0, int(self.RESEND_COOLDOWN_SECONDS - elapsed))
 
+    # Memeriksa token dari link: harus ada, belum dipakai, belum kedaluwarsa, akun aktif
     def verify_reset_token(self, token):
         token = (token or "").strip()
 
@@ -172,6 +177,7 @@ class PasswordRecoveryService:
 
         return True, "", user
 
+    # Menghapus token yang belum dipakai, misalnya saat jendela pemulihan ditutup
     def discard_active_token(self, user_id):
         connection = get_connection()
 
@@ -187,6 +193,7 @@ class PasswordRecoveryService:
         connection.commit()
         connection.close()
 
+    # Menyamarkan email untuk ditampilkan, contoh: h***y@gmail.com
     def mask_email(self, email):
         name, _, domain = email.partition("@")
 
@@ -195,6 +202,7 @@ class PasswordRecoveryService:
 
         return f"{name[0]}***{name[-1]}@{domain}"
 
+    # Hash SHA-256 token sebelum disimpan atau dicocokkan
     def hash_token(self, token):
         return hashlib.sha256(token.encode("utf-8")).hexdigest()
 

@@ -1,3 +1,4 @@
+# Menyimpan data pengguna yang sedang login selama aplikasi berjalan
 class SessionService:
     def __init__(self):
         self.current_user = None

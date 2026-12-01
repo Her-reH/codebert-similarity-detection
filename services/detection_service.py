@@ -8,9 +8,11 @@ from ml.detector import SimilarityDetector
 from ml.preprocessing import read_source
 from ml.submission_guard import SubmissionIssue
 
+# Deteksi baru bisa dijalankan bila minimal ada 2 source code
 MIN_SUBMISSIONS = 2
 
 
+# Penghubung antara halaman dosen, database, dan modul deteksi (ml)
 class DetectionService:
     def __init__(self, detector=None):
         self.detector = detector or SimilarityDetector()
@@ -20,6 +22,7 @@ class DetectionService:
         # [(nama file, alasan)] kiriman yang tidak dapat dinilai pada run terakhir.
         self.last_skipped = []
 
+    # Membaca semua file kiriman untuk satu tugas; file yang hilang atau rusak dilewati
     def _load_items(self, assignment_id):
         connection = get_connection()
         try:
@@ -43,6 +46,7 @@ class DetectionService:
                 skipped.append((names[row["id"]], str(error)))
         return items, names, skipped
 
+    # Menjalankan deteksi untuk satu tugas lalu menyimpan hasilnya ke database
     def run(self, assignment_id, progress=None):
         items, names, skipped = self._load_items(assignment_id)
         if len(items) < MIN_SUBMISSIONS:
@@ -50,6 +54,7 @@ class DetectionService:
             raise ValueError(
                 "Source code yang dapat dinilai kurang dari 2 file." + (f" {detail}" if detail else "")
             )
+        # Template dari dosen (kode awal) ikut dikirim agar bagian template tidak dihitung mirip
         templates = self.template_repository.read_sources(assignment_id)
         results = self.detector.compare(items, progress, template_sources=templates or None)
         skipped += [(names.get(sid, str(sid)), message) for sid, _code, message in self.detector.last_skipped]
@@ -57,6 +62,7 @@ class DetectionService:
         self.detection_repository.save_results(assignment_id, results)
         return len(results)
 
+    # Menghitung ulang detail satu pasangan untuk halaman detail kemiripan
     def detail(self, path_a, path_b, assignment_id=None):
         code_a = read_source(self.submission_repository.stored_file(path_a))
         code_b = read_source(self.submission_repository.stored_file(path_b))

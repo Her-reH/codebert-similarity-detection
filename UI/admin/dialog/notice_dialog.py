@@ -8,6 +8,7 @@ from UI.admin.dialog.base_dialog import (
 )
 
 
+# Pop-up pemberitahuan hasil aksi dengan satu tombol tutup
 class NoticeDialog(AnimatedDialog):
     WIDTH = 440
     TEXT_LINES = 2

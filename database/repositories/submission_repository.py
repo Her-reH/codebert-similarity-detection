@@ -6,10 +6,13 @@ from database.connection import BASE_DIR, get_connection
 from database.init_db import SUBMISSIONS_SQL
 from database.repositories.student_task_repository import StudentTaskRepository
 
+# Format file yang boleh dikumpulkan mahasiswa
 ALLOWED_EXTENSIONS = (".py", ".ipynb")
+# Folder penyimpanan salinan file kiriman mahasiswa
 STORAGE_DIR = BASE_DIR / "data" / "submissions"
 
 
+# Dipakai untuk membedakan error deadline lewat dari error lainnya
 class DeadlineEndedError(ValueError):
     pass
 
@@ -21,6 +24,7 @@ class SubmissionRepository:
     def ensure_table(self, connection):
         connection.execute(SUBMISSIONS_SQL)
 
+    # Mengambil kiriman seorang mahasiswa untuk satu tugas
     def find_submission(self, assignment_id, student_id):
         connection = get_connection()
         try:
@@ -33,6 +37,7 @@ class SubmissionRepository:
         finally:
             connection.close()
 
+    # Daftar lokasi file semua kiriman untuk satu tugas
     def files_for_assignment(self, assignment_id):
         connection = get_connection()
         try:
@@ -44,6 +49,7 @@ class SubmissionRepository:
             connection.close()
         return [self.stored_file(row["file_path"]) for row in rows]
 
+    # Daftar mahasiswa satu kampus beserta status sudah atau belum mengumpulkan
     def find_students(self, assignment_id, campus_id):
         connection = get_connection()
         try:
@@ -72,9 +78,11 @@ class SubmissionRepository:
             connection.close()
         return rows
 
+    # Mengubah path relatif di database menjadi lokasi file sebenarnya
     def stored_file(self, file_path):
         return self.storage_dir / file_path
 
+    # Memastikan tugas ada dan berada di kampus yang sama dengan pengguna
     def find_task(self, assignment_id, campus_id):
         connection = get_connection()
         try:
@@ -91,6 +99,7 @@ class SubmissionRepository:
             connection.close()
         return row
 
+    # Menyimpan kiriman: cek format, cek file, cek deadline, salin file, lalu catat ke database
     def save(self, assignment_id, student_id, campus_id, source_path):
         source = Path(source_path)
         if source.suffix.lower() not in ALLOWED_EXTENSIONS:

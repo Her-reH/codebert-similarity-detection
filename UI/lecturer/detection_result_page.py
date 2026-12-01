@@ -42,6 +42,7 @@ CSV_HEADER = [
 ]
 
 
+# Halaman hasil deteksi satu tugas
 class DetectionResultPage(QWidget):
     back_requested = Signal()
     detail_requested = Signal(object)
@@ -285,6 +286,7 @@ class DetectionResultPage(QWidget):
         label.setFixedHeight(ROW_HEIGHT * 2)
         return label
 
+    # Membuka halaman hasil untuk tugas yang dipilih
     def open(self, assignment, course_name):
         self.assignment = assignment
         self.course_value.setText(course_name)
@@ -293,6 +295,7 @@ class DetectionResultPage(QWidget):
         self.page_scroll.verticalScrollBar().setValue(0)
         self.refresh()
 
+    # Memuat ulang ringkasan dan tabel dari database
     def refresh(self):
         if self.assignment is None:
             return
@@ -304,6 +307,7 @@ class DetectionResultPage(QWidget):
         self.total_value.setText(str(self.repository.count_results(assignment_id)))
         self.very_similar_value.setText(str(counts[VERY_SIMILAR]))
         self.similar_value.setText(str(counts[SIMILAR]))
+        # Tabel hanya menampilkan pasangan mirip dan sangat mirip, urut dari nilai tertinggi
         self.results = self.repository.find_main_results(assignment_id)
         # Tombol unduh aktif selama ada hasil, termasuk bila semua pasangan tidak mirip
         self.download_button.setEnabled(self.repository.count_results(assignment_id) > 0)
@@ -377,6 +381,7 @@ class DetectionResultPage(QWidget):
         slug = re.sub(r"[^A-Za-z0-9]+", "_", str(title)).strip("_")
         return f"hasil_deteksi_{slug or 'tugas'}.csv"
 
+    # Menyimpan semua pasangan ke file CSV
     def download(self):
         if self.assignment is None:
             return

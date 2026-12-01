@@ -16,6 +16,7 @@ from UI.recovery_worker import TaskWorker
 from UI.reset_link_server import ResetLinkServer
 
 
+# Halaman pemulihan password lewat link yang dikirim ke email
 class PasswordRecoveryWindow(QMainWindow):
     PLACEHOLDER_COLOR = "#98a2b3"
 
@@ -210,6 +211,7 @@ class PasswordRecoveryWindow(QMainWindow):
             }
         """)
 
+    # Menekan tombol Kirim Link
     def handle_send_link(self):
         if self.worker is not None or self.cooldown_remaining > 0:
             return
@@ -239,6 +241,7 @@ class PasswordRecoveryWindow(QMainWindow):
         self.worker.finished.connect(self.on_worker_finished)
         self.worker.start()
 
+    # Isi tugas di thread: cari akun, buat token, lalu kirim email
     def send_link_task(self, login_id, base_url):
         service = self.password_recovery_service
 
@@ -282,6 +285,7 @@ class PasswordRecoveryWindow(QMainWindow):
             "email": service.mask_email(email),
         }
 
+    # Email terkirim: tampilkan email tersamar dan mulai hitung mundur
     def on_send_finished(self, result):
         if result["status"] == "error":
             self.send_button.setEnabled(True)
@@ -309,6 +313,7 @@ class PasswordRecoveryWindow(QMainWindow):
             self.worker.deleteLater()
         self.worker = None
 
+    # Dipanggil saat link di email diklik dan tokennya valid
     def open_change_password(self, payload):
         if (
             self.change_password_window is not None
@@ -333,17 +338,20 @@ class PasswordRecoveryWindow(QMainWindow):
 
         QApplication.alert(window)
 
+    # Hitung mundur dibatalkan bila login id diganti
     def on_login_changed(self, text):
         if self.cooldown_remaining > 0 and text.strip() != self.last_login_id:
             self.cooldown_timer.stop()
             self.cooldown_remaining = 0
             self.update_send_button()
 
+    # Memulai hitung mundur kirim ulang
     def start_cooldown(self, seconds):
         self.cooldown_remaining = seconds
         self.update_send_button()
         self.cooldown_timer.start()
 
+    # Mengurangi hitung mundur setiap detik
     def tick_cooldown(self):
         self.cooldown_remaining -= 1
 
@@ -353,6 +361,7 @@ class PasswordRecoveryWindow(QMainWindow):
 
         self.update_send_button()
 
+    # Teks tombol menampilkan sisa detik selama hitung mundur
     def update_send_button(self):
         base_text = "Kirim Ulang Link" if self.link_sent else "Kirim Link"
 
@@ -368,12 +377,14 @@ class PasswordRecoveryWindow(QMainWindow):
         self.message_label.setText(message)
         self.message_label.setStyleSheet(f"color: {color}; font-size: 14px;")
 
+    # Kembali ke halaman login dan mematikan server lokal
     def back_to_login(self, user=None):
         self.cooldown_timer.stop()
         self.link_server.stop()
         self.close()
         self.login_window.showMaximized()
 
+    # Saat jendela ditutup, server dimatikan dan thread pengiriman ditunggu selesai
     def closeEvent(self, event):
         self.link_server.stop()
 

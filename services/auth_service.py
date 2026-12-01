@@ -5,6 +5,7 @@ from services.password_service import PasswordService
 
 
 class AuthService:
+    # Batas percobaan login gagal dan lama blokir akun
     MAX_FAILED_ATTEMPTS = 5
     BLOCK_DURATION_HOURS = 24
 
@@ -12,6 +13,7 @@ class AuthService:
         self.user_repository = UserRepository()
         self.password_service = PasswordService()
 
+    # Memastikan login id dan password tidak kosong
     def validate_login_input(self, login_id, password):
         if not login_id.strip():
             return False, "Login Id wajib diisi."
@@ -21,6 +23,7 @@ class AuthService:
 
         return True, ""
 
+    # Proses login: cek input, akun, status aktif, blokir, lalu password
     def authenticate(self, login_id, password):
         login_id = login_id.strip()
 
@@ -41,6 +44,7 @@ class AuthService:
             remaining = self.get_remaining_block_time(user["blocked_until"])
             return False, f"Akun diblokir. Coba lagi dalam {remaining}.", None
 
+        # Verifikasi password memakai PBKDF2 (sengaja lambat untuk mencegah brute force)
         password_valid = self.password_service.verify_password(
             password, user["password_hash"]
         )
@@ -52,6 +56,7 @@ class AuthService:
 
         return True, "Login berhasil.", user
 
+    # Menambah hitungan gagal; pada percobaan ke-5 akun diblokir 24 jam
     def handle_failed_login(self, user):
         attempts = user["failed_login_attempts"] + 1
 
@@ -75,6 +80,7 @@ class AuthService:
             None,
         )
 
+    # Mengecek apakah waktu blokir akun belum berakhir
     def is_blocked(self, blocked_until):
         if not blocked_until:
             return False
@@ -84,6 +90,7 @@ class AuthService:
 
         return current_time < blocked_time
 
+    # Menghitung sisa waktu blokir untuk ditampilkan ke pengguna
     def get_remaining_block_time(self, blocked_until):
         blocked_time = datetime.fromisoformat(blocked_until)
         remaining = blocked_time - datetime.now(timezone.utc)

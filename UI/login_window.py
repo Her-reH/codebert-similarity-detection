@@ -21,6 +21,7 @@ from UI.lecturer.dashboard import LecturerDashboard
 from UI.admin.dashboard import AdminDashboard
 
 
+# Jendela login, titik awal semua peran (mahasiswa, dosen, admin)
 class LoginWindow(QMainWindow):
     ICON_COLOR = "#6b7280"
     PLACEHOLDER_COLOR = "#98a2b3"
@@ -286,6 +287,7 @@ class LoginWindow(QMainWindow):
                 self.tinted_icon("see.svg", self.ICON_COLOR)
             )
 
+    # Proses login saat tombol ditekan
     def handle_login(self):
         login_id = self.login_input.text()
         password = self.password_input.text()
@@ -301,6 +303,7 @@ class LoginWindow(QMainWindow):
 
         self.open_dashboard(user)
 
+    # Menampilkan pesan error dan menandai kolom yang masih kosong
     def show_login_error(self, message):
         self.error_label.setText(message)
 
@@ -326,6 +329,7 @@ class LoginWindow(QMainWindow):
         self.password_input.style().unpolish(self.password_input)
         self.password_input.style().polish(self.password_input)
 
+    # Akun yang baru pertama kali login wajib ganti password dulu
     def open_dashboard(self, user):
         if user["is_first_login"] == 1:
             self.open_change_password(user)
@@ -333,6 +337,7 @@ class LoginWindow(QMainWindow):
 
         self.open_role_dashboard(user)
 
+    # Membuka dashboard sesuai peran pengguna
     def open_role_dashboard(self, user):
         role = user["role"]
         if role == "student":
@@ -347,6 +352,7 @@ class LoginWindow(QMainWindow):
         self.dashboard_window.showMaximized()
         self.hide()
 
+    # Logout: hapus sesi, kosongkan form, lalu tampilkan kembali jendela login
     def logout(self):
         self.session_service.logout()
 
@@ -360,12 +366,14 @@ class LoginWindow(QMainWindow):
             self.dashboard_window.close()
             self.dashboard_window = None
 
+    # Membuka halaman ganti password; setelah berhasil langsung masuk ke dashboard
     def open_change_password(self, user):
         self.change_password_window = ChangePasswordWindow(
             user, self.open_role_dashboard
         )
         self.change_password_window.showMaximized()
 
+    # Membuka halaman pemulihan password
     def open_password_recovery(self):
         self.password_recovery_window = PasswordRecoveryWindow(self)
         self.password_recovery_window.showMaximized()

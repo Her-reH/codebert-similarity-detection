@@ -1,8 +1,4 @@
-"""Token-only Python source cleaning and identifier normalization.
-
-This module uses Python's lexical tokenizer only. It does not build or inspect
-syntax trees and never executes submitted source code.
-"""
+# Token-only Python source cleaning and identifier normalization.
 from __future__ import annotations
 
 import ast
@@ -14,8 +10,10 @@ import tokenize
 import warnings
 from pathlib import Path
 
+# Penanda versi preprocessing; bila berubah, cache embedding lama tidak dipakai
 PREPROCESS_VERSION = "token_normalization_quote"
 
+# Jenis token yang dibuang: baris baru, indentasi, dan komentar
 _TRIVIA = {
     tokenize.ENCODING,
     tokenize.ENDMARKER,
@@ -25,6 +23,7 @@ _TRIVIA = {
     tokenize.DEDENT,
     tokenize.COMMENT,
 }
+# Operator penugasan, dipakai untuk mengenali nama variabel yang dibuat pengguna
 _ASSIGNMENT_OPERATORS = {
     "=", "+=", "-=", "*=", "/=", "//=", "%=", "**=",
     "&=", "|=", "^=", ">>=", "<<=", "@=", ":=",
@@ -32,13 +31,7 @@ _ASSIGNMENT_OPERATORS = {
 
 
 def canonical_string(token_text: str) -> str:
-    """Samakan penulisan literal string: 'abc', "abc", dan \"\"\"abc\"\"\" menjadi satu bentuk.
-
-    Perbedaan jenis tanda kutip hanya soal format, bukan isi, sehingga tidak boleh
-    membuat dua baris kode terlihat berbeda. Nilai string dibaca dengan
-    ast.literal_eval (tanpa mengeksekusi kode). f-string dan token yang tidak bisa
-    dibaca dibiarkan apa adanya.
-    """
+    # Samakan penulisan literal string: 'abc', "abc", dan """abc""" menjadi satu bentuk.
     prefix = token_text[: len(token_text) - len(token_text.lstrip("rbuRBUfF"))]
     if "f" in prefix.lower():
         return token_text
@@ -54,17 +47,13 @@ def canonical_string(token_text: str) -> str:
     return token_text
 
 
+# Memecah source code menjadi token memakai tokenizer bawaan Python (kode tidak dijalankan)
 def _tokenize(source: str) -> list[tokenize.TokenInfo]:
     return list(tokenize.generate_tokens(io.StringIO(source).readline))
 
 
 def _docstring_lines(source: str, items: list[tokenize.TokenInfo]) -> set[int]:
-    """Approximate module/class/function docstrings from lexical positions.
-
-    Detection is deliberately conservative and token-based. It removes a
-    leading module string and a string immediately following a def/class suite
-    header. It does not attempt to infer arbitrary expression semantics.
-    """
+    # Approximate module/class/function docstrings from lexical positions.
     lines = source.splitlines()
     significant = [item for item in items if item.type not in _TRIVIA]
     found: set[int] = set()
@@ -131,8 +120,8 @@ def _docstring_lines(source: str, items: list[tokenize.TokenInfo]) -> set[int]:
     return found
 
 
+# Nama dari import (misalnya numpy, pandas) tidak diganti agar makna library tetap terbaca
 def _imported_identifiers(items: list[tokenize.TokenInfo]) -> set[str]:
-    """Collect names appearing in import statements so external names stay intact."""
     protected: set[str] = set()
     in_import = False
     depth = 0
@@ -154,8 +143,8 @@ def _imported_identifiers(items: list[tokenize.TokenInfo]) -> set[str]:
     return protected
 
 
+# Mencari nama yang dibuat sendiri oleh mahasiswa: variabel, fungsi, kelas, parameter, dan variabel loop
 def _local_bindings(items: list[tokenize.TokenInfo]) -> tuple[set[str], set[str]]:
-    """Infer likely local bindings using lexical patterns, not syntax parsing."""
     significant = [item for item in items if item.type not in _TRIVIA]
     bindings: set[str] = set()
     function_names: set[str] = set()
@@ -245,8 +234,8 @@ def _local_bindings(items: list[tokenize.TokenInfo]) -> tuple[set[str], set[str]
     return bindings, function_names
 
 
+# Cadangan bila kode tidak bisa ditokenisasi: semua nama diganti <ID>
 def _fallback_cleaning(source: str) -> str:
-    """Conservative lexical fallback for incomplete or malformed submissions."""
     pieces = re.findall(r"[A-Za-z_][A-Za-z_0-9]*|\d+(?:\.\d+)?|[^\s]", source)
     if not pieces:
         return ""
@@ -263,13 +252,8 @@ def _fallback_cleaning(source: str) -> str:
     return " ".join(output)
 
 
+# Fungsi utama preprocessing sebelum kode masuk ke CodeBERT
 def preprocess(source: str) -> str:
-    """Remove comments/docstrings and normalize local names with lexical tokens.
-
-    External imports, API/attribute names, keyword-argument labels, keywords,
-    and literal values are retained. This is intentionally conservative: it
-    does not attempt scope-perfect binding resolution.
-    """
     if not isinstance(source, str):
         raise TypeError("Source code harus berupa string.")
     normalized_source = source.replace("\r\n", "\n").replace("\r", "\n")
@@ -295,6 +279,7 @@ def preprocess(source: str) -> str:
         and item.string not in {"self", "cls"}
         and not keyword.iskeyword(item.string)
     ]
+    # Setiap nama diganti local_identifier_0, local_identifier_1, dst. sesuai urutan kemunculan
     mapping: dict[str, str] = {}
     for name in local_names:
         if name not in mapping:
@@ -329,8 +314,8 @@ def preprocess(source: str) -> str:
     return cleaned
 
 
+# Membaca file .py atau .ipynb; untuk notebook hanya sel kode yang diambil
 def read_source(path) -> str:
-    """Read .py or .ipynb source without executing notebook cells."""
     source_path = Path(path)
     if not source_path.is_file():
         raise FileNotFoundError(f"File source code tidak ditemukan: {source_path}")

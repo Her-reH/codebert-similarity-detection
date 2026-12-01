@@ -1,18 +1,13 @@
-"""Rasio kesamaan urutan yang aman untuk input besar.
-
-SequenceMatcher (difflib) dipakai persis seperti sebelumnya selama
-len(a) * len(b) <= EXACT_BUDGET. Batas ini di atas pasangan terbesar pada data
-latih (1,44 juta) sehingga fitur training/inference untuk kode normal identik.
-Di atas batas (file raksasa atau sangat repetitif, yang membuat difflib
-kuadratik) dipakai rasio LCS eksak berbasis bit-parallel: 2*LCS/(|a|+|b|).
-"""
+# Rasio kesamaan urutan yang aman untuk input besar.
 from __future__ import annotations
 
 from difflib import SequenceMatcher
 
+# Batas ukuran agar perhitungan difflib tetap cepat
 EXACT_BUDGET = 4_000_000
 
 
+# Panjang urutan sama terpanjang (LCS) dengan operasi bit
 def lcs_length(sequence_a, sequence_b) -> int:
     if not sequence_a or not sequence_b:
         return 0
@@ -30,6 +25,7 @@ def lcs_length(sequence_a, sequence_b) -> int:
     return state.bit_count()
 
 
+# Rasio kesamaan urutan dua deretan token, nilainya 0 sampai 1
 def sequence_ratio(sequence_a, sequence_b) -> float:
     if not sequence_a and not sequence_b:
         return 1.0

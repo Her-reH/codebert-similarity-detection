@@ -69,6 +69,7 @@ def format_deadline(deadline):
     return format_deadline_text(deadline)
 
 
+# Halaman unggah file tugas mahasiswa
 class SubmissionPage(QWidget):
     back_requested = Signal()
     submitted = Signal()
@@ -237,6 +238,7 @@ class SubmissionPage(QWidget):
         self.file_row.hide()
         return self.file_row
 
+    # Mengisi halaman dengan data tugas yang dipilih
     def open(self, task):
         self.task = task
         self.selected_path = None
@@ -255,6 +257,7 @@ class SubmissionPage(QWidget):
         else:
             self.existing_label.hide()
 
+    # Membuka dialog pilih file, hanya .py dan .ipynb
     def choose_file(self):
         path, _ = QFileDialog.getOpenFileName(
             self, "Pilih File Tugas", "", "Source Code (*.py *.ipynb)"
@@ -262,6 +265,7 @@ class SubmissionPage(QWidget):
         if path:
             self.set_selected(path)
 
+    # Memvalidasi format file yang dipilih
     def set_selected(self, path):
         if Path(path).suffix.lower() not in ALLOWED_EXTENSIONS:
             notify_invalid_file(
@@ -273,6 +277,7 @@ class SubmissionPage(QWidget):
         self.file_row.show()
         self.submit_button.setEnabled(True)
 
+    # Mengumpulkan tugas setelah konfirmasi
     def handle_submit(self):
         if not self.task or not self.selected_path:
             return

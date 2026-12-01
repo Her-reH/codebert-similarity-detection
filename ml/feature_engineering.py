@@ -1,4 +1,4 @@
-"""Symmetric CodeBERT, line-level, lexical, and constant pair features."""
+# Symmetric CodeBERT, line-level, lexical, and constant pair features.
 from __future__ import annotations
 
 import io
@@ -36,8 +36,8 @@ def _token_stream(source: str) -> list[str]:
     return list(_token_stream_cached(source))
 
 
+# Token dari kode yang sudah dipreprocessing (nama sudah diseragamkan)
 def _token_stream_uncached(source: str) -> list[str]:
-    """Tokenize token-normalized code; comments and docstrings are already gone."""
     processed = preprocess(source)
     try:
         items = tokenize.generate_tokens(io.StringIO(processed).readline)
@@ -64,8 +64,8 @@ def _numeric_constants(source: str) -> Counter[str]:
     return Counter(dict(_numeric_constants_cached(source)))
 
 
+# Mengambil semua angka (konstanta) di kode, misalnya 0.2 atau 42
 def _numeric_constants_uncached(source: str) -> Counter[str]:
-    """Return numeric literal tokens, excluding numbers embedded in strings."""
     try:
         return Counter(
             item.string
@@ -76,6 +76,7 @@ def _numeric_constants_uncached(source: str) -> Counter[str]:
         return Counter(re.findall(r"(?<![A-Za-z_])(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?", source))
 
 
+# Potongan 4 token berurutan (shingle)
 def _shingles(tokens: list[str], size: int = 4) -> set[tuple[str, ...]]:
     if not tokens:
         return set()
@@ -92,8 +93,8 @@ def _safe_jaccard(a: set, b: set) -> float:
     return len(a & b) / len(a | b)
 
 
+# Jaccard dan containment untuk himpunan yang boleh berisi elemen berulang
 def _multiset_metrics(a: Counter, b: Counter) -> tuple[float, float]:
-    """Return multiset Jaccard and containment in a symmetric form."""
     if not a and not b:
         return 1.0, 1.0
     if not a or not b:
@@ -104,8 +105,8 @@ def _multiset_metrics(a: Counter, b: Counter) -> tuple[float, float]:
     return overlap / max(1, union), overlap / max(1, containment_denominator)
 
 
+# Panjang LCS (urutan terpanjang yang sama) dua deretan, dihitung cepat dengan operasi bit
 def _lcs_length_bitset(sequence_a: list[str], sequence_b: list[str]) -> int:
-    """Compute exact LCS length with bit-parallel dynamic programming."""
     if not sequence_a or not sequence_b:
         return 0
     # Build masks on the shorter sequence to minimize big-integer width.
@@ -123,8 +124,8 @@ def _lcs_length_bitset(sequence_a: list[str], sequence_b: list[str]) -> int:
     return state.bit_count()
 
 
+# Fitur baris: cakupan baris minimum, maksimum, rata-rata, dan kesamaan urutan baris (LCS)
 def _line_metrics(source_a: str, source_b: str) -> tuple[float, float, float, float]:
-    """Return min/max/mean line coverage and normalized exact line LCS."""
     from ml.linecover import evidence_line_signatures
 
     lines_a = [signature for _line, signature in evidence_line_signatures(source_a)]
@@ -146,8 +147,8 @@ def _line_metrics(source_a: str, source_b: str) -> tuple[float, float, float, fl
     return coverage_min, coverage_max, coverage_mean, lcs_similarity
 
 
+# Menghitung 11 fitur pendukung; dipakai sama persis saat pelatihan dan saat aplikasi berjalan
 def pair_metric_values(source_a: str, source_b: str) -> dict[str, float]:
-    """Build a stable, symmetric scalar feature map shared by train and inference."""
     tokens_a = _token_stream(source_a)
     tokens_b = _token_stream(source_b)
     shingles_a = _shingles(tokens_a)
@@ -184,18 +185,16 @@ def pair_metric_values(source_a: str, source_b: str) -> dict[str, float]:
     }
 
 
-# ---------------------------------------------------------------------------
-# Fitur pasangan untuk SVM
-# ---------------------------------------------------------------------------
 # Satu fitur utama (cosine CodeBERT setelah whitening) + 11 fitur pendukung.
 # Total 12 dimensi, identik untuk training dan inference.
 FEATURE_VERSION = "whitened_cosine_statement_lines"
 FEATURE_NAMES = ("codebert_whitened_cosine",) + PAIR_FEATURE_NAMES
 
 
+# Membentuk vektor 12 fitur yang menjadi input SVM
 def pair_features(embedding_a, embedding_b, source_a: str, source_b: str, whitener) -> np.ndarray:
-    """Vektor 12 fitur pasangan: cosine CodeBERT (whitening) + 11 fitur pendukung."""
     metrics = pair_metric_values(source_a, source_b)
+    # Fitur pertama adalah cosine CodeBERT setelah whitening, diikuti 11 fitur pendukung
     values = [whitener.cosine(embedding_a, embedding_b)] + [metrics[name] for name in PAIR_FEATURE_NAMES]
     vector = np.asarray(values, dtype=np.float32)
     if not np.isfinite(vector).all():

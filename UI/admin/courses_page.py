@@ -57,6 +57,7 @@ def tinted_icon(icon_name, color, size):
     return QIcon(result)
 
 
+# Halaman admin untuk mengelola data mata kuliah dan dosen pengampunya
 class CoursesPage(QWidget):
     def __init__(self, user):
         super().__init__()
@@ -234,9 +235,9 @@ class CoursesPage(QWidget):
 
         return holder
 
+    # Menampilkan maksimal 2 nama dosen, sisanya diringkas
     @staticmethod
     def format_lecturers(lecturer_names, limit=2):
-        """Satu dosen per baris; bila lebih dari dua, sisanya diringkas."""
         names = [name for name in str(lecturer_names or "").split("\n") if name]
         if not names:
             return "-"
@@ -433,6 +434,7 @@ class CoursesPage(QWidget):
             }
         """
 
+    # Mengambil data mata kuliah kampus admin lalu menampilkannya
     def load_courses(self, page=None):
         self.courses = self.repository.find_by_campus(self.user["campus_id"])
 
@@ -520,6 +522,7 @@ class CoursesPage(QWidget):
         self.current_page = page
         self.render_page()
 
+    # Membuka form mata kuliah; form muncul lagi bila konfirmasi dibatalkan, isian tetap tersimpan
     def open_form(self, course=None):
         name = None
         lecturer_ids = None
@@ -546,6 +549,7 @@ class CoursesPage(QWidget):
             if confirmed:
                 return name, lecturer_ids
 
+    # Menambah mata kuliah baru
     def add_course(self):
         result = self.open_form()
 
@@ -560,6 +564,7 @@ class CoursesPage(QWidget):
 
         notify_course_added(self, name)
 
+    # Mengubah mata kuliah
     def edit_course(self, course):
         result = self.open_form(course)
 
@@ -574,6 +579,7 @@ class CoursesPage(QWidget):
 
         notify_course_updated(self, name)
 
+    # Menghapus mata kuliah; gagal bila masih dipakai oleh tugas
     def delete_course(self, course):
         if not ask_delete_course(self, course["name"]):
             return

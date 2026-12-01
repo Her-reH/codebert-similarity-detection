@@ -1,19 +1,4 @@
-"""Inference CodeBERT + SVM untuk kemiripan source code berpasangan.
-
-Kebijakan keputusan:
-  * Kategori utama = prediksi SVM pada 12 fitur pasangan
-    (cosine CodeBERT ter-whitening + 11 metrik leksikal/baris).
-  * Kiriman divalidasi dulu (kosong/biner/terlalu besar dilewati dengan alasan).
-  * Kode template dosen dan kode yang dipakai mayoritas kelas (>= 4 kiriman)
-    dikeluarkan sebelum fitur dihitung, sehingga kerangka bersama tidak dianggap bukti.
-  * Jaring pengaman: bila SVM memprediksi Tidak Mirip tetapi (a) LCS dan cakupan
-    baris melampaui ambang terkalibrasi, atau (b) pasangan memakai banyak literal
-    khas yang tidak dipakai kiriman lain dengan urutan langkah serupa, kategori
-    dinaikkan ke Mirip dan alasannya disimpan. Bila kedua file klon tipe 1/2 (struktur token
-    identik setelah identifier, string, dan angka diabstraksi), Mirip dinaikkan ke Sangat Mirip.
-    Label tidak pernah diturunkan; prediksi SVM asli tetap
-    dilaporkan (raw_svm_label).
-"""
+# Inference CodeBERT + SVM untuk kemiripan source code berpasangan.
 from __future__ import annotations
 
 from pathlib import Path
@@ -39,9 +24,11 @@ from ml.similarity import (
     transformation_metrics,
 )
 
+# Nama metode klasifikasi yang dicatat di hasil detail
 CLASSIFICATION_METHOD = "svm_whitened_codebert"
 
 
+# Inti deteksi: menggabungkan CodeBERT, whitening, 12 fitur pasangan, SVM, dan aturan verifikasi
 class SimilarityDetector:
     def __init__(self, model_path=None, encoder=None, cache_dir=None):
         project_root = Path(__file__).resolve().parents[1]
@@ -61,7 +48,7 @@ class SimilarityDetector:
 
     @classmethod
     def from_components(cls, estimator, whitener, encoder, metadata=None):
-        """Bangun detector dari komponen yang sudah ada (dipakai test)."""
+        # Bangun detector dari komponen yang sudah ada (dipakai test).
         detector = cls.__new__(cls)
         detector._model_path = None
         detector.encoder = encoder
@@ -79,6 +66,7 @@ class SimilarityDetector:
     def model_path(self):
         return self._model_path
 
+    # Memuat model SVM dan parameter whitening dari file artifact (hanya sekali)
     def load(self):
         if self._estimator is None:
             estimator, whitener, metadata = load_artifact(self._model_path)
@@ -87,9 +75,8 @@ class SimilarityDetector:
             self._estimator, self._whitener, self._metadata = estimator, whitener, metadata
         return self._estimator, self._whitener, self._metadata
 
-    # ------------------------------------------------------------------
+    # Jarak skor keputusan SVM antara kelas teratas dan kelas kedua (sebagai gambaran keyakinan)
     def _decision_margin(self, features):
-        """Selisih skor keputusan kelas teratas vs kedua (bukan probabilitas)."""
         estimator = self._estimator
         if estimator is None or not hasattr(estimator, "decision_function"):
             return None
@@ -102,31 +89,36 @@ class SimilarityDetector:
         ordered = np.sort(values)[::-1]
         return float(ordered[0] - ordered[1])
 
+    # Menganalisis satu pasangan: hitung fitur, prediksi SVM, verifikasi kategori, dan Nilai Kemiripan
     def _analyze(self, emb_a, emb_b, checked_a, checked_b, common, literals=None):
-        """checked_*: CheckedSource. Model memakai teks tanpa template; bukti memakai teks asli."""
         estimator, whitener, _metadata = self.load()
         features = pair_features(
             emb_a, emb_b, checked_a.analysis_text, checked_b.analysis_text, whitener
         ).reshape(1, -1)
         source_a, source_b = checked_a.text, checked_b.text
+        # Kategori awal dari prediksi SVM
         svm_label = validate_label(estimator.predict(features)[0])
 
         evidence = matched_line_groups(source_a, source_b, common)
         coverage_a, coverage_b = float(evidence["coverage_a"]), float(evidence["coverage_b"])
         line_lcs = float(features[0, FEATURE_NAMES.index("line_lcs_similarity")])
+        # Verifikasi 1: Tidak Mirip bisa dinaikkan ke Mirip bila urutan statement dan cakupan baris tinggi
         label, escalation_note = structural_escalation(
             svm_label, line_lcs, coverage_a, coverage_b, checked_a.statements, checked_b.statements
         )
+        # Verifikasi 2: Tidak Mirip bisa dinaikkan ke Mirip bila banyak literal khas yang sama
         if escalation_note is None and literals is not None:
             count, jaccard, examples = literals.shared(checked_a.analysis_text, checked_b.analysis_text)
             label, escalation_note = literal_escalation(
                 svm_label, count, jaccard, line_lcs, literals.size, examples
             )
+        # Verifikasi 3: Mirip bisa dinaikkan ke Sangat Mirip bila strukturnya klon (hanya beda nama)
         label, clone_note = clone_escalation(label, checked_a.analysis_text, checked_b.analysis_text)
         if clone_note:
             escalation_note = f"{escalation_note} {clone_note}" if escalation_note else clone_note
         score_metrics = display_similarity_metrics(source_a, source_b, common)
         raw_cosine = cosine_similarity(emb_a, emb_b)
+        # Nilai Kemiripan = rata-rata cakupan baris file A dan B
         score, components = combined_similarity_score(
             score_metrics, (coverage_a + coverage_b) / 2.0, raw_cosine
         )
@@ -154,12 +146,8 @@ class SimilarityDetector:
             "notes": checked_a.notes + checked_b.notes,
         }
 
+    # Menyiapkan informasi tingkat kelas (kode umum, jumlah kiriman, literal langka) untuk halaman detail
     def _class_context(self, class_sources, template_sigs):
-        """Konteks kelas (kode umum, ukuran, literal langka), di-cache per isi kelas.
-
-        Tanpa cache, laporan per pasangan menghitung ulang konteks yang sama
-        n(n-1)/2 kali.
-        """
         key = (hash(class_sources), template_sigs)
         cache = self.__dict__.setdefault("_class_cache", {})
         if key not in cache:
@@ -177,12 +165,8 @@ class SimilarityDetector:
         common, batch_size, literals = cache[key]
         return set(common), batch_size, literals
 
-    # ------------------------------------------------------------------
+    # Membandingkan semua pasangan dalam satu tugas
     def compare(self, items, progress=None, template_sources=None):
-        """Bandingkan semua pasangan. Kiriman yang tidak dapat dinilai dilewati.
-
-        Alasan kiriman yang dilewati tersedia di ``self.last_skipped``.
-        """
         if len(items) < 2:
             raise ValueError("Minimal dua source code diperlukan untuk dibandingkan.")
         self.load()
@@ -197,6 +181,7 @@ class SimilarityDetector:
                 self.last_skipped.append((submission_id, issue.code, str(issue)))
         corpus = common_evidence_signatures(item.text for _id, item in valid)
         prepared = []
+        # Tahap 1 (0-20% progress): membuat embedding CodeBERT setiap file
         for index, (submission_id, checked) in enumerate(valid, start=1):
             checked = apply_corpus_filter(checked, corpus, len(valid))
             try:
@@ -222,6 +207,7 @@ class SimilarityDetector:
 
         total = len(prepared) * (len(prepared) - 1) // 2
         results, completed = [], 0
+        # Tahap 2 (20-100% progress): menganalisis setiap pasangan satu kali
         for index_a in range(len(prepared)):
             id_a, checked_a, emb_a = prepared[index_a]
             for index_b in range(index_a + 1, len(prepared)):
@@ -237,14 +223,9 @@ class SimilarityDetector:
                              f"Mengklasifikasikan pasangan {completed}/{total}")
         return results
 
+    # Analisis ulang satu pasangan untuk halaman detail kemiripan
     def detail(self, code_a, code_b, common=None, template_sources=None, batch_size=None,
                class_sources=None):
-        """Analisis satu pasangan. Melempar SubmissionIssue bila kiriman tidak dapat dinilai.
-
-        common     : signature kode umum kelas (None = pakai konteks compare() terakhir).
-        batch_size : jumlah kiriman di kelas asal ``common``; bila >= 4, kode umum
-                     juga dikeluarkan dari fitur model (sama seperti compare()).
-        """
         template_sigs = (template_signatures(template_sources) if template_sources is not None
                          else self._last_template_signatures)
         literals = None

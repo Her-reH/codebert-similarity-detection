@@ -10,6 +10,7 @@ class StudentTaskRepository:
     def today():
         return date.today().isoformat()
 
+    # Mengambil data mahasiswa berdasarkan id akun
     def find_student_by_user(self, user_id):
         connection = get_connection()
 
@@ -28,11 +29,7 @@ class StudentTaskRepository:
         return row
 
     def find_tasks(self, campus_id, student_id):
-        """Tugas dari semua mata kuliah di kampus mahasiswa.
-
-        Urutan: tugas yang masih aktif lebih dulu (deadline terdekat),
-        lalu tugas yang sudah berakhir.
-        """
+        # Tugas dari semua mata kuliah di kampus mahasiswa.
         connection = get_connection()
 
         try:

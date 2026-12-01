@@ -19,6 +19,7 @@ from UI.admin.lecturer_accounts_page import LecturerAccountsPage
 from UI.admin.courses_page import CoursesPage
 
 
+# Dashboard admin dengan tiga menu: akun mahasiswa, akun dosen, dan data mata kuliah
 class AdminDashboard(QMainWindow):
     PAGE_TITLES = ["Akun Mahasiswa", "Akun Dosen", "Data Mata Kuliah"]
     PAGE_ICONS = ["student.svg", "lecturer.svg", "book.svg"]
@@ -38,6 +39,7 @@ class AdminDashboard(QMainWindow):
 
         self.setup_ui()
 
+    # Mengambil nama admin untuk ditampilkan di bagian atas
     def get_admin_name(self):
         connection = get_connection()
 
@@ -332,6 +334,7 @@ class AdminDashboard(QMainWindow):
         header.setLayout(layout)
         return header
 
+    # Berpindah halaman sesuai menu yang dipilih
     def show_page(self, index):
         self.stack.setCurrentIndex(index)
 

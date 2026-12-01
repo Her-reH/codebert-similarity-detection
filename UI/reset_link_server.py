@@ -31,6 +31,7 @@ PAGE = """<!DOCTYPE html>
 """
 
 
+# Server lokal kecil untuk menerima klik link pemulihan password dari email
 class ResetLinkServer(QObject):
     verified = Signal(object)
 
@@ -42,6 +43,7 @@ class ResetLinkServer(QObject):
         self._server = None
         self._thread = None
 
+    # Menyalakan server di 127.0.0.1 dengan port acak yang kosong
     def start(self):
         if self._server is None:
             server = ThreadingHTTPServer(("127.0.0.1", 0), self._make_handler())
@@ -53,6 +55,7 @@ class ResetLinkServer(QObject):
 
         return f"http://127.0.0.1:{self._server.server_address[1]}"
 
+    # Mematikan server saat jendela pemulihan ditutup
     def stop(self):
         server, self._server = self._server, None
 
@@ -66,6 +69,7 @@ class ResetLinkServer(QObject):
             self._thread.join(timeout=2)
             self._thread = None
 
+    # Memeriksa token dari link; bila valid, aplikasi diberi tahu untuk membuka halaman ganti password
     def handle_token(self, token):
         success, message, user = self.service.verify_reset_token(token)
 
@@ -78,6 +82,7 @@ class ResetLinkServer(QObject):
         owner = self
 
         class Handler(BaseHTTPRequestHandler):
+            # Hanya alamat /reset?token=... yang dilayani
             def do_GET(self):
                 parsed = urlparse(self.path)
 
@@ -105,6 +110,7 @@ class ResetLinkServer(QObject):
                         "#dc2626",
                     )
 
+            # Mengirim halaman hasil verifikasi ke browser
             def _send(self, status, title, message, color):
                 body = PAGE.format(
                     title=escape(title),
@@ -120,6 +126,7 @@ class ResetLinkServer(QObject):
                 self.end_headers()
                 self.wfile.write(body)
 
+            # Log server dimatikan agar konsol tetap bersih
             def log_message(self, format, *args):
                 pass
 

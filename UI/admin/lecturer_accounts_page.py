@@ -30,6 +30,7 @@ ROW_HEIGHT = 64
 COLUMN_STRETCH = (1, 3, 2, 2)
 
 
+# Kotak centang buatan sendiri agar tampilannya seragam
 class CheckBox(QAbstractButton):
     def __init__(self, checked=False):
         super().__init__()
@@ -70,6 +71,7 @@ class CheckBox(QAbstractButton):
             painter.drawRoundedRect(rect, 3, 3)
 
 
+# Halaman admin untuk mengaktifkan atau menonaktifkan akun dosen
 class LecturerAccountsPage(QWidget):
     def __init__(self, user):
         super().__init__()
@@ -518,6 +520,7 @@ class LecturerAccountsPage(QWidget):
             }
         """
 
+    # Mengambil semua akun dosen di kampus admin
     def load_lecturers(self):
         connection = get_connection()
 
@@ -623,6 +626,7 @@ class LecturerAccountsPage(QWidget):
         self.current_page = page
         self.render_page()
 
+    # Menyimpan atau menghapus pilihan satu akun dosen
     def set_lecturer_selected(self, user_id, selected):
         if selected:
             self.selected_lecturers.add(user_id)
@@ -631,6 +635,7 @@ class LecturerAccountsPage(QWidget):
 
         self.update_selection_state()
 
+    # Memilih atau membatalkan pilihan semua akun
     def toggle_select_all(self):
         if self.lecturers and len(self.selected_lecturers) == len(self.lecturers):
             self.selected_lecturers.clear()
@@ -644,6 +649,7 @@ class LecturerAccountsPage(QWidget):
 
         self.update_selection_state()
 
+    # Memperbarui teks jumlah akun yang dipilih
     def update_selection_state(self):
         selected_count = len(self.selected_lecturers)
 
@@ -663,6 +669,7 @@ class LecturerAccountsPage(QWidget):
     def show_no_selection(self):
         notify_no_selection(self, "dosen")
 
+    # Mengubah status semua akun yang dipilih setelah konfirmasi
     def update_selected_status(self, status):
         if not self.selected_lecturers:
             self.show_no_selection()

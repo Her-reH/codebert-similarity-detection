@@ -16,6 +16,7 @@ class DetectionRepository:
         ).fetchone()
         return row is not None
 
+    # Jumlah source code yang dikumpulkan untuk satu tugas
     def count_submissions(self, assignment_id):
         connection = get_connection()
         try:
@@ -29,6 +30,7 @@ class DetectionRepository:
             connection.close()
         return row["total"]
 
+    # Mengecek apakah tugas ini sudah pernah dideteksi
     def has_result(self, assignment_id):
         connection = get_connection()
         try:
@@ -46,11 +48,13 @@ class DetectionRepository:
         connection.execute(DETECTION_RESULTS_SQL)
         migrate_detection_results(connection)
 
+    # Menyimpan hasil deteksi; hasil lama tugas ini dihapus terlebih dulu
     def save_results(self, assignment_id, results):
         rows = []
         for result in results:
             # (id kiriman A, id kiriman B, nilai kemiripan, kategori, cosine, catatan rentang)
             submission_a, submission_b, score, svm_label, cosine, note = result
+            # Id kiriman diurutkan agar setiap pasangan hanya tersimpan satu kali
             first, second = sorted((submission_a, submission_b))
             rows.append((assignment_id, first, second, score, cosine, svm_label, note))
         connection = get_connection()
@@ -88,6 +92,7 @@ class DetectionRepository:
         finally:
             connection.close()
 
+    # Mengambil hasil deteksi beserta data kedua mahasiswa; bisa difilter per kategori
     def find_results(self, assignment_id, labels=None):
         query = """
             SELECT
@@ -136,9 +141,11 @@ class DetectionRepository:
             connection.close()
         return rows
 
+    # Hanya pasangan mirip dan sangat mirip, untuk tabel di halaman hasil
     def find_main_results(self, assignment_id):
         return self.find_results(assignment_id, labels=(VERY_SIMILAR, SIMILAR))
 
+    # Jumlah pasangan per kategori untuk kartu ringkasan
     def count_by_label(self, assignment_id):
         counts = {NOT_SIMILAR: 0, SIMILAR: 0, VERY_SIMILAR: 0}
         connection = get_connection()
@@ -156,6 +163,7 @@ class DetectionRepository:
             counts[row["svm_label"]] = row["total"]
         return counts
 
+    # Jumlah seluruh pasangan hasil deteksi
     def count_results(self, assignment_id):
         connection = get_connection()
         try:

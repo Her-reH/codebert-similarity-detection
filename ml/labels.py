@@ -1,6 +1,7 @@
 
-"""Central label mapping and score policy shared by inference and the UI."""
+# Central label mapping and score policy shared by inference and the UI.
 
+# Kode angka untuk tiga kategori kemiripan
 NOT_SIMILAR = 0
 SIMILAR = 1
 VERY_SIMILAR = 2
@@ -19,7 +20,7 @@ BAND_SANGAT_MIRIP_FROM = 80.0   # nilai >= 80%       -> Sangat Mirip (30-79% -> 
 
 
 def value_band(score):
-    """Kategori menurut rentang Nilai Kemiripan: <30 Tidak Mirip, 30-79 Mirip, >=80 Sangat Mirip."""
+    # Kategori menurut rentang Nilai Kemiripan: <30 Tidak Mirip, 30-79 Mirip, >=80 Sangat Mirip.
     value = float(score)
     if value < BAND_TIDAK_MIRIP_BELOW:
         return NOT_SIMILAR
@@ -29,7 +30,7 @@ def value_band(score):
 
 
 def band_review_note(label, score):
-    """Catatan tinjauan bila kategori SVM berbeda dengan rentang Nilai Kemiripan. Label tidak diubah."""
+    # Catatan tinjauan bila kategori SVM berbeda dengan rentang Nilai Kemiripan. Label tidak diubah.
     band = value_band(score)
     if band == int(label):
         return None
@@ -39,6 +40,7 @@ def band_review_note(label, score):
             "Periksa manual.")
 
 
+# Mengubah kode label menjadi nama kategori untuk ditampilkan
 def label_name(label):
     try:
         value = int(label)
@@ -47,6 +49,7 @@ def label_name(label):
     return LABEL_NAMES.get(value, "Tidak Diketahui")
 
 
+# Memastikan label hanya bernilai 0, 1, atau 2
 def validate_label(label):
     try:
         value = int(label)
@@ -61,6 +64,7 @@ def validate_label(label):
     return value
 
 
+# Batas cakupan baris untuk memunculkan peringatan periksa manual
 REVIEW_LOW_COVERAGE = 30.0
 REVIEW_HIGH_COVERAGE = 50.0
 
@@ -72,11 +76,7 @@ SHORT_SUBMISSION_NOTE = (
 
 
 def evidence_review_flag(label, coverage_a, coverage_b, short=False):
-    """Peringatan tinjauan manual. TIDAK mengubah kategori hasil SVM.
-
-    Dipakai bila prediksi SVM dan bukti baris saling bertentangan, supaya dosen
-    tahu pasangan mana yang perlu dibaca langsung.
-    """
+    # Peringatan tinjauan manual. TIDAK mengubah kategori hasil SVM.
     label = validate_label(label)
     if short and label != NOT_SIMILAR:
         return SHORT_SUBMISSION_NOTE
@@ -95,9 +95,6 @@ def evidence_review_flag(label, coverage_a, coverage_b, short=False):
     return None
 
 
-# ---------------------------------------------------------------------------
-# Jaring pengaman struktural (hanya menaikkan Tidak Mirip -> Mirip)
-# ---------------------------------------------------------------------------
 # Dikalibrasi pada data latih HF (593 pasangan negatif dan 799 positif dengan
 # minimal 10 statement, termasuk augmentasi serangan): tuduhan palsu 1,2%
 # (seluruhnya solusi independen algoritma klasik yang strukturnya konvergen),
@@ -109,7 +106,7 @@ ESCALATION_MIN_STATEMENTS = 10      # kedua file minimal 10 statement non-import
 
 
 def structural_escalation(svm_label, line_lcs, coverage_a, coverage_b, statements_a, statements_b):
-    """Kembalikan (label_akhir, catatan). Tidak pernah menurunkan label SVM."""
+    # Kembalikan (label_akhir, catatan). Tidak pernah menurunkan label SVM.
     svm_label = validate_label(svm_label)
     if svm_label != NOT_SIMILAR:
         return svm_label, None
@@ -135,7 +132,7 @@ LITERAL_MIN_BATCH = 4
 
 
 def literal_escalation(svm_label, shared_count, shared_jaccard, line_lcs, batch_size, examples=()):
-    """Naikkan Tidak Mirip -> Mirip bila banyak literal khas hanya dipakai pasangan ini."""
+    # Naikkan Tidak Mirip -> Mirip bila banyak literal khas hanya dipakai pasangan ini.
     svm_label = validate_label(svm_label)
     if svm_label != NOT_SIMILAR or batch_size < LITERAL_MIN_BATCH:
         return svm_label, None
@@ -161,6 +158,7 @@ CLONE_MIN_RATIO = 0.99
 CLONE_MIN_TOKENS = 100
 
 
+# Mengubah kode menjadi deretan token, dengan nama, teks, dan angka diganti penanda umum
 def _clone_tokens(source):
     import io
     import keyword
@@ -187,7 +185,7 @@ def _clone_tokens(source):
 
 
 def clone_token_ratio(source_a, source_b):
-    """Kesamaan urutan token setelah identifier/string/angka diabstraksi (0..1), plus panjang minimum."""
+    # Kesamaan urutan token setelah identifier/string/angka diabstraksi (0..1), plus panjang minimum.
     from difflib import SequenceMatcher
 
     a, b = _clone_tokens(source_a), _clone_tokens(source_b)
@@ -197,7 +195,7 @@ def clone_token_ratio(source_a, source_b):
 
 
 def clone_escalation(label, source_a, source_b):
-    """Naikkan Mirip -> Sangat Mirip bila kedua file klon tipe 1/2. Tidak pernah menurunkan label."""
+    # Naikkan Mirip -> Sangat Mirip bila kedua file klon tipe 1/2. Tidak pernah menurunkan label.
     label = validate_label(label)
     if label != SIMILAR:
         return label, None

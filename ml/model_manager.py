@@ -1,4 +1,4 @@
-"""Version-checked loading and saving for trusted local model artifacts."""
+# Version-checked loading and saving for trusted local model artifacts.
 from __future__ import annotations
 
 from pathlib import Path
@@ -10,17 +10,18 @@ from ml.preprocessing import PREPROCESS_VERSION
 EXPECTED_PREPROCESS_VERSION = PREPROCESS_VERSION
 
 
-# ---------------------------------------------------------------------------
 # Artifact: classifier SVM + parameter whitening CodeBERT
-# ---------------------------------------------------------------------------
 ARTIFACT_VERSION = 1
+# Nama file model yang dipakai aplikasi
 MODEL_FILENAME = "codebert_svm.joblib"
 
 
+# Lokasi bawaan model: data/models/codebert_svm.joblib
 def default_model_path():
     return Path(__file__).resolve().parents[1] / "data" / "models" / MODEL_FILENAME
 
 
+# Menyimpan SVM, parameter whitening, dan metadata ke satu file joblib
 def save_artifact(path, estimator, whitener, metadata, overwrite=False):
     from ml.feature_engineering import FEATURE_NAMES, FEATURE_VERSION
 
@@ -51,8 +52,8 @@ def save_artifact(path, estimator, whitener, metadata, overwrite=False):
     return target
 
 
+# Memuat model dan memastikan versinya cocok dengan kode saat ini
 def load_artifact(path=None):
-    """Muat dan validasi artifact model. Kembalikan (estimator, whitener, metadata)."""
     from ml.codebert_encoder import ENCODER_VERSION, MODEL_NAME
     from ml.feature_engineering import FEATURE_NAMES, FEATURE_VERSION
     from ml.semantic_space import EmbeddingWhitener

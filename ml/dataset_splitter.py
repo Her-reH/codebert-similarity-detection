@@ -1,10 +1,11 @@
-"""Reproducible pair-level splitting that keeps assignment/source groups intact."""
+# Reproducible pair-level splitting that keeps assignment/source groups intact.
 from __future__ import annotations
 
 import numpy as np
 from sklearn.model_selection import GroupShuffleSplit
 
 
+# Membagi data 70/15/15 per grup soal, sehingga satu soal tidak muncul di dua bagian
 def group_aware_split(labels, groups, seed=42, attempts=300):
     labels = np.asarray(labels, dtype=int)
     groups = np.asarray(groups, dtype=object)

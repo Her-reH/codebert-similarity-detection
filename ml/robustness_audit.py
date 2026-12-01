@@ -1,22 +1,4 @@
-"""Audit ketahanan deteksi terhadap teknik penyamaran plagiarisme dan tuduhan palsu.
-
-Jalankan di komputer yang memiliki CodeBERT:
-
-    python -m ml.robustness_audit                      # basis = 6 solusi independen di uji1
-    python -m ml.robustness_audit --bases folder_lain/*.py --seeds 5
-
-Skenario:
-  A. Serangan penyamaran (harus TERDETEKSI, label >= Mirip): file dasar dibandingkan
-     dengan versi yang disamarkan (format, ganti nama, komentar, ubah urutan,
-     restrukturisasi, kode mati, ubah pesan print, sisip print, gabungan berat).
-  B. Salin sebagian: separuh awal dari file A + separuh akhir dari file B.
-  C. Solusi independen (harus TIDAK MIRIP).
-  D. Template dosen: semua mahasiswa memakai kerangka yang sama lalu menulis sisanya
-     sendiri. Diuji tanpa dan dengan template; dengan template harus TIDAK MIRIP.
-
-Output: reports/ml/robustness/robustness.md dan robustness.json, plus contoh file
-serangan di reports/ml/robustness/samples/.
-"""
+# Audit ketahanan deteksi terhadap teknik penyamaran plagiarisme dan tuduhan palsu.
 from __future__ import annotations
 
 import argparse
@@ -30,8 +12,10 @@ from pathlib import Path
 from ml.labels import LABEL_NAMES
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+# File dasar yang dipakai untuk membuat variasi penyamaran
 DEFAULT_BASES = ["mhs_01.py", "mhs_03.py", "mhs_04.py", "mhs_05.py", "mhs_06.py", "mhs_07.py"]
 
+# Daftar teknik penyamaran yang diuji
 ATTACKS = [
     # nama, transformasi, kelas yang diharapkan (None = cukup terdeteksi >= Mirip)
     ("L1 format", ("format",), 2),
@@ -48,7 +32,7 @@ ATTACKS = [
 
 
 def _split_statements(source):
-    """Pisahkan source menjadi daftar teks statement top-level (dengan baris aslinya)."""
+    # Pisahkan source menjadi daftar teks statement top-level (dengan baris aslinya).
     tree = ast.parse(source)
     lines = source.splitlines(keepends=True)
     blocks = []
@@ -62,8 +46,8 @@ def _is_import(node):
     return isinstance(node, (ast.Import, ast.ImportFrom))
 
 
+# Simulasi salin sebagian: separuh awal file A digabung separuh akhir file B
 def partial_copy(source_a, source_b, fraction=0.5):
-    """Separuh awal statement A + separuh akhir statement B (salin sebagian)."""
     a, b = _split_statements(source_a), _split_statements(source_b)
     cut_a, cut_b = int(len(a) * fraction), int(len(b) * fraction)
     imports_b = [text for node, text in b[cut_b:] if _is_import(node)]
@@ -71,8 +55,8 @@ def partial_copy(source_a, source_b, fraction=0.5):
     return "\n".join(body) + "\n"
 
 
+# Simulasi tugas dengan kode template dari dosen
 def template_scenario(sources, fraction=0.35):
-    """Template = import + awal file pertama; mahasiswa = template + sisa solusinya sendiri."""
     first = _split_statements(sources[0])
     cut = max(1, int(len(first) * fraction))
     template = "\n".join(text for _node, text in first[:cut]) + "\n"
@@ -85,8 +69,8 @@ def template_scenario(sources, fraction=0.35):
     return template, students
 
 
+# Menganalisis pasangan dalam konteks satu kelas, sama seperti di aplikasi
 def _class_detail(detector, batch, index_a, extra=None, index_b=None, template=None):
-    """Analisis seperti di aplikasi: dalam konteks satu kelas (kode umum & template)."""
     from ml.linecover import common_evidence_signatures
     from ml.submission_guard import check_source, template_signatures
 
@@ -101,6 +85,7 @@ def _class_detail(detector, batch, index_a, extra=None, index_b=None, template=N
                            class_sources=files)
 
 
+# Menjalankan seluruh skenario audit dan menyimpan laporannya
 def run(bases, seeds=3, detector=None, output_dir=None, model_path=None):
     from scripts.generate_benchmark import make_variant
     from ml.preprocessing import read_source
@@ -198,6 +183,7 @@ def _markdown(summary, rows):
     return "\n".join(lines) + "\n"
 
 
+# Membaca argumen terminal untuk menjalankan audit
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Audit ketahanan deteksi plagiarisme.")
     parser.add_argument("--bases", nargs="*", default=None, help="Solusi independen (minimal 3 file)")

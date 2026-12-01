@@ -80,6 +80,7 @@ def format_deadline(deadline):
     return format_deadline_text(deadline)
 
 
+# Label yang otomatis memotong teks panjang dengan tanda elipsis
 class ElidedLabel(QLabel):
     def __init__(self, text):
         super().__init__(text)
@@ -101,6 +102,7 @@ class ElidedLabel(QLabel):
         painter.drawText(self.rect(), self.alignment(), elided)
 
 
+# Halaman dosen untuk mengelola tugas per mata kuliah
 class AssignmentsPage(QWidget):
     detail_requested = Signal(object, str)
 
@@ -668,6 +670,7 @@ class AssignmentsPage(QWidget):
             }
         """.replace("DROPDOWN_PATH", dropdown_path)
 
+    # Mengisi pilihan mata kuliah yang diampu dosen
     def load_courses(self):
         lecturer = self.repository.find_lecturer_by_user(self.user["id"])
 
@@ -708,6 +711,7 @@ class AssignmentsPage(QWidget):
         self.current_page = 1
         self.load_assignments()
 
+    # Mengambil tugas dari mata kuliah yang dipilih
     def load_assignments(self, page=None):
         course = self.selected_course()
 
@@ -804,6 +808,7 @@ class AssignmentsPage(QWidget):
         self.current_page = page
         self.render_page()
 
+    # Membuka form tugas; form muncul lagi bila konfirmasi dibatalkan, isian tetap tersimpan
     def open_form(self, assignment=None):
         course = self.selected_course()
         values = None
@@ -831,6 +836,7 @@ class AssignmentsPage(QWidget):
             if confirmed:
                 return values
 
+    # Menambah tugas baru
     def add_assignment(self):
         course = self.selected_course()
 
@@ -850,6 +856,7 @@ class AssignmentsPage(QWidget):
 
         notify_assignment_added(self, title)
 
+    # Mengubah tugas
     def edit_assignment(self, assignment):
         course = self.selected_course()
 
@@ -871,6 +878,7 @@ class AssignmentsPage(QWidget):
 
         notify_assignment_updated(self, title)
 
+    # Menghapus tugas setelah konfirmasi
     def delete_assignment(self, assignment):
         course = self.selected_course()
 
@@ -886,6 +894,7 @@ class AssignmentsPage(QWidget):
 
         notify_assignment_deleted(self, assignment["title"])
 
+    # Membuka detail pengumpulan tugas
     def view_assignment(self, assignment):
         course = self.selected_course()
         self.detail_requested.emit(dict(assignment), course["name"] if course else "-")

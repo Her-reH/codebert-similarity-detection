@@ -1,17 +1,4 @@
-"""Benchmark folder tugas (mis. uji1) dengan ground truth dari labels.csv.
-
-Format labels.csv (UTF-8, header wajib):
-
-    file_a,file_b,label
-    mhs_01.py,mhs_02.py,2
-    mhs_03.py,mhs_04.py,1
-
-Label boleh angka (0/1/2) atau nama ("Tidak Mirip", "Mirip", "Sangat Mirip").
-Urutan file_a/file_b tidak berpengaruh. Pasangan yang TIDAK tercantum dianggap
-0 (Tidak Mirip) dan jumlahnya dilaporkan; gunakan strict=True bila setiap
-pasangan wajib diberi label eksplisit. Untuk 30 file (435 pasangan) cukup
-cantumkan pasangan positif, asalkan pasangan lain memang sudah diperiksa.
-"""
+# Benchmark folder tugas (mis. uji1) dengan ground truth dari labels.csv.
 from __future__ import annotations
 
 import csv
@@ -24,6 +11,7 @@ SUPPORTED_SUFFIXES = {".py", ".ipynb"}
 _NAME_TO_LABEL = {name.lower(): label for label, name in LABEL_NAMES.items()}
 
 
+# Label boleh berupa angka 0/1/2 atau nama kategori
 def _parse_label(value, row_number) -> int:
     text = str(value).strip()
     if text in {"0", "1", "2"}:
@@ -33,6 +21,7 @@ def _parse_label(value, row_number) -> int:
     raise ValueError(f"Label tidak valid pada baris {row_number}: {value!r}")
 
 
+# Daftar file .py dan .ipynb di folder uji
 def list_sources(folder) -> list[Path]:
     folder = Path(folder)
     files = sorted(
@@ -44,8 +33,8 @@ def list_sources(folder) -> list[Path]:
     return files
 
 
+# Membaca labels.csv; pasangan yang tidak tercantum dianggap Tidak Mirip
 def load_pair_labels(labels_csv, file_names, strict=False):
-    """Kembalikan (dict pasangan->label, jumlah pasangan default 0)."""
     names = set(file_names)
     labels: dict[frozenset, int] = {}
     with Path(labels_csv).open("r", encoding="utf-8-sig", newline="") as handle:

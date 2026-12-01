@@ -16,6 +16,7 @@ from config.settings import (
 class EmailService:
     TIMEOUT_SECONDS = 15
 
+    # Mengirim email berisi link pemulihan password lewat SMTP
     def send_reset_link_email(self, recipient, link, minutes):
         if not SMTP_HOST:
             return False, "SMTP belum dikonfigurasi."
@@ -68,6 +69,7 @@ Apabila Anda tidak meminta pemulihan password, abaikan email ini.
     def _log(self, error):
         print(f"[EmailService] {type(error).__name__}: {error}", file=sys.stderr)
 
+    # Port 465 memakai SSL langsung, port lain memakai STARTTLS
     def _connect(self):
         context = ssl.create_default_context()
 

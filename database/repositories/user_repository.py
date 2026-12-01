@@ -2,6 +2,7 @@ from database.connection import get_connection
 
 
 class UserRepository:
+    # Mengambil data akun berdasarkan login id, beserta NIM dan nama bila mahasiswa
     def find_by_login_id(self, login_id):
         connection = get_connection()
 
@@ -32,6 +33,7 @@ class UserRepository:
 
         return user
 
+    # Menyimpan jumlah percobaan login yang gagal
     def update_failed_attempts(self, user_id, attempts):
         connection = get_connection()
 
@@ -48,6 +50,7 @@ class UserRepository:
         connection.commit()
         connection.close()
 
+    # Mengosongkan hitungan gagal dan status blokir setelah login berhasil
     def reset_failed_attempts(self, user_id):
         connection = get_connection()
 
@@ -65,6 +68,7 @@ class UserRepository:
         connection.commit()
         connection.close()
 
+    # Memblokir akun sampai waktu tertentu setelah 5 kali gagal login
     def block_user(self, user_id, blocked_until):
         connection = get_connection()
 
@@ -82,6 +86,7 @@ class UserRepository:
         connection.commit()
         connection.close()
 
+    # Mengganti password dan menandai bahwa akun sudah tidak login pertama kali
     def update_password(self, user_id, password_hash):
         connection = get_connection()
 

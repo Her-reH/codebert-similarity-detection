@@ -1,4 +1,4 @@
-"""Multiclass evaluation utilities for model and baseline comparison."""
+# Multiclass evaluation utilities for model and baseline comparison.
 from __future__ import annotations
 
 from sklearn.metrics import (accuracy_score, classification_report,
@@ -8,6 +8,7 @@ from sklearn.metrics import (accuracy_score, classification_report,
 from ml.labels import LABEL_NAMES
 
 
+# Menghitung accuracy, precision, recall, F1 (macro dan weighted), dan confusion matrix untuk 3 kelas
 def evaluate_predictions(y_true, y_pred):
     labels = [0, 1, 2]
     return {

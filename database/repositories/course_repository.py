@@ -2,6 +2,7 @@ from database.connection import get_connection
 
 
 class CourseRepository:
+    # Daftar mata kuliah di satu kampus beserta dosen pengampunya
     def find_by_campus(self, campus_id):
         connection = get_connection()
 
@@ -33,6 +34,7 @@ class CourseRepository:
 
         return rows
 
+    # Id dosen yang mengampu satu mata kuliah
     def find_lecturer_ids(self, course_id):
         connection = get_connection()
 
@@ -50,8 +52,8 @@ class CourseRepository:
 
         return [row["lecturer_id"] for row in rows]
 
+    # Dosen aktif di kampus, ditambah dosen nonaktif yang masih tercatat sebagai pengampu
     def find_lecturers_by_campus(self, campus_id, current_lecturer_ids=()):
-        """Dosen aktif di kampus admin, ditambah dosen pengampu lama yang sudah nonaktif."""
         current_ids = list(current_lecturer_ids or [])
         marks = ", ".join("?" for _ in current_ids) or "NULL"
         connection = get_connection()
@@ -80,6 +82,7 @@ class CourseRepository:
 
         return rows
 
+    # Mengecek nama mata kuliah ganda dalam satu kampus
     def name_exists(self, campus_id, name, exclude_course_id=None):
         connection = get_connection()
 
@@ -99,6 +102,7 @@ class CourseRepository:
 
         return row is not None
 
+    # Mengganti daftar dosen pengampu satu mata kuliah (dihapus lalu diisi ulang)
     @staticmethod
     def _save_lecturers(connection, course_id, lecturer_ids):
         connection.execute(
@@ -113,6 +117,7 @@ class CourseRepository:
             [(course_id, lecturer_id) for lecturer_id in dict.fromkeys(lecturer_ids)],
         )
 
+    # Menambah mata kuliah beserta dosen pengampunya dalam satu transaksi
     def create(self, campus_id, lecturer_ids, name):
         connection = get_connection()
 
@@ -136,6 +141,7 @@ class CourseRepository:
         finally:
             connection.close()
 
+    # Mengubah nama mata kuliah dan dosen pengampunya
     def update(self, course_id, campus_id, lecturer_ids, name):
         connection = get_connection()
 
@@ -161,6 +167,7 @@ class CourseRepository:
         finally:
             connection.close()
 
+    # Menghapus mata kuliah
     def delete(self, course_id, campus_id):
         connection = get_connection()
 

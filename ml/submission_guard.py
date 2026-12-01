@@ -1,24 +1,16 @@
-"""Penjaga input kiriman mahasiswa dan dukungan kode template dosen.
-
-Tujuan: satu kiriman bermasalah tidak boleh menggagalkan deteksi satu kelas,
-dan kode yang memang diberikan dosen tidak boleh menjadi bukti plagiarisme.
-
-* ``check_source``   : normalisasi + validasi; kiriman ditolak dengan alasan jelas
-                       (kosong, tanpa kode, biner, terlalu besar) atau ditandai
-                       "pendek" (kesimpulan kemiripan perlu hati-hati).
-* ``template_signatures`` / ``strip_template`` : statement yang identik (setelah
-  normalisasi identifier) dengan kode template dosen dihapus sebelum embedding
-  dan fitur dihitung, sehingga kerangka bersama tidak menaikkan kemiripan.
-"""
+# Penjaga input kiriman mahasiswa dan dukungan kode template dosen.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+# Batas ukuran file; file yang lebih besar ditolak dan perlu diperiksa manual
 MAX_CHARS = 300_000        # ~6.000 baris kode normal; lebih besar ditinjau manual
 MAX_LINES = 8_000
+# File dengan statement kurang dari 5 ditandai pendek
 MIN_STATEMENTS = 5         # di bawah ini kemiripan tidak dapat disimpulkan dengan aman
 MAX_CONTROL_RATIO = 0.005  # proporsi karakter kontrol yang masih dianggap teks
 
+# Alasan penolakan kiriman yang ditampilkan ke dosen
 REASONS = {
     "kosong": "File kosong atau hanya berisi spasi.",
     "tanpa_kode": "File tidak berisi kode (hanya komentar/docstring).",
@@ -30,7 +22,7 @@ REASONS = {
 
 
 class SubmissionIssue(ValueError):
-    """Kiriman tidak dapat dinilai; ``code`` adalah kunci di REASONS."""
+    # Kiriman tidak dapat dinilai; ``code`` adalah kunci di REASONS.
 
     def __init__(self, code, detail=None):
         self.code = code
@@ -38,6 +30,7 @@ class SubmissionIssue(ValueError):
         super().__init__(f"{message} {detail}".strip() if detail else message)
 
 
+# Hasil validasi satu kiriman: teks asli untuk tampilan dan teks analisis untuk model
 @dataclass
 class CheckedSource:
     text: str                      # source ternormalisasi (dipakai untuk bukti/tampilan)
@@ -50,6 +43,7 @@ class CheckedSource:
     whole_class: bool = False
 
 
+# Menyeragamkan teks: buang BOM dan samakan karakter baris baru
 def normalize_source(text) -> str:
     if text is None:
         raise SubmissionIssue("kosong")
@@ -61,8 +55,8 @@ def normalize_source(text) -> str:
     return text.replace("\r\n", "\n").replace("\r", "\n")
 
 
+# Membaca isi file dengan beberapa encoding; file berisi byte nol dianggap biner
 def decode_bytes(raw: bytes) -> str:
-    """UTF-8 dulu; jika gagal, cp1252 lalu latin-1 (selalu berhasil)."""
     if b"\x00" in raw[:8192]:
         raise SubmissionIssue("biner")
     for encoding in ("utf-8-sig", "cp1252"):
@@ -81,10 +75,8 @@ def _control_ratio(text: str) -> float:
     return bad / len(sample)
 
 
-# ---------------------------------------------------------------------------
-# Template dosen
-# ---------------------------------------------------------------------------
 
+# Membuat daftar statement dari kode template dosen
 def template_signatures(template_sources) -> frozenset:
     from ml.linecover import evidence_statements
 
@@ -113,8 +105,8 @@ def _matches_template(item, signatures) -> bool:
     return item.signature in signatures or (RAW_PREFIX + "\x1f".join(item.raw)) in signatures
 
 
+# Menghapus baris yang sama dengan template dosen sebelum dianalisis
 def strip_template(source: str, signatures) -> tuple[str, int]:
-    """Hapus baris statement yang cocok dengan template. Kembalikan (teks, jumlah baris)."""
     if not signatures:
         return source, 0
     from ml.linecover import evidence_statements
@@ -139,10 +131,8 @@ def strip_template(source: str, signatures) -> tuple[str, int]:
     return "\n".join(kept), len(drop)
 
 
-# ---------------------------------------------------------------------------
-# Validasi utama
-# ---------------------------------------------------------------------------
 
+# Validasi kiriman: tidak kosong, bukan biner, tidak terlalu besar, dan berisi kode
 def check_source(text, template_sigs=None) -> CheckedSource:
     from ml.linecover import evidence_statements
 
@@ -175,9 +165,7 @@ def check_source(text, template_sigs=None) -> CheckedSource:
     return CheckedSource(text, analysis_text, len(body), short, removed, notes)
 
 
-# ---------------------------------------------------------------------------
-# Kode umum kelas (seperti MOSS: abaikan kode yang dipakai mayoritas kiriman)
-# ---------------------------------------------------------------------------
+# Penyaringan kode umum kelas baru dipakai bila ada minimal 4 kiriman
 MIN_BATCH_FOR_CORPUS_FILTER = 4
 WHOLE_CLASS_NOTE = (
     "Hampir seluruh kode file ini sama dengan mayoritas kelas; analisis memakai "
@@ -185,8 +173,8 @@ WHOLE_CLASS_NOTE = (
 )
 
 
+# Mengeluarkan baris yang dipakai mayoritas kelas dari teks analisis
 def apply_corpus_filter(checked: CheckedSource, common_signatures, batch_size: int) -> CheckedSource:
-    """Keluarkan statement yang umum di kelas dari teks analisis model."""
     if batch_size < MIN_BATCH_FOR_CORPUS_FILTER or not common_signatures:
         return checked
     from ml.linecover import evidence_statements

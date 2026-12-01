@@ -1,26 +1,4 @@
-"""Training model CodeBERT + SVM dengan 12 fitur pasangan.
-
-Data latih: dataset HuggingFace (HF) + dataset LLM. Keduanya dipakai secara default.
-
-Alur (semua acak dikunci seed 42):
-  1. Muat pasangan berlabel HF dan LLM, turunkan 3 kelas (hf_levels), split group-aware
-     70/15/15 sehingga satu assignment tidak muncul di dua split.
-  2. Embedding CodeBERT per file (cache dipakai ulang).
-  3. Tahap seleksi: whitening di-fit HANYA dari file train, GridSearchCV
-     (GroupKFold=3) pada train, evaluasi validation.
-  4. Tahap final: whitening di-fit ulang dari file train+validation, model
-     dilatih ulang dengan hyperparameter terbaik, dievaluasi SEKALI pada test.
-  4b. Pasangan negatif lintas soal (dua file dari soal berbeda, label Tidak Mirip)
-     ditambahkan ke train dan validation dari file split masing-masing. Test asli
-     tidak diubah; negatif lintas soal dari file test dievaluasi terpisah.
-  5. Opsional: benchmark folder tugas (mis. uji1) dengan labels.csv. Benchmark
-     tidak dipakai untuk memilih model atau hyperparameter.
-
-Contoh:
-    python -m ml.train_svm --overwrite                       # HF + LLM (model produksi)
-    python -m ml.train_svm --hanya-hf --model-path data/models/codebert_svm_hf_saja.joblib
-    python -m ml.train_svm --benchmark uji1 --overwrite      # sekaligus uji folder uji1
-"""
+# Training model CodeBERT + SVM dengan 12 fitur pasangan.
 from __future__ import annotations
 
 import argparse
@@ -56,8 +34,10 @@ from ml.pair_groups import _pair_group_roots
 from ml.preprocessing import PREPROCESS_VERSION, read_source
 from ml.semantic_space import DEFAULT_COMPONENTS, WHITENING_VERSION, EmbeddingWhitener
 
+# Seed acak tetap agar hasil pelatihan bisa diulang
 SEED = 42
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+# Lokasi dataset HuggingFace dan dataset LLM
 DEFAULT_PAIRS = PROJECT_ROOT / "data/dataset/Machine_Learning/huggingface/pasangan_detail.csv"
 DEFAULT_SOURCE_ROOT = PROJECT_ROOT / "data/dataset/Machine_Learning/huggingface"
 DEFAULT_REPORT_DIR = PROJECT_ROOT / "reports/ml/training"
@@ -67,12 +47,13 @@ LLM_ROOT = PROJECT_ROOT / "data/dataset/Machine_Learning/LLM"
 LLM_PREFIX = "kampus::"
 
 
+# SVM selalu didahului scaler agar skala setiap fitur setara
 def _scaled(model):
     return Pipeline([("scaler", StandardScaler()), ("model", model)])
 
 
+# Daftar kandidat parameter yang dicoba GridSearchCV
 def model_specs():
-    """(nama, estimator, grid). Hanya SVM; pembanding string matching ada di string_matching.py."""
     svm_grid = {
         "scaler": [StandardScaler(), RobustScaler()],
         "model__C": [0.1, 1.0, 10.0, 100.0],
@@ -82,6 +63,7 @@ def model_specs():
     return [("SVM", svm(), svm_grid)]
 
 
+# Menyusun matriks fitur: cosine setelah whitening + 11 fitur pendukung
 def _features(rows_or_pairs, embeddings, scalars, whitener):
     output = []
     for (key_a, key_b), scalar in zip(rows_or_pairs, scalars):
@@ -90,6 +72,7 @@ def _features(rows_or_pairs, embeddings, scalars, whitener):
     return np.asarray(output, dtype=np.float32)
 
 
+# Menghitung parameter whitening dari daftar file yang diberikan
 def _fit_whitener(file_keys, embeddings, components):
     keys = sorted(set(file_keys))
     return EmbeddingWhitener().fit(np.stack([embeddings[key] for key in keys]), components)
@@ -109,12 +92,8 @@ def _metric_row(args):
     return [values[n] for n in PAIR_FEATURE_NAMES]
 
 
+# Menghitung 11 fitur pendukung untuk semua pasangan, memakai cache dan proses paralel
 def _pair_scalars(pairs, sources, cache_file=None, workers=None):
-    """Hitung metrik leksikal/baris dengan cache disk + paralel + progress.
-
-    Cache dikunci oleh hash isi kedua file dan versi fitur, jadi training ulang
-    hanya menghitung pasangan yang benar-benar baru/berubah.
-    """
     import hashlib
     import os
     import time
@@ -174,6 +153,7 @@ def _pair_scalars(pairs, sources, cache_file=None, workers=None):
     return [list(cache[k]) for k in keys]
 
 
+# Memuat folder uji berlabel (labels.csv) sebagai benchmark tambahan
 def load_benchmark(folder, labels_csv, encoder, strict=False):
     from ml.benchmark import list_sources, load_pair_labels
 
@@ -188,8 +168,8 @@ def load_benchmark(folder, labels_csv, encoder, strict=False):
             "defaulted_pairs": defaulted, "folder": str(folder), "labels_csv": str(labels_csv)}
 
 
+# Membaca satu dataset pasangan berlabel beserta grup soalnya
 def _load_dataset(pairs_csv, derive, prefix=""):
-    """Baca satu dataset pasangan; kunci file dan grup diberi awalan agar tidak bentrok."""
     rows, derivation = derive(load_pair_rows(pairs_csv))
     roots = _pair_group_roots([
         {"File_1": r["file_1"], "File_2": r["file_2"], "Group": r["group"]} for r in rows
@@ -201,11 +181,11 @@ def _load_dataset(pairs_csv, derive, prefix=""):
     return rows, groups, derivation
 
 
+# Fungsi utama pelatihan model
 def train(pairs_csv=DEFAULT_PAIRS, source_root=DEFAULT_SOURCE_ROOT, model_path=None,
           report_dir=DEFAULT_REPORT_DIR, cache_dir=None, components=DEFAULT_COMPONENTS,
           benchmark=None, benchmark_labels=None, overwrite=False, label_strategy=LABEL_STRATEGY,
           llm_root: Path | str | None = LLM_ROOT, include_hf=True, cross_ratio=DEFAULT_RATIO):
-    """llm_root: folder dataset LLM (berisi pasangan_detail.csv); None = tidak dipakai."""
     warnings.filterwarnings("ignore", category=UserWarning)
     derive = derive_training_rows_copy_extent if label_strategy == LABEL_STRATEGY_COPY_EXTENT else derive_training_rows
     rows, group_list, derivation = [], [], {}
@@ -224,11 +204,13 @@ def train(pairs_csv=DEFAULT_PAIRS, source_root=DEFAULT_SOURCE_ROOT, model_path=N
     groups = np.asarray(group_list, dtype=object)
     y = np.asarray([int(r["label"]) for r in rows], dtype=int)
     dataset_of = np.asarray([r["dataset"] for r in rows], dtype=object)
+    # Langkah 2: membagi data per soal (group-aware) agar satu soal tidak muncul di dua bagian
     train_idx, val_idx, test_idx = group_aware_split(y, groups, seed=SEED)
     pairs = [(r["file_1"], r["file_2"]) for r in rows]
     group_list = list(groups)
     y_list, dataset_list = y.tolist(), dataset_of.tolist()
     added = {"train": [], "validation": [], "test": []}
+    # Langkah 3: menambah pasangan negatif lintas soal (dua kode dari soal berbeda, label Tidak Mirip)
     if cross_ratio > 0:
         known = list(pairs)
         for salt, (name, idx) in enumerate((("train", train_idx), ("validation", val_idx), ("test", test_idx)), 1):
@@ -271,8 +253,10 @@ def train(pairs_csv=DEFAULT_PAIRS, source_root=DEFAULT_SOURCE_ROOT, model_path=N
     scalars = _pair_scalars(pairs, sources, PROJECT_ROOT / "data/cache/pair_metrics.joblib")
     print("Fitur leksikal/baris selesai dihitung.")
 
+    # Whitening untuk tahap seleksi parameter hanya dari file data latih
     whitener_select = _fit_whitener(_files_of(train_idx, pairs), embeddings, components)
     final_fit_idx = np.concatenate((train_idx, val_idx))
+    # Whitening untuk model final dari file data latih + validasi (data uji tidak dipakai)
     whitener_final = _fit_whitener(_files_of(final_fit_idx, pairs), embeddings, components)
     test_files = set(_files_of(test_idx, pairs))
     if test_files & set(_files_of(final_fit_idx, pairs)):
@@ -287,14 +271,17 @@ def train(pairs_csv=DEFAULT_PAIRS, source_root=DEFAULT_SOURCE_ROOT, model_path=N
     results, production = [], None
     for name, estimator, grid in model_specs():
         X_select = _features(pairs, embeddings, scalars, whitener_select)
+        # Langkah 6: GridSearchCV dengan GroupKFold 3 lipatan, dinilai dengan F1-macro
         search = GridSearchCV(estimator, grid, scoring="f1_macro", cv=GroupKFold(n_splits=3),
                               n_jobs=1, refit=True)
         search.fit(X_select[train_idx], y[train_idx], groups=groups[train_idx])
         validation = evaluate_predictions(y[val_idx], search.best_estimator_.predict(X_select[val_idx]))
 
         X_final = _features(pairs, embeddings, scalars, whitener_final)
+        # Langkah 7: model final dilatih ulang dengan parameter terbaik pada data latih + validasi
         final = clone(search.best_estimator_)
         final.fit(X_final[final_fit_idx], y[final_fit_idx])
+        # Evaluasi akhir pada data uji yang dipisahkan sejak awal
         test_pred = final.predict(X_final[test_idx])
         test = evaluate_predictions(y[test_idx], test_pred)
         test_by_dataset = {}
@@ -390,6 +377,7 @@ def train(pairs_csv=DEFAULT_PAIRS, source_root=DEFAULT_SOURCE_ROOT, model_path=N
     return payload
 
 
+# Membuat tabel ringkasan hasil dalam format Markdown
 def _markdown(results, bench):
     header = "| Model | CV F1-macro | Val F1-macro | Test akurasi | Test F1-macro |"
     line = "|---|---|---|---|---|"
@@ -413,6 +401,7 @@ def _markdown(results, bench):
     return "\n".join(rows) + "\n"
 
 
+# Membaca argumen terminal, contoh: python -m ml.train_svm --overwrite
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Latih model CodeBERT + SVM.")
     parser.add_argument("--pairs", default=str(DEFAULT_PAIRS))

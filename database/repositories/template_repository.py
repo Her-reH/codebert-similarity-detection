@@ -1,8 +1,4 @@
-"""Penyimpanan kode template/starter dosen per tugas (tanpa migrasi database).
-
-File disimpan di data/templates/assignment_<id>/<nama file>. Satu tugas boleh
-memiliki beberapa file template (mis. kerangka .py dan notebook).
-"""
+# Penyimpanan kode template/starter dosen per tugas (tanpa migrasi database).
 import shutil
 from pathlib import Path
 
@@ -16,15 +12,18 @@ class TemplateRepository:
     def __init__(self, storage_dir=None):
         self.storage_dir = Path(storage_dir) if storage_dir else TEMPLATE_DIR
 
+    # Folder template untuk satu tugas
     def folder(self, assignment_id):
         return self.storage_dir / f"assignment_{int(assignment_id)}"
 
+    # Daftar file template yang tersimpan untuk satu tugas
     def list_files(self, assignment_id):
         folder = self.folder(assignment_id)
         if not folder.is_dir():
             return []
         return sorted(p for p in folder.iterdir() if p.is_file() and p.suffix.lower() in ALLOWED_EXTENSIONS)
 
+    # Menyimpan file template dari dosen setelah dicek tidak kosong atau rusak
     def add(self, assignment_id, source_path):
         from ml.preprocessing import read_source
         from ml.submission_guard import check_source
@@ -39,11 +38,13 @@ class TemplateRepository:
         shutil.copyfile(source_path, target)
         return target
 
+    # Menghapus semua template satu tugas
     def clear(self, assignment_id):
         folder = self.folder(assignment_id)
         if folder.is_dir():
             shutil.rmtree(folder)
 
+    # Membaca isi semua template untuk dipakai saat deteksi
     def read_sources(self, assignment_id):
         from ml.preprocessing import read_source
 

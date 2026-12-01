@@ -1,6 +1,7 @@
 from database.connection import get_connection
 from services.password_service import PasswordService
 
+# Data contoh (dummy) untuk mengisi database awal
 CAMPUSES = ["Ancol", "Serpong"]
 
 
@@ -62,6 +63,7 @@ COURSES = [
 ]
 
 
+# Menambahkan kampus bila belum ada lalu mengambil id-nya
 def get_campus_ids(connection):
     campus_ids = {}
 
@@ -218,6 +220,7 @@ def create_courses(connection, campus_ids):
             )
 
 
+# Mengisi database dengan data contoh; password awal di-hash sebelum disimpan
 def seed_database():
     connection = get_connection()
     password_service = PasswordService()

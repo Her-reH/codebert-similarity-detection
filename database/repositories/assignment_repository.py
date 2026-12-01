@@ -13,6 +13,7 @@ class AssignmentRepository:
     def is_active(deadline):
         return deadline_is_active(deadline)
 
+    # Mengambil data dosen berdasarkan id akun
     def find_lecturer_by_user(self, user_id):
         connection = get_connection()
 
@@ -30,6 +31,7 @@ class AssignmentRepository:
 
         return row
 
+    # Mata kuliah yang diampu dosen di kampusnya
     def find_courses_by_lecturer(self, lecturer_id, campus_id):
         connection = get_connection()
 
@@ -51,6 +53,7 @@ class AssignmentRepository:
 
         return rows
 
+    # Daftar tugas dalam satu mata kuliah
     def find_by_course(self, course_id):
         connection = get_connection()
 
@@ -74,6 +77,7 @@ class AssignmentRepository:
 
         return rows
 
+    # Mengecek judul tugas ganda dalam mata kuliah yang sama
     def title_exists(self, course_id, title, exclude_assignment_id=None):
         connection = get_connection()
 
@@ -93,6 +97,7 @@ class AssignmentRepository:
 
         return row is not None
 
+    # Menambah tugas baru
     def create(self, course_id, title, description, deadline):
         connection = get_connection()
 
@@ -114,6 +119,7 @@ class AssignmentRepository:
         finally:
             connection.close()
 
+    # Mengubah data tugas
     def update(self, assignment_id, course_id, title, description, deadline):
         connection = get_connection()
 
@@ -135,6 +141,7 @@ class AssignmentRepository:
         finally:
             connection.close()
 
+    # Menghapus tugas
     def delete(self, assignment_id, course_id):
         connection = get_connection()
 

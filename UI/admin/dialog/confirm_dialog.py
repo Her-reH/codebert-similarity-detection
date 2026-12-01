@@ -4,6 +4,7 @@ from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton
 from UI.admin.dialog.base_dialog import AnimatedDialog, build_dialog_style
 
 
+# Pop-up konfirmasi dengan tombol Batal dan tombol aksi
 class ConfirmDialog(AnimatedDialog):
     def __init__(self, parent, theme):
         super().__init__(parent)

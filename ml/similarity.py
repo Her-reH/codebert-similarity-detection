@@ -1,4 +1,4 @@
-"""Safe embedding helpers and corpus-aware token similarity scoring."""
+# Safe embedding helpers and corpus-aware token similarity scoring.
 from __future__ import annotations
 
 import io
@@ -15,6 +15,7 @@ from ml.preprocessing import canonical_string
 # labeled calibration set is available.
 # Nilai Kemiripan aplikasi = persentase baris bermakna yang terdeteksi mirip (rata-rata
 # cakupan file A dan B), sama dengan baris yang disorot di halaman detail.
+# Bobot Nilai Kemiripan: hanya cakupan baris (line_coverage) yang dipakai, cosine bobotnya 0
 SCORE_WEIGHTS = {
     "codebert_cosine": 0.00,
     "token_containment": 0.00,
@@ -24,7 +25,7 @@ SCORE_WEIGHTS = {
 }
 
 
-
+# Cosine similarity biasa antara dua embedding, hasil di antara -1 dan 1
 def cosine_similarity(embedding_a, embedding_b) -> float:
     a = np.asarray(embedding_a, dtype=np.float32).reshape(-1)
     b = np.asarray(embedding_b, dtype=np.float32).reshape(-1)
@@ -41,15 +42,15 @@ def cosine_similarity(embedding_a, embedding_b) -> float:
 
 
 def cosine_display_percent(value: float) -> float:
-    """Convert positive cosine to a 0-100 display scale."""
+    # Convert positive cosine to a 0-100 display scale.
     value = float(value)
     if not np.isfinite(value):
         raise ValueError("Nilai cosine tidak valid.")
     return float(np.clip(value, 0.0, 1.0) * 100.0)
 
 
+# Mencari nama fungsi dan kelas yang dideklarasikan di dalam file
 def _local_declared_symbols(source: str) -> set[str]:
-    """Collect local function/class declarations without parsing or executing code."""
     try:
         items = list(tokenize.generate_tokens(io.StringIO(source).readline))
     except (tokenize.TokenError, IndentationError):
@@ -63,8 +64,8 @@ def _local_declared_symbols(source: str) -> set[str]:
     return names
 
 
+# Tokenisasi untuk metrik leksikal: nama variabel diganti <ID>, baris template umum bisa dikecualikan
 def _score_tokens(source: str, common_signatures=None) -> list[str]:
-    """Tokenize source, normalize identifiers, and optionally omit corpus boilerplate."""
     excluded_lines: set[int] = set()
     if common_signatures:
         # The report computes this set once from the full submission corpus.
@@ -109,6 +110,7 @@ def _score_tokens(source: str, common_signatures=None) -> list[str]:
     return result
 
 
+# Membentuk potongan 4 token berurutan (shingle)
 def _shingles(tokens: list[str], size: int = 4) -> set[tuple[str, ...]]:
     if not tokens:
         return set()
@@ -117,6 +119,7 @@ def _shingles(tokens: list[str], size: int = 4) -> set[tuple[str, ...]]:
     return {tuple(tokens[index:index + size]) for index in range(len(tokens) - size + 1)}
 
 
+# Jaccard: irisan dibagi gabungan, aman untuk himpunan kosong
 def _safe_jaccard(a: set, b: set) -> float:
     if not a and not b:
         return 1.0
@@ -125,13 +128,8 @@ def _safe_jaccard(a: set, b: set) -> float:
     return len(a & b) / len(a | b)
 
 
+# Tiga metrik leksikal: Jaccard shingle, containment, dan kesamaan urutan token
 def display_similarity_metrics(source_a: str, source_b: str, common_signatures=None) -> tuple[float, ...]:
-    """Return (shingle Jaccard, containment, sequence) using corpus-filtered tokens.
-
-    Common normalized lines are excluded only when the caller supplies the
-    signatures computed from the complete submission set. Pair-only calls do
-    not guess which lines are boilerplate.
-    """
     tokens_a = _score_tokens(source_a, common_signatures)
     tokens_b = _score_tokens(source_b, common_signatures)
     shingles_a, shingles_b = _shingles(tokens_a), _shingles(tokens_b)
@@ -145,15 +143,10 @@ def display_similarity_metrics(source_a: str, source_b: str, common_signatures=N
     return float(jaccard), float(containment), float(sequence)
 
 
+# Menghitung Nilai Kemiripan (persentase) beserta rincian setiap komponennya
 def combined_similarity_score(
     score_metrics, line_coverage_percent: float, cosine: float | None = None
 ) -> tuple[float, dict[str, object]]:
-    """Return a score from lexical and line evidence.
-
-    CodeBERT cosine remains visible in the breakdown for diagnostics, but is
-    excluded from the composite score until calibrated against labeled pairs.
-    The score is deterministic for a fixed pair and corpus context.
-    """
     if len(score_metrics) != 3:
         raise ValueError("score_metrics harus berisi tiga komponen token.")
     shingle, containment, sequence = (float(value) for value in score_metrics)
@@ -183,8 +176,8 @@ def combined_similarity_score(
     return float(np.clip(score, 0.0, 100.0)), breakdown
 
 
+# Metrik tambahan: kesamaan setelah nama diseragamkan dan kesamaan format per baris
 def transformation_metrics(source_a: str, source_b: str) -> dict[str, float]:
-    """Explain identifier-normalized similarity and formatting differences."""
     import re
     def normalized(source):
         try:

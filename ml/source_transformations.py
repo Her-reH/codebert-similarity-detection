@@ -1,4 +1,4 @@
-"""Small source variants generated with Python tokenization only."""
+# Small source variants generated with Python tokenization only.
 from __future__ import annotations
 
 import io
@@ -7,12 +7,14 @@ import tokenize
 from dataclasses import dataclass
 
 
+# Satu variasi kode beserta nama jenis perubahannya
 @dataclass(frozen=True)
 class SourceVariant:
     source: str
     changed: bool
 
 
+# Mengganti nama variabel buatan pengguna dengan nama lain (simulasi penyamaran)
 def _rename_identifiers(source: str) -> str:
     protected = {
         "np", "pd", "plt", "sns", "torch", "nn", "F", "self", "cls",

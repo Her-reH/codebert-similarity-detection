@@ -1,6 +1,7 @@
 from PySide6.QtCore import QThread, Signal
 
 
+# Thread terpisah untuk proses deteksi agar aplikasi tetap responsif
 class DetectionWorker(QThread):
     progress = Signal(int, str)
     succeeded = Signal(int)

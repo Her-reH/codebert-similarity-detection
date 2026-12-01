@@ -22,6 +22,7 @@ PRIMARY_THEME = {
 }
 
 
+# Warna dan teks pop-up untuk mengaktifkan atau menonaktifkan akun
 def get_account_status_theme(status, account_label):
     if status == "aktif":
         return {

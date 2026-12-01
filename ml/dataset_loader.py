@@ -1,4 +1,4 @@
-"""Load labeled pairs and resolve original source files without altering datasets."""
+# Load labeled pairs and resolve original source files without altering datasets.
 from __future__ import annotations
 
 import csv
@@ -6,6 +6,7 @@ import zipfile
 from pathlib import Path
 
 
+# Nama kolom yang diterima untuk file A, file B, dan label
 PAIR_COLUMNS = {
     "file_1": ("file_1", "file1", "source_a", "path_a", "file_a"),
     "file_2": ("file_2", "file2", "source_b", "path_b", "file_b"),
@@ -23,6 +24,7 @@ def _column_name(columns, aliases, required=True):
     return None
 
 
+# Membaca CSV pasangan berlabel menjadi daftar baris
 def load_pair_rows(csv_path):
     path = Path(csv_path)
     if not path.is_file():
@@ -48,6 +50,7 @@ def load_pair_rows(csv_path):
     return rows
 
 
+# Membaca isi file source code dari folder dataset atau dari file zip
 class SourceResolver:
     def __init__(self, source_root=None, source_archive=None, archive_prefix=None):
         self.source_root = Path(source_root).resolve() if source_root else None

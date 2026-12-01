@@ -1,20 +1,4 @@
-"""Statement-level lexical evidence for source-code comparison (tanpa AST).
-
-Unit bukti adalah *logical line* (satu statement Python menurut ``tokenize``),
-bukan baris fisik. Statement multi-baris seperti ``train_test_split(...)``
-atau literal dict dibandingkan sebagai satu kesatuan, lalu dipetakan kembali
-ke baris fisik aslinya untuk highlight.
-
-Penyelarasan memakai tiga tahap:
-  1. Greedy String Tiling (GST) atas signature statement ternormalisasi,
-     sehingga blok yang dipindah urutannya tetap terdeteksi.
-  2. Pencocokan satu-satu untuk statement informatif yang unik di kedua file.
-  3. Near-match pada statement sisa, memakai token mentah ATAU token
-     ternormalisasi (identifier diganti) dengan syarat literal tetap mirip.
-
-Baris yang hanya berisi tanda baca tidak pernah dihitung sebagai bukti.
-Modul ini hanya menghasilkan bukti penjelas, bukan prediksi model.
-"""
+# Statement-level lexical evidence for source-code comparison (tanpa AST).
 from __future__ import annotations
 
 import io
@@ -36,6 +20,7 @@ _IGNORED_TOKENS = {
     tokenize.DEDENT, tokenize.ENDMARKER, tokenize.ENCODING,
 }
 
+# Ambang-ambang pencocokan statement
 GST_MIN_TILE = 2               # minimal panjang tile GST (dalam statement)
 MIN_INFORMATIVE_TOKENS = 4     # syarat statement tunggal/near-match dianggap bukti
 NEAR_RAW_THRESHOLD = 0.85      # rasio token mentah
@@ -45,6 +30,7 @@ MAX_REPEAT_POSITIONS = 64      # batas posisi per signature berulang pada GST
 MAX_NEAR_CANDIDATES = 400      # batas statement sisa per sisi untuk near-match
 
 
+# Satu statement Python beserta posisi baris dan versi token mentah maupun ternormalisasi
 @dataclass(frozen=True)
 class Statement:
     start: int                      # baris fisik awal
@@ -58,12 +44,9 @@ class Statement:
     is_import: bool = False
 
 
-# ---------------------------------------------------------------------------
-# Tokenisasi dan pembentukan statement
-# ---------------------------------------------------------------------------
 
+# Menandai baris docstring agar tidak ikut dibandingkan
 def _docstring_lines(source: str, tokens) -> set[int]:
-    """Perkiraan docstring module/class/function memakai token saja."""
     lines = source.splitlines()
     first_on_line: dict[int, tokenize.TokenInfo] = {}
     for item in tokens:
@@ -102,8 +85,8 @@ def _local_declared_symbols(tokens) -> set[str]:
     return names
 
 
+# Nama variabel diganti <ID>, nama fungsi buatan sendiri diganti <LOCAL_SYMBOL>
 def _canonical_tokens(items, local_symbols) -> tuple[str, ...]:
-    """Normalisasi identifier; nama API eksternal, atribut, dan literal dipertahankan."""
     values = []
     for index, (kind, value) in enumerate(items):
         if kind == tokenize.NAME and not keyword.iskeyword(value):
@@ -145,8 +128,8 @@ def _is_semantic(kind: int, value: str) -> bool:
     return kind != tokenize.ERRORTOKEN
 
 
+# Setiap nama yang di-import dijadikan satu bukti tersendiri
 def _import_items(statement_tokens) -> list[tuple[int, str]]:
-    """Ubah ``import``/``from ... import`` menjadi satu signature per nama."""
     values = [token.string for token in statement_tokens]
     output: list[tuple[int, str]] = []
     if not values:
@@ -183,7 +166,7 @@ def _import_items(statement_tokens) -> list[tuple[int, str]]:
 
 
 def _fallback_statements(source: str) -> tuple[Statement, ...]:
-    """Fallback leksikal per baris untuk source yang tidak lengkap/tidak valid."""
+    # Fallback leksikal per baris untuk source yang tidak lengkap/tidak valid.
     pattern = re.compile(r"[A-Za-z_][A-Za-z_0-9]*|\d+(?:\.\d+)?|\"[^\"]*\"|'[^']*'|[^\s\w]")
     result = []
     for number, text in enumerate(source.splitlines(), 1):
@@ -207,9 +190,9 @@ def _fallback_statements(source: str) -> tuple[Statement, ...]:
     return tuple(result)
 
 
+# Memecah kode menjadi daftar statement bermakna
 @lru_cache(maxsize=2048)
 def _statements(source: str) -> tuple[Statement, ...]:
-    """Bentuk daftar statement bermakna. Hasil di-cache per teks source."""
     source = source.replace("\r\n", "\n").replace("\r", "\n")
     try:
         tokens = list(tokenize.generate_tokens(io.StringIO(source).readline))
@@ -278,30 +261,24 @@ def _statements(source: str) -> tuple[Statement, ...]:
 
 
 def evidence_statements(source: str) -> tuple[Statement, ...]:
-    """API publik: statement bermakna beserta rentang baris fisiknya."""
+    # API publik: statement bermakna beserta rentang baris fisiknya.
     return _statements(source)
 
 
+# Daftar (baris awal, signature) setiap statement
 def evidence_line_signatures(source: str) -> list[tuple[int, str]]:
-    """(baris awal statement, signature). Dipakai juga oleh fitur model."""
     return [(item.start, item.signature) for item in _statements(source)]
 
 
-# ---------------------------------------------------------------------------
 # Signature umum korpus (boilerplate tugas)
-# ---------------------------------------------------------------------------
 
 @lru_cache(maxsize=2048)
 def _signature_set(source: str) -> frozenset:
     return frozenset(item.signature for item in _statements(source))
 
 
+# Mencari baris yang muncul di banyak file (kode umum kelas)
 def common_evidence_signatures(sources) -> set[str]:
-    """Signature yang muncul di >= max(3, ceil(n/2)) file dianggap template tugas.
-
-    Import tidak pernah dianggap template. Hasil hanya memengaruhi highlight
-    dan skor pendukung; prediksi SVM tidak bergantung pada isi batch.
-    """
     sources = list(sources)
     if len(sources) < 3:
         return set()
@@ -315,12 +292,9 @@ def common_evidence_signatures(sources) -> set[str]:
     }
 
 
-# ---------------------------------------------------------------------------
-# Penyelarasan
-# ---------------------------------------------------------------------------
 
+# Greedy String Tiling: mencari blok statement sama terpanjang, termasuk yang urutannya dipindah
 def _greedy_string_tiling(seq_a, seq_b, min_len=GST_MIN_TILE):
-    """Greedy String Tiling (Wise, 1993) dengan indeks posisi untuk kecepatan."""
     positions_b: dict[str, list[int]] = defaultdict(list)
     for index, value in enumerate(seq_b):
         positions_b[value].append(index)
@@ -371,8 +345,8 @@ def _literal_jaccard(a: frozenset, b: frozenset) -> float:
     return len(a & b) / len(a | b)
 
 
+# Mengecek kemiripan dua statement yang tidak persis sama (near-match)
 def _near_ratio(left: Statement, right: Statement) -> float:
-    """Rasio near-match; 0 jika tidak memenuhi syarat."""
     raw = SequenceMatcher(None, left.raw, right.raw, autojunk=False)
     if raw.real_quick_ratio() >= NEAR_RAW_THRESHOLD and raw.ratio() >= NEAR_RAW_THRESHOLD:
         return raw.ratio()
@@ -406,8 +380,8 @@ def _pair_record(left: Statement, right: Statement, kind: str, similarity: float
     }
 
 
+# Menyelaraskan statement file A dan B memakai tiga tahap pencocokan
 def _align(active_a, active_b):
-    """Kembalikan list (index_a, index_b, match_type, similarity) untuk statement non-import."""
     seq_a = [item.signature for item in active_a]
     seq_b = [item.signature for item in active_b]
     tiles, marked_a, marked_b = _greedy_string_tiling(seq_a, seq_b)
@@ -463,20 +437,13 @@ ANCHOR_MAX_GAP = 3  # statement berurutan yang hanya beda teks string, diapit ke
 
 
 def _string_shape(item: Statement) -> tuple[str, ...]:
-    """Token ternormalisasi dengan setiap literal string diganti satu penanda."""
+    # Token ternormalisasi dengan setiap literal string diganti satu penanda.
     return tuple("<STR>" if value[:1] in "\"'" or value[:2].lower() in ("f\"", "f'", "r\"", "r'", "b\"", "b'")
                  else value for value in item.canonical)
 
 
 def _anchored_string_matches(active_a, active_b, matches):
-    """Statement yang hanya beda teks string, diapit statement yang sudah cocok.
-
-    Contoh: `y = df["final_score"]` vs `y = df["exam_score"]`. Syaratnya ketat agar
-    `print("A")` tidak dipasangkan dengan sembarang `print("B")`: statement harus berada
-    di celah yang sama panjang di kedua file, di antara dua kecocokan berurutan (atau
-    sesudah kecocokan terakhir/sebelum kecocokan pertama), dan bentuknya identik
-    setelah string diabaikan. Angka tetap harus sama.
-    """
+    # Statement yang hanya beda teks string, diapit statement yang sudah cocok.
     if not matches:
         return []
     anchors = sorted((i, j) for i, j, _kind, _sim in matches)
@@ -513,7 +480,7 @@ def _align_imports(imports_a, imports_b):
 
 
 def _ranges(matches, items_a, items_b) -> list[dict]:
-    """Gabungkan statement berurutan (urutan statement, bukan baris fisik)."""
+    # Gabungkan statement berurutan (urutan statement, bukan baris fisik).
     if not matches:
         return []
     ordered = sorted(matches, key=lambda row: (row[0], row[1]))
@@ -537,6 +504,7 @@ def _ranges(matches, items_a, items_b) -> list[dict]:
     return output
 
 
+# Fungsi utama: mencari baris yang punya padanan dan menghitung cakupan baris setiap file
 def matched_line_groups(source_a: str, source_b: str, common_signatures=None) -> dict:
     common = set(common_signatures or ())
     statements_a, statements_b = _statements(source_a), _statements(source_b)
@@ -569,6 +537,7 @@ def matched_line_groups(source_a: str, source_b: str, common_signatures=None) ->
     meaningful_b = sorted(set(all_lines(active_b + imports_b)) - set(common_b))
     used_a = {line for row in pairs for line in row["file_a_lines"]} & set(meaningful_a)
     used_b = {line for row in pairs for line in row["file_b_lines"]} & set(meaningful_b)
+    # Cakupan baris (%) = baris yang punya padanan dibagi baris bermakna
     coverage_a = 100.0 * len(used_a) / len(meaningful_a) if meaningful_a else 0.0
     coverage_b = 100.0 * len(used_b) / len(meaningful_b) if meaningful_b else 0.0
 
@@ -595,9 +564,7 @@ def matched_line_groups(source_a: str, source_b: str, common_signatures=None) ->
     }
 
 
-# ---------------------------------------------------------------------------
 # Utilitas kompatibilitas (dipakai UI dan skrip lama)
-# ---------------------------------------------------------------------------
 
 def bag_overlap(source_a: str, source_b: str) -> float:
     a = Counter(sig for _, sig in evidence_line_signatures(source_a))
@@ -628,7 +595,7 @@ def common_signatures(sources):
 
 
 def compare(source_a: str, source_b: str):
-    """Wrapper kompatibilitas untuk utilitas perbandingan leksikal mandiri."""
+    # Wrapper kompatibilitas untuk utilitas perbandingan leksikal mandiri.
     groups = matched_line_groups(source_a, source_b)
     coverage_a = groups["coverage_a"] / 100.0
     coverage_b = groups["coverage_b"] / 100.0

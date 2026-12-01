@@ -1,19 +1,16 @@
-"""Group-aware pair splitting helpers retained for reproducible experiments."""
+# Group-aware pair splitting helpers retained for reproducible experiments.
 from __future__ import annotations
 
 import posixpath
 
 
+# Menyeragamkan pemisah folder menjadi garis miring biasa
 def _norm_path(value):
     return str(value or "").replace("\\", "/").strip("/")
 
 
 def _pair_group_roots(pairs):
-    """Map every source path to a namespaced assignment/group key.
-
-    Explicit group identifiers are namespaced by their source directory. Files with
-    missing identifiers fall back to one holdout group per source directory.
-    """
+    # Map every source path to a namespaced assignment/group key.
     if hasattr(pairs, "to_dict"):
         records = pairs.to_dict("records")
     else:

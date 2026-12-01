@@ -1,4 +1,4 @@
-"""Pretrained CodeBERT embedding extractor with bounded chunking and caching."""
+# Pretrained CodeBERT embedding extractor with bounded chunking and caching.
 from __future__ import annotations
 
 import hashlib
@@ -9,15 +9,17 @@ import numpy as np
 
 from ml.preprocessing import PREPROCESS_VERSION, preprocess
 
+# Model CodeBERT pre-trained dari HuggingFace (tidak dilatih ulang)
 MODEL_NAME = "microsoft/codebert-base"
+# Penanda versi; bila berubah, cache embedding lama otomatis tidak dipakai
 ENCODER_VERSION = "codebert_token_mean_chunkmean"
 # Dimensi model yang diketahui, supaya pengecekan cache/artifact tidak perlu
 # memuat bobot CodeBERT (~500 MB) ketika semua embedding sudah ada di cache.
 KNOWN_DIMENSIONS = {MODEL_NAME: 768}
 
 
+# Menyimpan embedding ke folder cache lewat file sementara agar file tidak rusak setengah jadi
 def _save_embedding_cache(path, vector, attempts: int = 3, retry_delay: float = 0.05):
-    """Atomically save an embedding; cache failures never invalidate inference."""
     import os
     import time
     target = Path(path)
@@ -43,6 +45,7 @@ def _save_embedding_cache(path, vector, attempts: int = 3, retry_delay: float = 
     return False, "Cache write failed"
 
 
+# Pembungkus CodeBERT untuk mengubah source code menjadi embedding 768 dimensi
 class CodeBERTEncoder:
     def __init__(
         self,
@@ -71,6 +74,7 @@ class CodeBERTEncoder:
         if self.cache_dir:
             self.cache_dir.mkdir(parents=True, exist_ok=True)
 
+    # Memuat tokenizer dan model CodeBERT hanya saat pertama kali dibutuhkan
     def _load(self) -> None:
         if (
             self._model is not None
@@ -120,6 +124,7 @@ class CodeBERTEncoder:
         assert self._device is not None
         return self._device
 
+    # Nama file cache dibuat dari hash isi kode yang sudah dipreprocessing beserta pengaturan model
     def _cache_path(self, processed: str) -> Path | None:
         if self.cache_dir is None:
             return None
@@ -130,10 +135,13 @@ class CodeBERTEncoder:
         ).hexdigest()
         return self.cache_dir / f"{digest}.npy"
 
+    # Mengubah satu source code menjadi satu embedding
     def encode(self, source: str) -> np.ndarray:
+        # Kode dibersihkan dulu (preprocessing) sebelum masuk ke CodeBERT
         processed = preprocess(source)
         cache_path = self._cache_path(processed)
 
+        # Bila embedding sudah ada di cache, langsung dipakai tanpa menjalankan CodeBERT
         if cache_path is not None and cache_path.is_file():
             try:
                 cached = np.load(cache_path, allow_pickle=False).astype(np.float32)
@@ -168,6 +176,7 @@ class CodeBERTEncoder:
                 "Tokenizer CodeBERT tidak memiliki cls_token_id atau sep_token_id."
             )
 
+        # Kode panjang dipotong per 510 token dengan tumpang tindih 64 token
         step = self.max_tokens - self.overlap
         chunks = [
             token_ids[index : index + self.max_tokens]
@@ -212,6 +221,7 @@ class CodeBERTEncoder:
         # does not receive the same weight as a full chunk.
         chunk_vectors = np.vstack([item[0] for item in vectors])
         chunk_weights = np.asarray([item[1] for item in vectors], dtype=np.float64)
+        # Embedding akhir = rata-rata embedding setiap potongan, dibobot jumlah tokennya
         embedding = np.average(
             chunk_vectors, axis=0, weights=chunk_weights
         ).astype(np.float32)
@@ -223,8 +233,8 @@ class CodeBERTEncoder:
 
         return embedding
 
+    # Versi untuk banyak file sekaligus; potongan diproses per batch agar lebih cepat
     def encode_many(self, sources: dict[str, str], batch_size: int = 8) -> dict[str, np.ndarray]:
-        """Encode many source files in padded batches and reuse the disk cache."""
         if not isinstance(sources, dict):
             raise TypeError("sources harus berupa dict[path, source_code].")
         if batch_size < 1:
@@ -303,6 +313,7 @@ class CodeBERTEncoder:
                 hidden = output.last_hidden_state
                 for row_index, (name, tokens) in enumerate(batch):
                     token_count = len(tokens)
+                    # Mean pooling: rata-rata vektor token kode, tanpa token <s>, </s>, dan padding
                     token_states = hidden[row_index, 1:token_count + 1, :]
                     vector = token_states.mean(dim=0).detach().cpu().numpy().astype(np.float32)
                     vectors_by_source[name].append((vector, token_count))

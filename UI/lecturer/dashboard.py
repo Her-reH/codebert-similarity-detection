@@ -21,6 +21,7 @@ from UI.lecturer.detection_detail_page import DetectionDetailPage
 from UI.lecturer.submission_detail_page import SubmissionDetailPage
 
  
+# Dashboard dosen dengan menu tugas dan deteksi kemiripan
 class LecturerDashboard(QMainWindow):
     PAGE_TITLES = ["Daftar Tugas", "Deteksi Kemiripan"]
     PAGE_ICONS = ["task.svg", "search.svg"]
@@ -40,6 +41,7 @@ class LecturerDashboard(QMainWindow):
 
         self.setup_ui()
 
+    # Mengambil nama dosen untuk ditampilkan di bagian atas
     def get_lecturer_name(self):
         connection = get_connection()
 
@@ -346,18 +348,22 @@ class LecturerDashboard(QMainWindow):
         header.setLayout(layout)
         return header
 
+    # Membuka detail pengumpulan satu tugas
     def open_detail(self, assignment, course_name):
         self.detail_page.open(assignment, course_name)
         self.stack.setCurrentWidget(self.detail_page)
 
+    # Membuka halaman hasil deteksi satu tugas
     def open_result(self, assignment, course_name):
         self.result_page.open(assignment, course_name)
         self.stack.setCurrentWidget(self.result_page)
         
+    # Membuka detail kemiripan satu pasangan
     def open_pair(self, result):
         if self.pair_page.open(result):
             self.stack.setCurrentWidget(self.pair_page)
             
+    # Berpindah halaman sesuai menu yang dipilih
     def show_page(self, index):
         if index == 1:
             self.detection_page.refresh()
