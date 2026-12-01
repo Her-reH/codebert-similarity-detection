@@ -305,7 +305,8 @@ class DetectionResultPage(QWidget):
         self.very_similar_value.setText(str(counts[VERY_SIMILAR]))
         self.similar_value.setText(str(counts[SIMILAR]))
         self.results = self.repository.find_main_results(assignment_id)
-        self.download_button.setEnabled(bool(self.results))
+        # Tombol unduh aktif selama ada hasil, termasuk bila semua pasangan tidak mirip
+        self.download_button.setEnabled(self.repository.count_results(assignment_id) > 0)
         self.current_page = min(self.current_page, self.total_pages())
         self.render_page()
 
@@ -377,7 +378,11 @@ class DetectionResultPage(QWidget):
         return f"hasil_deteksi_{slug or 'tugas'}.csv"
 
     def download(self):
-        if self.assignment is None or not self.results:
+        if self.assignment is None:
+            return
+        # CSV memuat semua pasangan (tidak mirip, mirip, sangat mirip), bukan hanya yang tampil di tabel
+        all_results = self.repository.find_results(self.assignment["id"])
+        if not all_results:
             return
         target, _ = QFileDialog.getSaveFileName(
             self, "Simpan Hasil Deteksi", self.default_file_name(), "CSV (*.csv)"
@@ -388,7 +393,7 @@ class DetectionResultPage(QWidget):
             with open(target, "w", newline="", encoding="utf-8-sig") as handle:
                 writer = csv.writer(handle)
                 writer.writerow(CSV_HEADER)
-                for number, result in enumerate(self.results, start=1):
+                for number, result in enumerate(all_results, start=1):
                     writer.writerow(
                         [
                             number,
